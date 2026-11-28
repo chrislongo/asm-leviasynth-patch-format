@@ -1,0 +1,84 @@
+# ASM Leviasynth hardware readings
+
+Every stored value below was paired with the value an ASM Leviasynth Desktop (firmware 1.2.x) showed on its screen. These are the ground truth for the ✓ marks. If your synth shows something different, please open an issue.
+
+## Envelope times (Speed = Fast)
+
+| Field | Stored | Screen | Hydrasynth table |
+|---|---|---|---|
+| Attack | 81 | 10 ms | t9 ✓ |
+| Attack | 262 | 48 ms | t9 ✓ |
+| Attack | 346 | 104 ms | t9 ✓ |
+| Attack | 475 | 304 ms | t9 ✓ |
+| Attack | 520 | 480 ms | t9 ✓ |
+| Attack | 609 | 1.02 s | t9 ✓ |
+| Attack | 662 | 1.53 s | t9 ✓ |
+| Attack | 800 | 5.12 s | t9 ✓ |
+| Attack | 1024 | 36.0 s | t9 ✓ |
+| Decay | 353 | 224 ms | t11 ✓ |
+| Release | 658 | 3.07 s | t11 ✓ |
+| Release | 660 | 3.07 s | t11 ✓ |
+| Delay, Hold | 0 | 0 ms | |
+| Curves (INIT) | 96 / 96 / 96 | Log 32 / Exp 32 / Exp 32 | t8 / t12 ✓ |
+
+## Oscillator
+
+| Field | Stored | Screen |
+|---|---|---|
+| Ratio (w2) | 0, 13, 17, 27, 33, 48, 118, 1024 | 0.25, 0.50, 1.00, 1.50, 2.00, 3.00, 7.00, 64.00 |
+| Ratio steps between 1.0 and 3.0 | knob | 1.0, 1.5, 2.0, 2.5, 3.0; 0.5 steps continue to 64 |
+| Feedback (w6) | 939 | 83.4 % |
+| Velocity (w31) | 592 | +10.0 |
+| PolyAT (w9) | 752 | +30.0 |
+| Pan (w41) | 352 | −20.0 |
+| ENV Source (w40) | 2 | Env 2 |
+| Frequency (w4, w5) | 2, 73 | 2.73 Hz |
+| Cents (w14) | 10 / −10 | +10 / −10 ct |
+| Waveform (w0) | 52, 3, 285, 144, 59, 69, 178 | Artrex 3, Square, Orland 8, Horizon 7, Rampadam 1, Rodimi 4, Klangor 4 |
+| Attack / Decay / Sustain / Release | 475 / 353 / 772 / 660 | 304 ms / 224 ms / 96.5 / 3.07 s |
+
+## VCA page
+
+| Knob | Stored | Screen |
+|---|---|---|
+| OSCs Level (0x4EE) | 80 | 10.0 |
+| D.Filt Level (0x4DC) | 160 | 20.0 |
+| VCA Level (0x4F6) | 240 | 30.0 |
+| Patch Level (0x4FA) | 320 | 40.0 |
+| LFO 3 Amt (0x4F4) | 912 | 50.0 |
+| Velocity > ENV (0x4F0) | 992 | 60.0 |
+| PolyAT (0x4F2) | 1024 | 64.0 |
+| Initial Level (0x4F8) | 640 | 80.0 |
+
+## Effects
+
+| Field | Stored | Screen |
+|---|---|---|
+| Delay type | 0 / 2 | Basic Mono / Pan Delay |
+| Delay time, feedback, wet tone, feedback tone, dry/wet | 424, 256, 512, 256, 0 | 250 ms, 32.0, 0.0, 32.0, 0 % |
+| Reverb type | 0 / 1 / 3 | Room / Hall / Cloud |
+| Reverb time, tone, hi damp, lo damp, pre-delay, dry/wet | 368, 112, 496, 0, 190, 0 | 1.40 s, −50.0, 62.0, 0.0, 46.8 ms, 0 % |
+| Chorus rate, depth, offset, feedback, mono/st, dry/wet | 256, 232, 180, 64, 1, 0 | 0.34 Hz, 29.0, 0, 0, Stereo, 0.0 % |
+| Chorus preset | 0 | Chorus 1 |
+| Phaser rate | (factory patch) | 2.60 Hz, as t28 predicts |
+
+## LFO
+
+| Field | Stored | Screen |
+|---|---|---|
+| Rate, Slow | 72, 86, 100, 292 | 0.72, 0.86, 1.00, 2.92 Hz |
+| Rate, Slow | 400, 423, 550, 699, 849, 1024 | 5.00, 5.46, 8.00, 12.00, 18.00, 25.00 Hz |
+| Rate, Fast | 0, 100, 190, 420, 674, 1024 | 5.00, 7.00, 10.00, 30.00, 80.00, 150.00 Hz |
+| Speed Mode (w4) | 0 / 1 | Slow / Fast |
+| Wave, trig sync, level | 0, 0, 1024 | Sine, Poly, 128.0 |
+
+## Arp
+
+| Field | Stored | Screen |
+|---|---|---|
+| Division, mode, octaves, gate, swing | 10, 0, 1, 50, 50 | 1/16, Up, 1, 50 %, 50 % |
+| Tempo | 1211 | 109.9 shown. The synth was showing its global tempo, not the patch's |
+
+## Algorithm
+
+A patch built with the custom routing 2→1, 4→3, 5→4 and 6→5 and Direct Out on Osc 1 and 3 decodes to exactly that routing using the grid rule in FORMAT.md §4.

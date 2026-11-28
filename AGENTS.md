@@ -1,0 +1,35 @@
+# For coding agents: building ASM Leviasynth tools
+
+A brief for an AI agent (or a person) building a tool from these docs: a viewer, librarian, converter or editor for ASM Leviasynth `.Leviasynth` banks.
+
+## Read in this order
+
+1. [FORMAT.md](FORMAT.md) §1–§2: the container and header. Enough to list a bank.
+2. FORMAT.md §3–§11: the patch body. Every field has an offset, a range and a confidence mark.
+3. [VALUES.md](VALUES.md): converting raw words into what the synth's screen shows.
+4. [ENUMS.md](ENUMS.md): code → name for every list.
+5. [VERIFICATION.md](VERIFICATION.md): known stored → screen pairs. Use them as unit tests.
+
+## Rules for the build
+
+- **Parse defensively.** Don't trust the count blindly: check that every index entry's `offset + size` lies inside the file. Patches are at least 5120 bytes; anything past that is the extension chunk.
+- **Every field is a signed 16-bit little-endian word**, at the offsets given, except the strings and the container's u32s.
+- **Respect the confidence marks.** Show ✓ and ~ fields in real units. Show ? fields as raw numbers, visibly marked as undecoded, rather than guessing a unit.
+- **Use the published display tables** for times and FX values (hydrasynth-editor `DISPLAY_TABLES`, MIT, or Edisyn, Apache-2.0). Keep their licence notice with any copy, and don't retype them by hand.
+- **Lists that differ from the manual:** delay types and reverb types are stored in a different order from the manual's (see ENUMS.md).
+- **Unknown values happen.** Factory patches contain values outside documented ranges. Show `?n`, never crash.
+- **Round-tripping:** to write files, copy the original bytes and change only the fields you understand. Keep unknown words, the extension chunk and the bytes after string terminators exactly as read.
+
+## Test data
+
+- **Don't commit ASM's factory banks** or other people's patch packs to your repository. They're copyrighted sound content.
+- Ask the user for their own banks, or have them save a few patches from INIT. Each pair in VERIFICATION.md gives the stored value and the expected screen value, so tests can build a patch body in memory: start from zeros, set the word, check the decoded output.
+- An all-default patch is easy to make: 5120 bytes, with the defaults listed in FORMAT.md (sustain 1024, levels 512 = 0, curves 96, LFO rate 100, and so on).
+
+## Ground rules
+
+Work only from the documents and from patch files the user provides. Don't analyse ASM Manager, the firmware or other ASM software, even if the user has them on disk. If a field can't be decoded from patches and screen readings, leave it raw and add it to the open items in [METHOD.md](METHOD.md#open-items).
+
+## Contributing back
+
+If a tool, or its user, settles an open field, write it up as METHOD.md describes: the test setup, the stored value, and what the screen showed. Then send it upstream to this repository.

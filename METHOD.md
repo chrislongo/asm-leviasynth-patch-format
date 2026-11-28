@@ -1,0 +1,62 @@
+# Method: decoding the ASM Leviasynth patch format
+
+How this documentation was made, and how to extend it the same way.
+
+## Ground rules
+
+The ASM Leviasynth's software licence (owner's manual, page 2) forbids reverse engineering, disassembling or decompiling **ASM's software**, and it names the Leviasynth firmware as part of that software. Everything here comes from sources outside it.
+
+**In bounds**
+- Patch files you saved yourself, with the synth or with ASM Manager's normal save/export.
+- Comparing those files: which bytes change when one knob changes.
+- Reading values off the synth's own screen.
+- The published owner's manual (for parameter names, ranges and lists).
+- Openly licensed work on the Hydrasynth (Edisyn, hydrasynth-editor), which shares many tables.
+
+**Out of bounds**
+- Disassembling, decompiling, debugging or monitoring ASM Manager, the firmware, or anything else ASM ships.
+- Decrypting the firmware. The firmware pack is encrypted; leave it that way.
+- Publishing ASM's factory banks, or other people's patch packs, in this repository.
+
+If a finding can't be reached the in-bounds way, it stays open.
+
+## The loop
+
+1. **Start from INIT.** Initialize a patch on the synth, so every field has its default.
+2. **Change one thing, or one thing per module.** Use the synth's repeated modules to collect many data points from one patch: 8 oscillators, 5 envelopes, 5 LFOs. Give each one a different value of the same parameter.
+3. **Save it** into a bank and export the bank. Name patches after the test (T01, L1…).
+4. **Photograph or write down the screen**, the values the synth shows.
+5. **Diff the patch against INIT.** Each changed word belongs to the knob you turned. The value you wrote down gives the scaling.
+6. **Check it against the corpus.** A new reading should agree with the factory banks. For example, a decoded field's value distribution across about a thousand patches should cluster where the manual says its defaults are.
+
+Two more techniques did a lot of the work:
+
+- **Macro names as labels.** Factory macros are named after what they control ("Reverb", "Delay", "Waveform", "Detune"). Tallying macro name against destination code across the corpus decoded the whole mod-destination list without any hardware test.
+- **Distinct values.** Set every knob on a page to a different, recognisable number (10, 20, 30 …). One diff then maps every field on the page.
+
+## Test patches used so far
+
+| Patch | Setup | Settled |
+|---|---|---|
+| T01 | Osc 1–8 Attack at 0, 10 ms, 50 ms, 100 ms, 500 ms, 1 s, 5 s, max | attack word, time table |
+| T07 | Osc 1–8 Ratio at 0.25, 0.5, 1, 1.5, 2, 3, 7, 64 | pitch mode word, ratio rule |
+| T09 | Osc 1: Velocity +10, PolyAT +30, Pan −20 (Osc Stereo on). Osc 2: ENV Source Env 2 | page-5 words, Osc Stereo |
+| T10 | VCA page: all 8 knobs at distinct values | VCA block |
+| L1 | LFO 1–5 Slow at 5, 8, 12, 18, 25 Hz | Slow rate curve |
+| L2 | LFO 1–5 Fast at 5, 10, 30, 80, 150 Hz | Speed Mode word, Fast rate points |
+| (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
+
+## Open items
+
+| Open | Test patch that would settle it |
+|---|---|
+| Voice pages 1–4 (0x48–0x8C) | **T12**: every knob on Voice pages 1–4 at a distinct non-default value; photograph each page |
+| Digital filter resonance vs morph | **T11**: SEM type, Cutoff 50, Resonance 30, Morph 100. Then LP Ldr24 with Drive 70 |
+| Slow-mode envelope times | **E7**: Speed Mode Slow on Osc 1–8; Attacks at about 0.1 s, 1 s, 5 s, 20 s, 60 s, 150 s, 300 s, max |
+| LFO Fast rates between known points | More L2-style patches |
+| LFO and envelope BPM-sync divisions | LFOs and envelopes with BPM Sync on at distinct divisions |
+| Arp words after 0x9D2, morph position, unknown flags | Single-knob changes from INIT |
+| Sequencer extension chunk (§12) | Sequences of 1, 2, 3 notes on known steps, plus a diff of each |
+| `.Leviasynthmulti`, `.Leviasynthbackup` | Not started |
+
+Please report results with the test setup, the stored values (or the exported bank) and what the screen showed.

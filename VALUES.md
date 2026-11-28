@@ -1,0 +1,94 @@
+# ASM Leviasynth values: from stored numbers to what the screen shows
+
+> **Work in progress.** See the [README](README.md).
+
+## Common scalings ✓
+
+| Shown on screen | Stored | Convert |
+|---|---|---|
+| 0.0 … 128.0 (levels, cutoff, sustain…) | 0–1024 | `raw / 8` |
+| −64.0 … +64.0 (amounts, velocity, PolyAT, pan) | 0–1024, 512 = 0 | `(raw − 512) / 8` |
+| −128.0 … +128.0 (osc ENV Level, mod-matrix and macro depth) | 0–1024, 512 = 0 | `(raw − 512) / 4` |
+| Osc keytrack −200 … +200 % | 0–400 | `raw − 200` |
+| Filter keytrack −200 … +200 % | 0–1024, 512 = 0 % | `(raw − 512) · 200 / 512` (768 = 100 %) |
+| Osc feedback % | 512 = 0 % | `(raw − 512) / 512 · 100` (939 = 83.4 %) |
+| Keyscale depth 0–100 % | 0–1024 | `raw / 10.24` |
+| Keyscale / velocity curves | 0–128, 64 = Linear | `raw − 64` |
+| Tempo 30.0–240.0 | 300–2400 | `raw / 10` |
+| FX Dry/Wet 0–100 % | 0–1024 | `raw / 10.24` (or display table t7) |
+
+## Display tables shared with the Hydrasynth ✓
+
+The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydrasynth** for times and FX values. Twelve envelope times read off a Leviasynth screen matched them exactly (see [VERIFICATION.md](VERIFICATION.md)). The tables are public in two places:
+
+- **hydrasynth-editor** ([privatepublic-de/hydrasynth-editor](https://github.com/privatepublic-de/hydrasynth-editor), MIT): `src/params/generated.ts`, array `DISPLAY_TABLES`, indexed by raw value. The `t`*n* numbers below are its indices (checked at commit `7b8df27`).
+- **Edisyn** ([eclab/edisyn](https://github.com/eclab/edisyn), Apache-2.0): `edisyn/synth/asmhydrasynth/ASMHydrasynth.java`, the same data as Java arrays.
+
+| Leviasynth field | Table | Raw range | Shown |
+|---|---|---|---|
+| Envelope Attack, Hold (Speed = Fast) | t9 | 0–1024 | 0 ms … 36 s |
+| Envelope Decay, Release (Speed = Fast) | t11 | 0–1024 | 0 ms … 60 s |
+| Envelope Delay, LFO Delay | t13 | 0–127 | 0 ms … 32 s |
+| BPM-synced envelope segment | t10 | 0–27 | 0, 1/64 T … 64 |
+| Attack curve | t8 | 0–128 | Exp −64 … Linear … Log 64 |
+| Decay / Release curve | t12 | 0–128 | Log −64 … Linear … Exp 64 |
+| LFO Fade-in | t16 | 0–127 | 0 … 5943 |
+| Delay time | t5 | 0–1024 | 1.0 ms … 3.00 s |
+| Delay synced division | (list) | 0–20 | 1/64 T, 1/64, 1/32 T, 1/64 D, 1/32, 1/16 T, 1/32 D, 1/16, 1/8 T, 1/16 D, 1/8, 1/4 T, 1/8 D, 1/4, 1/2 T, 1/4 D, 1/2, 1/1 T, 1/2 D, 1/1, 1/1 D |
+| Reverb time | t40 | 0–1024 | 120 ms … 90 s, Freeze |
+| Reverb pre-delay | t39 | 0–1024 | 0.5 … 250 ms |
+| FX Dry/Wet | t7 | 0–1024 | 0.0 … 100.0 % |
+
+The INIT patch stores 96 in every curve, which the screen shows as **Log 32** (attack) and **Exp 32** (decay, release). Nothing is linear by default.
+
+**Not shared:** the LFO rate table differs (the Leviasynth has Slow and Fast ranges; the Hydrasynth has one). Slow-mode envelope times (up to 600 s) aren't covered by any known table yet.
+
+## Oscillator ratio ✓
+
+w2 is a knob position in sixteenths, rounded **down** to the steps the synth allows: 0.25, then every 0.5 up to 64.
+
+```
+r = raw / 16
+shown = 0.25            if r < 0.5
+        floor(2r) / 2   otherwise (max 64)
+```
+
+| raw | 0 | 13 | 17 | 27 | 33 | 48 | 118 | 1024 |
+|---|---|---|---|---|---|---|---|---|
+| shown | 0.25 | 0.50 | 1.00 | 1.50 | 2.00 | 3.00 | 7.00 | 64.00 |
+
+Ratio fine (shown after the colon, `1.00:0.00`) is w13 / 100.
+
+## LFO rate
+
+**Slow mode** (Speed Mode = 0): straight stretches that get steeper.
+
+| raw | 0–300 | 300–550 | 550–699 | 699–1024 |
+|---|---|---|---|---|
+| rule | `raw / 100` Hz | `3 + (raw − 300) · 0.02` | 8 → 12 Hz, shape unconfirmed | `12 + (raw − 699) · 0.04` |
+| status | ✓ (4 readings) | ✓ (2 readings) | ? | ✓ (2 readings) |
+
+**Fast mode** (Speed Mode = 1): only these points are known. Interpolating between them gets close, but isn't exact.
+
+| raw | 0 | 100 | 190 | 420 | 674 | 1024 |
+|---|---|---|---|---|---|---|
+| Hz | 5.00 | 7.00 | 10.00 | 30.00 | 80.00 | 150.00 |
+
+BPM-synced LFO rates: not decoded.
+
+## FX parameters
+
+The five parameter words (Pre-FX at 0x500, Post-FX at 0x530) depend on the FX type. Each knob below names its display table or its formula. "raw−180" means show `raw − 180`.
+
+| Type | Knob 3 | Knob 4 | Knob 5 | Knob 6 | Knob 7 |
+|---|---|---|---|---|---|
+| 1 Chorus, 2 Flanger | Rate t28 (Hz) | Depth `raw/8` | Offset `raw−180` ° | Feedback `raw−64` | 0 Mono / 1 Stereo |
+| 3 Rotary | Woofer rate t28 | Horn rate t28 | Lo-depth raw | Hi-depth raw | Low/High `raw−64` |
+| 4 Phaser | Rate t28 | Feedback ±64 | Depth raw | Phase raw | Offset `raw−180` ° |
+| 5 Lo-Fi | Cutoff t29 (Hz) | Resonance t30 | Filter type (Thru, PWBass, Radio, Tele, Clean, Low) | Output t31[raw−58] dB | Sampling t32[raw−1] Hz |
+| 6 Tremolo | Rate t28 | Depth `raw/8` | Shape 0 Sine / 1 Square | Phase `raw−180` ° | Pitch mod raw |
+| 7 EQ | Low gain t33 dB | High gain t33 dB | Mid gain t34 dB | Xover lo t35[raw−16] Hz | Xover hi t36[raw−32] Hz |
+| 8 Compressor | Ratio t37[raw−51] | Threshold t38 dB | Attack raw ms | Release raw ms | Output raw |
+| 9 Distort | Drive `raw/8` | Tone ±64 | Asym raw | Curve raw | Output t34 dB |
+
+Verified on hardware: Chorus (all five knobs) and the Phaser rate. The rest follow the Hydrasynth layout, which matched in every case checked.
