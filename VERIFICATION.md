@@ -151,6 +151,16 @@ From INIT: ENV 1–5 BPM Sync on with five Attack divisions; LFO 1–3 Slow and 
 
 The attack and rate words kept their INIT values.
 
+## BPM sync, continued (patch K4)
+
+| Setting | Stored | Screen |
+|---|---|---|
+| ENV 1 synced w9–w13 | 11, 17, 20, 8, 14 | Attack 1/8, Decay 1/2, Release 1/1, Delay 1/16, Hold 1/4 |
+| Osc 1 synced w27–w31 | 11, 17, 20, 8, 14 | the same |
+| LFO Fast, synced delay / fade-in (w12 / w13) | 11 / 14 | 1/8 / 1/4 (t10) |
+| LFO Slow, synced delay / fade-in at their lowest non-zero setting | 1 / 1 | 1/4 / 1/4 (t10 at raw + 13) |
+| LFO Slow, synced rate, the seven slowest settings | 0 … 6 | 272', 256', 240', 224', 208', 192', 176' |
+
 ## Algorithm
 
 A patch built with the custom routing 2→1, 4→3, 5→4 and 6→5 and Direct Out on Osc 1 and 3 decodes to exactly that routing using the grid rule in FORMAT.md §4.

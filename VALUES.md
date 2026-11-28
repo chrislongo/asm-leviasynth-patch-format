@@ -32,7 +32,8 @@ The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydras
 | LFO Delay | unconfirmed: raw 1 = 2 ms (the Hydrasynth table says 1 ms) | 0–127 | ? |
 | BPM-synced envelope segment (separate words: env w9–w13, osc w27–w31) | t10 | 0–27 | 0, 1/64 T … 64 |
 | BPM-synced LFO rate, Fast | t18 | 0–26 | 64, 32, 24, 16, 12, 8, 1/1 D … 1/64 T |
-| BPM-synced LFO rate, Slow | t18, index raw − 13 | 13–26 | 64 … 1/4 (0–12: longer divisions, not read yet) |
+| BPM-synced LFO rate, Slow | 0–12: `272 − 16·raw` bars; 13–26: t18[raw − 13] | 0–26 | 272', 256' … 80', 64' … 1/4 |
+| BPM-synced LFO delay and fade-in | t10; Slow: t10[raw + 13] | 0–27 | Fast 1/64 T …; Slow starts at 1/4 |
 | Attack curve | t8 | 0–128 | Exp −64 … Linear … Log 64 |
 | Decay / Release curve | t12 | 0–128 | Log −64 … Linear … Exp 64 |
 | LFO Fade-in | **not t16**: the Leviasynth shows 100 ms per step (1 = 100 ms) | 0–127 | ? |
@@ -102,9 +103,11 @@ Ratio fine (shown after the colon, `1.00:0.00`) is w13 / 100.
 **BPM-synced rates** live in their own word (LFO w11), not in the rate word. Both speeds use hydrasynth-editor table t18 (64, 32, 24, 16, 12, 8, 1/1 D, 1/1, 1/2 D, 1/1 T, 1/2 … 1/64, 1/64 T):
 
 - **Fast**: `t18[raw]`, raw 0–26.
-- **Slow**: `t18[raw − 13]`, raw 13–26 (64 … 1/4). Slow reaches further down: raw 0–12 are divisions longer than 64, not read yet. The factory banks use Slow values as low as 8.
+- **Slow**: raw 13–26 is `t18[raw − 13]` (64 … 1/4). Below that, the list goes on in 16-bar steps: raw 0 = 272', 1 = 256', 2 = 240' … 12 = 80' (`272 − 16·raw` bars; 0–6 read off the synth, 7–12 follow the pattern and land on 64 at 13).
 
-INIT's 20 is 1/1 in Slow mode.
+The synth shows whole-bar values with a ' (8', 64', 272'). INIT's 20 is 1/1 in Slow mode.
+
+**Synced delay and fade-in** (LFO w12, w13) use table t10, like the envelopes. In Slow mode the list starts 13 places on: raw 1 = 1/4.
 
 ## FX parameters
 

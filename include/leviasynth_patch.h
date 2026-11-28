@@ -83,8 +83,8 @@ typedef struct {
     int16_t hold;             /* w24 table t9 (inferred) */
     int16_t speed_mode;       /* w25 0 Fast, 1 Slow (Slow uses its own time lists) */
     int16_t bpm_sync;         /* w26 0/1 */
-    int16_t sync_attack;      /* w27 synced divisions, table t10. Order of w27-w31 assumed */
-    int16_t sync_decay;       /* w28   to match levia_env (inferred) */
+    int16_t sync_attack;      /* w27 synced divisions, table t10 (used when bpm_sync = 1) */
+    int16_t sync_decay;       /* w28 */
     int16_t sync_release;     /* w29 */
     int16_t sync_delay;       /* w30 */
     int16_t sync_hold;        /* w31 */
@@ -128,8 +128,8 @@ typedef struct {
     int16_t speed_mode;       /* w7  rarely set (unknown) */
     int16_t level;            /* w8  0-1024 = 0.0-128.0 */
     int16_t sync_attack;      /* w9  synced attack, table t10 (used when bpm_sync = 1) */
-    int16_t sync_decay;       /* w10 synced segments, table t10; w10-w13 order */
-    int16_t sync_release;     /* w11   assumed from the time words (inferred) */
+    int16_t sync_decay;       /* w10 synced segments, table t10 */
+    int16_t sync_release;     /* w11 */
     int16_t sync_delay;       /* w12 */
     int16_t sync_hold;        /* w13 */
     int16_t attack_curve;     /* w14 table t8 */
@@ -165,8 +165,8 @@ typedef struct {
     int16_t phase_stagger;    /* w9  0-360 degrees */
     int16_t level;            /* w10 0-1024 = 0.0-128.0 */
     int16_t sync_rate;        /* w11 synced rate, levia_lfo_sync_index() (INIT 20 = 1/1) */
-    int16_t sync_delay;       /* w12 synced delay (inferred, Hydrasynth field) */
-    int16_t sync_fade_in;     /* w13 synced fade-in (inferred, Hydrasynth field) */
+    int16_t sync_delay;       /* w12 synced delay, levia_lfo_sync_time_index() */
+    int16_t sync_fade_in;     /* w13 synced fade-in, levia_lfo_sync_time_index() */
     int16_t steps;            /* w14 2-64 */
     int16_t smooth;           /* w15 0-127 */
     int16_t one_shot;         /* w16 0 Off, 1 On, 2 Step */

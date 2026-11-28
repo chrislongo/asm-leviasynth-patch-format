@@ -80,7 +80,7 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 
 | w | Field | | w | Field | |
 |---|---|---|---|---|---|
-| 0 | **Mode** 0 PM, 1 FM, 2 PWM, 3 HTE Sync, 4 PD Square, 5 PD Saw, 6 PD Saw Pulse. Osc 1's is only used in Custom algorithm mode | ✓ | 29–31 | synced release, delay, hold (order assumed, see w27) | ~ |
+| 0 | **Mode** 0 PM, 1 FM, 2 PWM, 3 HTE Sync, 4 PD Square, 5 PD Saw, 6 PD Saw Pulse. Osc 1's is only used in Custom algorithm mode | ✓ | 29–31 | synced release, delay, hold | ✓ |
 | 1 | waveform 0–322 ([ENUMS](ENUMS.md#waveforms)) | ✓ | 32 | Velocity ±64 | ✓ |
 | 2 | invert waveform 0/1 | ✓ | 33 | attack curve | ✓ |
 | 3 | ratio knob position ([VALUES](VALUES.md#oscillator-ratio)) | ✓ | 34 | decay curve | ✓ |
@@ -106,7 +106,7 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 | 24 | hold | ~ | | | |
 | 25 | Speed Mode 0 Fast, 1 Slow (Slow uses its own time lists, VALUES.md) | ✓ | | | |
 | 26 | BPM Sync 0/1. When on, the synced words w27–w31 are used; the time words keep their values | ✓ | | | |
-| 27–28 | synced attack, decay (Hydrasynth table t10). Order of w27–w31 assumed to follow the envelopes' w9–w13 | ~ | | | |
+| 27–28 | synced attack, decay (Hydrasynth table t10; same order as the envelopes' w9–w13) | ✓ | | | |
 
 The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14; Frequency → w5.w6 Hz.
 
@@ -221,9 +221,9 @@ Envelope *k* starts at `0x56E + 58·(k−1)`: 29 words. ENV 1 is pre-wired to th
 | 6 | hold | ~ | 22 | velocity curve, 64 = Linear | ✓ |
 | 7 | Speed Mode? (rarely set) | ? | 23 | Velocity > ENV ±64 | ✓ |
 | 8 | level 0–128 | ✓ | 24 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ✓ |
-| 9 | synced attack (table t10), used when BPM Sync is on | ✓ | 25–28 | trigger sources 1–4 | ✓ |
+| 9–13 | synced attack, decay, release, delay, hold (table t10), used when BPM Sync is on | ✓ | 25–28 | trigger sources 1–4 | ✓ |
 
-Words 10–13 hold the other synced segments, the same t10 list. Their order is assumed to follow the time words (decay, release, delay, hold) but isn't checked yet. Unlike the Hydrasynth, which reuses the time words, the Leviasynth keeps synced divisions in separate words, so the unsynced times survive switching BPM Sync on and off.
+Unlike the Hydrasynth, which reuses the time words, the Leviasynth keeps synced divisions in separate words, so the unsynced times survive switching BPM Sync on and off.
 
 The oscillator envelopes in §3 hold the same set of fields, in a slightly different order.
 
@@ -247,7 +247,7 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 9 | phase stagger 0–360° | ✓ |
 | 10 | level 0–128 | ✓ |
 | 11 | synced rate ([VALUES](VALUES.md#lfo-rate)); INIT 20 = 1/1 | ✓ |
-| 12–13 | synced delay, synced fade-in (Hydrasynth fields) | ? |
+| 12–13 | synced delay, synced fade-in ([VALUES](VALUES.md#lfo-rate)) | ✓ |
 | 14 | steps 2–64 | ✓ |
 | 15 | smooth 0–127 | ✓ |
 | 16 | one-shot 0 Off, 1 On, 2 Step | ✓ |
