@@ -4,7 +4,7 @@
 
 Documentation of the **ASM Leviasynth** (Ashun Sound Machines) single-bank patch file (`.Leviasynth`), written so that people, and coding agents, can build their own ASM Leviasynth viewers, librarians, editors and converters.
 
-This repository holds **documentation only**: no code, no patches, and nothing taken from ASM's software or firmware. The documentation came from saving patches on the synth, comparing the files, and reading values off the synth's own screen. [METHOD.md](METHOD.md) describes the process, so anyone can check a claim or extend it the same way.
+This repository holds **documentation only**: no tools, no patches, and nothing taken from ASM's software or firmware. The C headers in [`include/`](include) are documentation too, the same layout in a form a compiler can check. The documentation came from saving patches on the synth, comparing the files, and reading values off the synth's own screen. [METHOD.md](METHOD.md) describes the process, so anyone can check a claim or extend it the same way.
 
 > Not affiliated with or endorsed by Ashun Sound Machines (ASM). ASM, Leviasynth and Hydrasynth are ASM's trademarks.
 
@@ -18,6 +18,9 @@ This repository holds **documentation only**: no code, no patches, and nothing t
 | [VERIFICATION.md](VERIFICATION.md) | Every hardware reading the docs rely on: stored value → what the synth showed |
 | [METHOD.md](METHOD.md) | The method, the sources that are in and out of bounds, test-patch recipes |
 | [AGENTS.md](AGENTS.md) | A brief for coding agents building tools from these docs |
+| [include/leviasynth_patch.h](include/leviasynth_patch.h) | The layout as packed C structs (`levia_patch`, `levia_osc`, `levia_env`, `levia_lfo`…), with every block offset checked by `_Static_assert` |
+| [include/leviasynth_enums.h](include/leviasynth_enums.h) | The lists as C enums, plus waveform and scale name tables |
+| [include/leviasynth_values.h](include/leviasynth_values.h) | Scalings as small inline functions (levels, bipolar amounts, ratio, Slow LFO rate…) and the display-table numbers |
 
 ## Status
 

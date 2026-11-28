@@ -1,0 +1,116 @@
+/*
+ * leviasynth_values.h: ASM Leviasynth value scalings (stored word -> shown value).
+ *
+ * Documentation in C form, mirroring VALUES.md. WORK IN PROGRESS.
+ *
+ * Times and FX values use the Hydrasynth's display tables, which the
+ * Leviasynth shares. They aren't copied here: take them from
+ * hydrasynth-editor (MIT, src/params/generated.ts, DISPLAY_TABLES) or
+ * Edisyn (Apache-2.0, ASMHydrasynth.java), and keep their licence notice.
+ * The LEVIA_TABLE_* numbers are hydrasynth-editor's DISPLAY_TABLES indices.
+ *
+ * Not affiliated with or endorsed by Ashun Sound Machines (ASM).
+ * Part of https://github.com/chrislongo/asm-leviasynth-patch-format (CC BY 4.0).
+ */
+#ifndef LEVIASYNTH_VALUES_H
+#define LEVIASYNTH_VALUES_H
+
+#include <stdint.h>
+
+/* Hydrasynth display tables (index = raw value), by hydrasynth-editor index. */
+enum {
+    LEVIA_TABLE_DELAY_TIME   = 5,  /* delay time, 1.0 ms - 3.00 s */
+    LEVIA_TABLE_DRY_WET      = 7,  /* 0.0 - 100.0 % */
+    LEVIA_TABLE_ATTACK_CURVE = 8,  /* Exp -64 .. Log 64 */
+    LEVIA_TABLE_ATTACK       = 9,  /* env attack and hold, Fast: 0 ms - 36 s */
+    LEVIA_TABLE_SYNC         = 10, /* BPM-synced env segment, 0-27 */
+    LEVIA_TABLE_DECAY        = 11, /* env decay and release, Fast: 0 ms - 60 s */
+    LEVIA_TABLE_CURVE        = 12, /* decay/release curve, Log -64 .. Exp 64 */
+    LEVIA_TABLE_ENV_DELAY    = 13, /* env and LFO delay, 0-127 -> 0 ms - 32 s */
+    LEVIA_TABLE_LFO_FADE     = 16, /* LFO fade-in, 0-127 */
+    LEVIA_TABLE_FX_RATE      = 28, /* chorus/flanger/phaser/tremolo/rotary rate, Hz */
+    LEVIA_TABLE_LOFI_CUTOFF  = 29,
+    LEVIA_TABLE_LOFI_RESO    = 30,
+    LEVIA_TABLE_LOFI_OUTPUT  = 31, /* index raw - 58 */
+    LEVIA_TABLE_LOFI_SAMPLE  = 32, /* index raw - 1 */
+    LEVIA_TABLE_EQ_GAIN      = 33,
+    LEVIA_TABLE_GAIN_DB      = 34, /* EQ mid gain, distort output */
+    LEVIA_TABLE_EQ_XOVER_LO  = 35, /* index raw - 16 */
+    LEVIA_TABLE_EQ_XOVER_HI  = 36, /* index raw - 32 */
+    LEVIA_TABLE_COMP_RATIO   = 37, /* index raw - 51 */
+    LEVIA_TABLE_COMP_THRESH  = 38,
+    LEVIA_TABLE_PRE_DELAY    = 39, /* reverb pre-delay, 0.5 - 250 ms */
+    LEVIA_TABLE_REVERB_TIME  = 40, /* 120 ms - 90 s, Freeze */
+    LEVIA_TABLE_VIBRATO_RATE = 44  /* voice vibrato rate, unsynced, 0.30 - 10.00 Hz */
+};
+
+/* 0-1024 -> 0.0-128.0 (levels, cutoff, sustain, feedback amounts...) */
+static inline double levia_level(int16_t raw) { return raw / 8.0; }
+
+/* 512-centred -> -64.0..+64.0 (amounts, velocity, PolyAT, pan) */
+static inline double levia_bipolar64(int16_t raw) { return (raw - 512) / 8.0; }
+
+/* 512-centred -> -128.0..+128.0 (osc ENV level, mod-matrix and macro depth) */
+static inline double levia_bipolar128(int16_t raw) { return (raw - 512) / 4.0; }
+
+/* Oscillator keytrack, percent (200 = 0%) */
+static inline int levia_osc_keytrack_pct(int16_t raw) { return raw - 200; }
+
+/* Filter keytrack, percent (512 = 0%, 768 = 100%) */
+static inline double levia_filter_keytrack_pct(int16_t raw) { return (raw - 512) * 200.0 / 512.0; }
+
+/* Oscillator feedback, percent (512 = 0%; below 512 is negative) */
+static inline double levia_feedback_pct(int16_t raw) { return (raw - 512) / 512.0 * 100.0; }
+
+/* Keyscale depth, percent (0-1024) */
+static inline double levia_keyscale_pct(int16_t raw) { return raw / 10.24; }
+
+/* Keyscale, velocity and glide curves: 64 = Linear */
+static inline int levia_curve(int16_t raw) { return raw - 64; }
+
+/* Tempo in BPM (300-2400) */
+static inline double levia_tempo(int16_t raw) { return raw / 10.0; }
+
+/* Dry/Wet percent (0-1024) */
+static inline double levia_dry_wet_pct(int16_t raw) { return raw / 10.24; }
+
+/* Carrier detune in cents (64 = 0) */
+static inline int levia_carrier_detune(int16_t raw) { return raw - 64; }
+
+/*
+ * Oscillator ratio as shown (pitch mode Ratio). The word is a knob position
+ * in 1/16ths, rounded DOWN to the allowed steps: 0.25, then every 0.5 up to 64.
+ * Ratio fine is levia_osc.ratio_fine / 100.0.
+ */
+static inline double levia_ratio(int16_t raw)
+{
+    double r = raw / 16.0;
+    if (r < 0.5) return 0.25;
+    r = (double)(int)(r * 2.0) / 2.0;
+    return r > 64.0 ? 64.0 : r;
+}
+
+/*
+ * LFO rate in Slow mode (levia_lfo.speed_mode == 0), Hz. Checked on hardware
+ * at 72, 86, 100, 292, 400, 423, 550, 699, 849 and 1024. The 550-699 stretch
+ * (8 -> 12 Hz) is interpolated, so it may be slightly off.
+ */
+static inline double levia_lfo_rate_slow_hz(int16_t raw)
+{
+    if (raw <= 300) return raw / 100.0;
+    if (raw <= 550) return 3.0 + (raw - 300) * 0.02;
+    if (raw <= 699) return 8.0 + (raw - 550) * (4.0 / 149.0);
+    return 12.0 + (raw - 699) * 0.04;
+}
+
+/*
+ * LFO rate in Fast mode: only these points are known (raw, Hz). Interpolate
+ * between them for an estimate.
+ */
+static const int16_t levia_lfo_fast_raw[] = { 0, 100, 190, 420, 674, 1024 };
+static const double  levia_lfo_fast_hz[]  = { 5.0, 7.0, 10.0, 30.0, 80.0, 150.0 };
+
+/* Custom algorithm grid: does oscillator `mod` (1-8) modulate `car` (1-8)? */
+#define LEVIA_GRID_LINK(patch, mod, car) ((patch)->custom_grid[8 - (mod)][(car) - 1] != 0)
+
+#endif /* LEVIASYNTH_VALUES_H */

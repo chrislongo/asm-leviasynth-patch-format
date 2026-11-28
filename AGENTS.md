@@ -9,6 +9,7 @@ A brief for an AI agent (or a person) building a tool from these docs: a viewer,
 3. [VALUES.md](VALUES.md): converting raw words into what the synth's screen shows.
 4. [ENUMS.md](ENUMS.md): code → name for every list.
 5. [VERIFICATION.md](VERIFICATION.md): known stored → screen pairs. Use them as unit tests.
+6. [`include/`](include): the same information as C headers. Usable directly from C or C++ (structs are packed, little-endian), or as a precise reference when writing a parser in another language. Fields commented "inferred" or "unknown" carry the same caveats as the ~ and ? marks in the docs.
 
 ## Rules for the build
 
