@@ -93,16 +93,16 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 | 6 | frequency, hundredths 0–99 | ✓ | 37 / 38 / 39 | legato / reset / freerun | ~ |
 | 7 | feedback, 512 = 0% | ✓ | 40 | envelope loop: 0 Off, *n* = *n*+1 loops, 50 Inf | ✓ |
 | 8 | ENV Level ±128 | ✓ | 41 | ENV Source 0 Self, 1–3 Env 1–3 | ✓ |
-| 9 | Initial Level 0–128 | ✓ | 42 | Pan ±64 (only used with Osc Stereo on) | ✓ |
+| 9 | Initial Level 0–128: a constant level that adds to the envelope's (w8) | ✓ | 42 | Pan ±64 (only used with Osc Stereo on) | ✓ |
 | 10 | PolyAT ±64 | ✓ | 43 | velocity curve | ~ |
 | 11 | pitch mode 0 Semitone, 1 Ratio, 2 Frequency | ✓ | 44 | Velocity > ENV ±64 | ~ |
 | 12 | Direct Out 0/1 | ✓ | 45 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ~ |
 | 13 | phase 0–360° | ✓ | 46–49 | trigger sources 1–4 ([ENUMS](ENUMS.md#envelope-trigger-sources)) | ~ |
-| 14 | ratio fine, ×100 (−5000…10000 = −50.00…+100.00) | ✓ | 50 | always 0 | |
+| 14 | ratio fine, ×100 (−5000…10000 = −50.00…+100.00), a **percentage** of the ratio: 2.00:50.00 plays at 3× | ✓ | 50 | always 0 | |
 | 15 | cents −50…+50 | ✓ | 51 | keyscale breakpoint, MIDI note (60 = C4) | ✓ |
-| 16 | keytrack, 200 = 0% (300 = 100%) | ✓ | 52 | keyscale Lower Scale 0–1024 = 0–100% | ✓ |
+| 16 | keytrack, 200 = 0% (300 = 100%) | ✓ | 52 | keyscale Lower Scale 0–1024 = 0–100%. **100 % (INIT) = no scaling**, 0 % = the most | ✓ |
 | 17 / 18 | Solo / Mute 0/1 (saved with the patch) | ✓ | 53 / 54 | keyscale lower / upper curve, 64 = Linear | ✓ |
-| 19 | attack | ✓ | 55 | keyscale Upper Scale 0–1024 = 0–100% | ✓ |
+| 19 | attack | ✓ | 55 | keyscale Upper Scale, as Lower Scale (100 % = no scaling) | ✓ |
 | 20 | decay | ✓ | | | |
 | 21 | sustain 0–128 | ✓ | | | |
 | 22 | release | ✓ | | | |
@@ -111,6 +111,8 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 | 25 | Speed Mode 0 Fast, 1 Slow (Slow uses its own time lists, VALUES.md) | ✓ | | | |
 | 26 | BPM Sync 0/1. When on, the synced words w27–w31 are used; the time words keep their values | ✓ | | | |
 | 27–28 | synced attack, decay (Hydrasynth table t10; same order as the envelopes' w9–w13) | ✓ | | | |
+
+How these levels sound (linear loudness, squared modulation depth) is in [VALUES.md](VALUES.md#oscillator-behaviour-measured-from-recordings).
 
 The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14; Frequency → w5.w6 Hz.
 

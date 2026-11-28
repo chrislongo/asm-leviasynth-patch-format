@@ -168,3 +168,21 @@ A patch built with the custom routing 2→1, 4→3, 5→4 and 6→5 and Direct O
 ## Writing files
 
 A single-patch bank written from scratch to §1 (magic, flag 0, count 1, base 0x29, one index entry), holding a copy of a user patch with its name and two words changed, loads on the synth. Re-encoding banks from the §1 layout reproduces them byte for byte, factory and user banks alike, as long as the byte at 0x14 is kept. No checksum was needed anywhere. A second file, with only the name changed, sounds identical to the original patch.
+
+## Oscillator behaviour
+
+Recorded test tones (CAL 1–4): A3 unless noted, sine carrier (Osc 1, ratio 1) and sine modulator (Osc 2), envelopes open, Vibrato, FX and pre-drive off. Index fitted from harmonic levels.
+
+| Setting | Measured |
+|---|---|
+| Modulator ENV Level 16 / 24 / 32 / 48 / 64 / 96 / 128 (keyscale 0 %, see note) | index 0.104 / 0.226 / 0.396 / 0.894 / 1.610 / 3.640 / 6.498 |
+| Initial Level 32, ENV Level 0 | index 0.396, the same as ENV Level 32 |
+| Modulator ratio 0.5 / 1 / 3 / 4 / 9 at level 64 | index 1.65 / 1.61 / 1.14 / 1.02 / 0.45 |
+| Ratio 1 / 4 / 9 at level 64 on A2, keyscale 100 % | index 1.80 / 1.56 / 1.09 |
+| Ratio 2.00 with fine +50.00 | 660 Hz on A3 (3×, so fine is a percentage) |
+| Carrier ENV Level 128 / 64 / 32 / 16 | 0 / −6.2 / −11.6 / −18.1 dB |
+| Sustain 64 / 32 (of 128) | −6.0 / −12.2 dB |
+| Feedback 10 / 20 / 40 / 60 / 80 % | β 0.020 / 0.055 / 0.180 / 0.545 / 2.70 |
+| Decay curves | the table in VALUES.md |
+
+Note: the first rounds had keyscale Lower/Upper at 0 %, which is the strongest scaling (100 % is none). It scales all those readings by the same factor at A3, so the shape of the curves stands, but the absolute constant (7.33) comes from the A2 readings at 100 %. With keyscale at 0 %, ratio 1 at level 64 read 1.01 / 1.63 / 1.18 / 0.54 on A2 / A3 / A4 / A5.

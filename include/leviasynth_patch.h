@@ -65,12 +65,12 @@ typedef struct {
     int16_t freq_hundredths;  /* w6  0-99 */
     int16_t feedback;         /* w7  512 = 0%, see levia_feedback_pct() */
     int16_t env_level;        /* w8  +-128, 512 = 0 */
-    int16_t init_level;       /* w9  0-1024 = 0.0-128.0 */
+    int16_t init_level;       /* w9  0-1024 = 0.0-128.0, adds to env_level */
     int16_t polyat;           /* w10  +-64, 512 = 0 */
     int16_t pitch_mode;       /* w11 LEVIA_PITCH_* */
     int16_t direct_out;       /* w12 0/1 */
     int16_t phase;            /* w13 0-360 degrees */
-    int16_t ratio_fine;       /* w14 x100, -5000..10000 */
+    int16_t ratio_fine;       /* w14 x100, -5000..10000: percent of the ratio (2.00:50.00 = 3x) */
     int16_t cents;            /* w15 -50..+50 */
     int16_t keytrack;         /* w16 200 = 0% (300 = 100%) */
     int16_t solo;             /* w17 0/1 */
@@ -105,10 +105,10 @@ typedef struct {
     int16_t trigger[4];       /* w46-w49 LEVIA_TRIG_* (inferred) */
     int16_t unknown49;        /* w50 always 0 */
     int16_t keyscale_break;   /* w51 MIDI note, 60 = C4 */
-    int16_t keyscale_lower;   /* w52 0-1024 = 0-100% */
+    int16_t keyscale_lower;   /* w52 0-1024 = 0-100%; 1024 (INIT) = no scaling, 0 = most */
     int16_t keyscale_lcurve;  /* w53 64 = Linear */
     int16_t keyscale_ucurve;  /* w54 64 = Linear */
-    int16_t keyscale_upper;   /* w55 0-1024 = 0-100% */
+    int16_t keyscale_upper;   /* w55 as keyscale_lower */
 } levia_osc;
 
 LEVIA_STATIC_ASSERT(sizeof(levia_osc) == 112, "osc block size");

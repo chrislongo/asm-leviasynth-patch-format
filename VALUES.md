@@ -109,6 +109,40 @@ The synth shows whole-bar values with a ' (8', 64', 272'). INIT's 20 is 1/1 in S
 
 **Synced delay and fade-in** (LFO w12, w13) use table t10, like the envelopes. In Slow mode the list starts 13 places on: raw 1 = 1/4.
 
+## Oscillator behaviour (measured from recordings)
+
+How the stored values *sound*, which matters for converters (from DX7 voices, say) and for editors that draw envelopes or meter depth. Measured on recordings of steady test notes: two sine oscillators at A3 (220 Hz) or A2, envelopes held open, vibrato, FX and pre-drive off. (Early rounds had keyscale at 0 % by mistake; the constant below comes from readings at 100 %.) Modulation depth was fitted from the harmonic levels (Bessel functions, under 0.6 dB rms). See [VERIFICATION.md](VERIFICATION.md#oscillator-behaviour) for the readings and [METHOD.md](METHOD.md#calibrating-from-recordings) for how.
+
+**Loudness is linear in level.** Halving ENV Level (or sustain) drops the output by 6 dB: 128 / 64 / 32 / 16 → 0 / −6.2 / −11.6 / −18.1 dB.
+
+**Initial Level and ENV Level add.** Initial Level 32 with ENV Level 0 gives exactly the same modulation as the reverse.
+
+**Phase-modulation depth goes with level squared, and rolls off with the modulator's frequency.** In Phase Mod mode, with the modulator's frequency `f` in Hz:
+
+```
+index (radians) ≈ 7.33 · (level / 128)² / √(1 + (f / 625)²)
+```
+
+The fit is within about 7 % from level 16 to 128 and from 110 Hz to 2 kHz. At full level that's about 7.2 rad with the modulator at 110 Hz, 6.9 at 220 Hz and 3.9 at 1 kHz. The roll-off follows frequency in Hz, not ratio: the same patch is brighter on low notes than on high ones. Because depth is squared, a modulator's envelope changes its depth twice as fast in dB as it changes its level.
+
+**Feedback.** Feedback % against the index of a self-modulating sine, `y = sin(φ + β · avg(last two outputs))`, at level 64:
+
+| Feedback | 10 % | 20 % | 40 % | 60 % | 80 % | 100 % |
+|---|---|---|---|---|---|---|
+| β (rad) | 0.020 | 0.055 | 0.180 | 0.545 | 2.70 | noisy, doesn't fit the model |
+
+**Decay curve shapes.** Time to fall by each amount, for a 4.09 s decay to zero (raw 688):
+
+| Curve | −6 dB | −12 dB | −20 dB | −30 dB | −40 dB |
+|---|---|---|---|---|---|
+| Linear (64) | 2.08 s | 3.10 | 3.70 | 3.98 | – |
+| Exp 16 (80) | 1.60 | 2.62 | 3.42 | 3.86 | – |
+| Exp 32 (96, INIT) | 1.22 | 2.07 | 2.82 | 3.38 | 3.69 |
+| Exp 48 (112) | 0.49 | 1.32 | 2.34 | 3.12 | 3.56 |
+| Exp 64 (128) | 0.22 | 0.40 | 0.64 | 1.02 | 1.76 |
+
+Exp 48 is closest to a straight line in dB (a constant fall in dB per second, like a DX7 envelope). Exp 32, the INIT default, holds the level up for the first second or so; Exp 64 drops fast and then trails off.
+
 ## FX parameters
 
 The five parameter words (Pre-FX at 0x500, Post-FX at 0x530) depend on the FX type. Each knob below names its display table or its formula. "raw−180" means show `raw − 180`.

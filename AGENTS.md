@@ -24,11 +24,21 @@ A brief for an AI agent (or a person) building a tool from these docs: a viewer,
 - **Unknown values happen.** Factory patches contain values outside documented ranges. Show `?n`, never crash.
 - **Round-tripping:** to write files, copy the original bytes and change only the fields you understand. Keep unknown words, the extension chunk and the bytes after string terminators exactly as read. There's no checksum; keep the bank's byte 0x14 and rebuild the index (FORMAT.md §1).
 
+## Converting from other synths
+
+If you're converting voices from another FM synth (a DX7, say), match what you hear, not the numbers on the knobs:
+
+- Use the measured curves in [VALUES.md](VALUES.md#oscillator-behaviour-measured-from-recordings): loudness linear in level, phase-mod depth ∝ level² with a roll-off above about 625 Hz, the feedback table, and the decay-curve shapes (Exp 48 is the closest to a straight-line fall in dB).
+- Start from an INIT patch, then turn off what INIT adds: Vibrato Amount (0x5C) to 0, analog pre-drive (0x4DE) to 0, Carrier Detune (0x5A) to 64.
+- Keyscale Lower/Upper Scale 1024 means no scaling.
+- An envelope that ends above zero can be kept with Initial Level as a floor, since it adds to ENV Level.
+- Check results against a recording, not by ear alone (see [METHOD.md](METHOD.md#calibrating-from-recordings)).
+
 ## Test data
 
 - **Don't commit ASM's factory banks** or other people's patch packs to your repository. They're copyrighted sound content.
 - Ask the user for their own banks, or have them save a few patches from INIT. Each pair in VERIFICATION.md gives the stored value and the expected screen value, so tests can build a patch body in memory: start from zeros, set the word, check the decoded output.
-- **To create patches, start from an INIT patch** the user saved on their synth, not from zeros. Several undecoded words have non-zero defaults (0x550–0x56D, 0xCCA), and INIT isn't neutral (curves 96, Carrier Detune +10 cents, the digital filter an open high-pass).
+- **To create patches, start from an INIT patch** the user saved on their synth, not from zeros. Several undecoded words have non-zero defaults (0x550–0x56D, 0xCCA), and INIT isn't neutral (curves 96, Carrier Detune +10 cents, Vibrato 2.0, pre-drive 16.0, the digital filter an open high-pass).
 
 ## Ground rules
 

@@ -35,6 +35,19 @@ Three more techniques did a lot of the work:
 - **Distinct values.** Set every knob on a page to a different, recognisable number (10, 20, 30 …). One diff then maps every field on the page.
 - **Combined patches.** Take that further: change dozens of settings across the whole patch in one go (filters, envelopes, LFOs, arp, macros), each to a value nothing else uses. Test patch K1 mapped about 60 settings at once. It also caught a layout mistake: an unexpected change pointed at the real location of the oscillator Mode words.
 
+## Calibrating from recordings
+
+The file says what a knob is set to; recordings say what it does. To measure how the synth responds (FM depth, loudness, envelope shapes), make test patches that hold one steady, simple tone, and record them.
+
+1. **Keep each tone simple.** One sine carrier and at most one sine modulator, envelopes held open (sustain full, attack 0), and everything else neutral: Vibrato 0, FX off, pre-drive 0, Carrier Detune 64, keyscale 100 %. Change one value from patch to patch.
+2. **Record dry**, one WAV with the patches in order, each held about 2 s with a second of silence between them. Play the same note throughout (A3 here).
+3. **Measure.** Split the recording at the silences, take a spectrum from the middle of each note, and read the harmonic levels.
+   - For FM depth, fit the modulation index with Bessel functions. With carrier and modulator at ratio 1, harmonic *h* has amplitude |J<sub>h−1</sub>(β) + (−1)<sup>h</sup> J<sub>h+1</sub>(β)|. Other ratios fold the same way.
+   - For envelope shapes, time the level's fall to −6, −12, −20, −30 and −40 dB.
+4. **Check the neutral settings first.** An early round here had keyscale at 0 % (believed to be "off"), which bent every reading by note. A value that changes with the note you play, when nothing in the patch should, points at keyscale.
+
+A reference renderer for the other synth (for DX7 voices, an offline render from an msfa-based engine) gives the target to compare against, partial by partial and over time.
+
 ## Test patches used so far
 
 | Patch | Setup | Settled |
@@ -51,6 +64,7 @@ Three more techniques did a lot of the work:
 | K3 | ENV 1–5 BPM on at 1/16 … 1/1; LFO 1–3 Slow and 4–5 Fast, BPM on, at distinct divisions | synced words for envelopes and LFOs, both LFO division lists |
 | K4 | ENV 1 and Osc 1 with five distinct synced segments; LFO synced delay and fade-in (Fast and Slow); slowest Slow synced rates | synced segment order, LFO synced delay/fade-in, long Slow divisions |
 | L1 | LFO 1–5 Slow at 5, 8, 12, 18, 25 Hz | Slow rate curve |
+| CAL 1–4 | Recorded two-oscillator tones: modulator level, Initial vs ENV level, feedback, ratio fine, loudness, sustain, decay curves, modulator ratio and note | the oscillator-behaviour section of VALUES.md |
 | L2 | LFO 1–5 Fast at 5, 10, 30, 80, 150 Hz | Speed Mode word, Fast rate points |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
 
@@ -63,6 +77,8 @@ Three more techniques did a lot of the work:
 | LFO Fast rates between known points | More L2-style patches |
 | Envelope Speed Mode (ENV w7) and its Slow times | ENV 1–5 in Slow mode with distinct times |
 | Unknown words: FX +14, 0x53E–0x56D, 0x9D4, 0xC68, 0xCC8 | Not targeted yet |
+| Velocity response (osc Velocity) and keyscale shape (how fast level falls per octave at 0 %) | Recorded test tones at several velocities, and on several notes with keyscale at 0 % |
+| Feedback at levels other than 64 | The feedback series repeated at level 128 |
 | Sequencer extension chunk (§12) | Sequences of 1, 2, 3 notes on known steps, plus a diff of each |
 | `.Leviasynthmulti`, `.Leviasynthbackup` | Not started |
 

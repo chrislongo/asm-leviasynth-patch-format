@@ -42,6 +42,7 @@ Most of the fixed 5120-byte patch body is decoded, with confidence marked on eve
 | Voice pages: polyphony, unison, panner, vibrato, glide, bit depth, scale, key lock… | ✓ |
 | Arpeggiator, tempo | ✓ |
 | Writing banks (no checksum; written files load on the synth) | ✓ |
+| Oscillator behaviour: loudness, FM depth, feedback, decay-curve shapes (measured from recordings) | ✓ |
 | Mod matrix (32 routes) and macros (8 × 8) | ✓ |
 | Sequencer data (extension chunk after byte 5120) | not decoded |
 | `.Leviasynthmulti` and `.Leviasynthbackup` files | not started |
@@ -56,7 +57,9 @@ Findings that are easy to get wrong:
 - **Stored list orders don't always match the manual.** Delay types follow the Hydrasynth's order. Reverb types follow neither: 0 Room, 1 Hall, 2 Plate, 3 Cloud.
 - **BPM-synced values have their own words.** The Hydrasynth reuses the time and rate words when BPM Sync is on; the Leviasynth stores divisions separately (envelope w9–w13, LFO w11), so read those, not the time words.
 - **Fast-mode times use the Hydrasynth tables. Slow mode doesn't**: it has its own round-number lists (100 ms … 600 s), as do LFO rates.
-- **INIT isn't neutral.** The default curves are Log 32 / Exp 32 rather than linear, Carrier Detune is +10 cents, and the digital filter starts as an open high-pass (Morph 128, Cutoff 0).
+- **INIT isn't neutral.** The default curves are Log 32 / Exp 32 rather than linear, Carrier Detune is +10 cents, Vibrato Amount is 2.0, the analog filter's pre-drive is 16.0 (it adds audible intermodulation to rich FM tones), and the digital filter starts as an open high-pass (Morph 128, Cutoff 0).
+- **Keyscale 100 % means no scaling.** It's the INIT value; 0 % is the strongest scaling, not none.
+- **Levels sound linear, but FM depth is squared.** Loudness follows the level knob linearly, while phase-modulation depth goes with level² and falls off above about 625 Hz of modulator frequency. Measured curves are in [VALUES.md](VALUES.md#oscillator-behaviour-measured-from-recordings).
 - **There's no checksum.** Copy a patch's bytes, change the words you understand, and the synth loads it.
 - **One combined test patch beats twenty small ones.** Set many settings at once, each to a value no other setting uses, and a single diff maps them all. [METHOD.md](METHOD.md#the-loop) explains.
 

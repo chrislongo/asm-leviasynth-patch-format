@@ -15,6 +15,7 @@
 #ifndef LEVIASYNTH_VALUES_H
 #define LEVIASYNTH_VALUES_H
 
+#include <math.h>
 #include <stdint.h>
 
 /* Hydrasynth display tables (index = raw value), by hydrasynth-editor index. */
@@ -129,6 +130,17 @@ static inline double levia_lfo_rate_slow_hz(int16_t raw)
  */
 static const int16_t levia_lfo_fast_raw[] = { 0, 100, 190, 420, 674, 1024 };
 static const double  levia_lfo_fast_hz[]  = { 5.0, 7.0, 10.0, 30.0, 80.0, 150.0 };
+
+/*
+ * Measured from recordings (VALUES.md, "Oscillator behaviour"): phase-mod depth in radians
+ * of a modulator at ENV/Initial level `level` (0-128, the two add) and frequency `hz`.
+ * About 7 % accurate. Carrier loudness, by contrast, is linear in level.
+ */
+static inline double levia_pm_index(double level, double hz)
+{
+    double l = level / 128.0;
+    return 7.33 * l * l / sqrt(1.0 + (hz / 625.0) * (hz / 625.0));
+}
 
 /* Custom algorithm grid: does oscillator `mod` (1-8) modulate `car` (1-8)?
  * Only meaningful when algorithm_mode == LEVIA_ALGOMODE_CUSTOM. */
