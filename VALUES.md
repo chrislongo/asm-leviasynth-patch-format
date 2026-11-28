@@ -42,7 +42,25 @@ The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydras
 
 The INIT patch stores 96 in every curve, which the screen shows as **Log 32** (attack) and **Exp 32** (decay, release). Nothing is linear by default.
 
-**Not shared:** the LFO rate table differs (the Leviasynth has Slow and Fast ranges; the Hydrasynth has one). Slow-mode envelope times (up to 600 s) aren't covered by any known table yet.
+**Not shared:** the LFO rate table differs (the Leviasynth has Slow and Fast ranges; the Hydrasynth has one), and so do the Slow-mode envelope times below.
+
+## Envelope times, Speed = Slow ✓ at these points
+
+Slow mode has its own lists with round values. Attack and Hold share one list, and Decay and Release another, like Fast mode. They're read off the synth (test patch K2), indexed by step = raw >> 3. Between points the values are unknown: interpolating on a log scale gets close.
+
+| Attack / Hold step | 1 | 10 | 35 | 45 | 55 | 72 | 84 | 90 | 113 | 121 | 128 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| shown | 100 ms | 1.0 s | 5.0 s | 10 s | 20 s | 60 s | 120 s | 150 s | 300 s | 460 s | 600 s (manual max) |
+
+| Decay / Release step | 5 | 6 | 25 | 45 | 65 | 78 | 98 | 113 | 128 |
+|---|---|---|---|---|---|---|---|---|---|
+| shown | 500 ms | 600 ms | 3.0 s | 10 s | 40 s | 100 s | 300 s | 600 s | 900 s (manual max) |
+
+| Delay (0–127) | 33 | 66 | 90 | 100 | 108 | 113 | 121 | 127 |
+|---|---|---|---|---|---|---|---|---|
+| shown | 104 ms | 1.02 s | 5.12 s | 10.0 s | 20.0 s | 30.0 s | 46.0 s | 60 s (manual max) |
+
+Fast-mode maxima, also checked in K2: Attack 36.0 s, Decay and Release 60.0 s, Delay 32.0 s, Hold 36.0 s, matching the Hydrasynth tables.
 
 ## Algorithm morph position ✓
 

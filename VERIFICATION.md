@@ -120,6 +120,23 @@ Every value set landed on its own word. Highlights, stored → screen:
 | Reverb type, colour (0x41), macro knob / button | 2, 16 → 17, 512 / 912 | Plate, (changed), 64.0 / +100 |
 | VoiceMod 1–3 | 138, 108, 158 | +10, −20, +30 |
 
+## Slow-mode envelopes (patch K2)
+
+Osc 1–7 in Slow mode, Osc 8 left in Fast (its values double as a check of the Fast maxima).
+
+| Osc | Attack | Decay | Release | Delay | Hold |
+|---|---|---|---|---|---|
+| 1 | 12 → 100 ms | 49 → 600 ms | 45 → 500 ms | 33 → 104 ms | 15 → 100 ms |
+| 2 | 81 → 1.0 s | 206 → 3.0 s | 205 → 3.0 s | 66 → 1.02 s | 86 → 1.0 s |
+| 3 | 281 → 5.0 s | 365 → 10 s | 364 → 10 s | 90 → 5.12 s | 364 → 10 s |
+| 4 | 446 → 20 s | 521 → 40 s | 525 → 40 s | 100 → 10.0 s | 580 → 60 s |
+| 5 | 580 → 60 s | 627 → 100 s | 627 → 100 s | 108 → 20.0 s | 678 → 120 s |
+| 6 | 726 → 150 s | 787 → 300 s | 790 → 300 s | 113 → 30.0 s | 909 → 300 s |
+| 7 | 907 → 300 s | 904 → 600 s | 910 → 600 s | 121 → 46.0 s | 968 → 460 s |
+| 8 (Fast) | 1024 → 36.0 s | 1024 → 60.0 s | 1024 → 60.0 s | 127 → 32.0 s | 1024 → 36.0 s |
+
+Speed Mode (osc w25) is 1 on Osc 1–7 and 0 on Osc 8.
+
 ## Algorithm
 
 A patch built with the custom routing 2→1, 4→3, 5→4 and 6→5 and Direct Out on Osc 1 and 3 decodes to exactly that routing using the grid rule in FORMAT.md §4.

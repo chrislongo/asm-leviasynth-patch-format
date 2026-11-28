@@ -30,7 +30,7 @@ About 90% of the fixed 5120-byte patch body is decoded, with confidence marked o
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)
 - **?** guess, still needs a test patch
 
-Still open: digital filter resonance vs morph, Slow-mode envelope times, LFO BPM-sync divisions, and the sequencer extension chunk. [METHOD.md](METHOD.md#open-items) lists the test patch that would settle each.
+Still open: digital filter resonance vs morph, LFO BPM-sync divisions, and the sequencer extension chunk. [METHOD.md](METHOD.md#open-items) lists the test patch that would settle each.
 
 ## The Hydrasynth connection
 

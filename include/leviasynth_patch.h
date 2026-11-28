@@ -81,7 +81,7 @@ typedef struct {
     int16_t release;          /* w22 table t11 */
     int16_t delay;            /* w23 0-127, table t13 (inferred) */
     int16_t hold;             /* w24 table t9 (inferred) */
-    int16_t speed_mode;       /* w25 rarely set; Slow? (unknown) */
+    int16_t speed_mode;       /* w25 0 Fast, 1 Slow (Slow uses its own time lists) */
     int16_t bpm_sync;         /* w26 0/1 (inferred) */
     int16_t unknown26[5];     /* w27-w31 BPM-sync related, usually 0 */
     int16_t velocity;         /* w32 +-64, 512 = 0 */

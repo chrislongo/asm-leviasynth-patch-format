@@ -104,7 +104,7 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 | 22 | release | ✓ | | | |
 | 23 | delay (0–127 table) | ~ | | | |
 | 24 | hold | ~ | | | |
-| 25 | Speed Mode? (rarely set) | ? | | | |
+| 25 | Speed Mode 0 Fast, 1 Slow (Slow uses its own time lists, VALUES.md) | ✓ | | | |
 | 26 | BPM Sync 0/1. When on, the time words hold a division index | ~ | | | |
 | 27–28 | (BPM-sync related, usually 0) | ? | | | |
 
