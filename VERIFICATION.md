@@ -164,3 +164,7 @@ The attack and rate words kept their INIT values.
 ## Algorithm
 
 A patch built with the custom routing 2→1, 4→3, 5→4 and 6→5 and Direct Out on Osc 1 and 3 decodes to exactly that routing using the grid rule in FORMAT.md §4.
+
+## Writing files
+
+A single-patch bank written from scratch to §1 (magic, flag 0, count 1, base 0x29, one index entry), holding a copy of a user patch with its name and two words changed, loads on the synth. Re-encoding banks from the §1 layout reproduces them byte for byte, factory and user banks alike, as long as the byte at 0x14 is kept. No checksum was needed anywhere.
