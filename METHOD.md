@@ -47,6 +47,7 @@ Three more techniques did a lot of the work:
 | T12c | Random Phase alone, Panner Mode alone, Snap Off | the Voice switches |
 | T12b | Polyphony Poly Reassign (Voice Limit 7), Mono Hi, Unison Lo | Polyphony list, Voice Limit |
 | K2 | Osc 1–7 in Slow mode with distinct Attack, Decay, Release, Delay and Hold (5 group-page photos) | Slow time lists, Speed Mode word |
+| K3 | ENV 1–5 BPM on at 1/16 … 1/1; LFO 1–3 Slow and 4–5 Fast, BPM on, at distinct divisions | synced words for envelopes and LFOs, both LFO division lists |
 | K1 | One patch, ~60 settings at distinct values across filters, envelopes, LFOs, keyscale, algorithm, arp, macros | filter order, envelope/LFO options, arp, morph, macro values |
 | L1 | LFO 1–5 Slow at 5, 8, 12, 18, 25 Hz | Slow rate curve |
 | L2 | LFO 1–5 Fast at 5, 10, 30, 80, 150 Hz | Speed Mode word, Fast rate points |
@@ -59,8 +60,9 @@ Three more techniques did a lot of the work:
 | Digital filter drive and drive position | LP Ldr24 with Drive 70, Drive Pos Post |
 | LFO delay and fade-in display tables | LFO delay and fade-in at several values, with readings |
 | LFO Fast rates between known points | More L2-style patches |
-| LFO and envelope BPM-sync divisions | LFOs and envelopes with BPM Sync on at distinct divisions |
-| Algorithm mode (Single/Morph/Custom) flag | not found yet: K1 set Morph but no separate mode word changed |
+| Order of the other synced envelope words (env w10–w13, osc w27–w31) | ENV 1 and Osc 1 with BPM on: Delay 1/16, Attack 1/8, Hold 1/4, Decay 1/2, Release 1/1 |
+| LFO synced delay and fade-in (w12, w13) | LFO with BPM on, Delay 1/8, Fade-in 1/4 |
+| Slow synced LFO divisions longer than 64 (raw 0–12) | LFO Slow, BPM on, the five slowest settings with readings |
 | Sequencer extension chunk (§12) | Sequences of 1, 2, 3 notes on known steps, plus a diff of each |
 | `.Leviasynthmulti`, `.Leviasynthbackup` | Not started |
 

@@ -137,6 +137,20 @@ Osc 1–7 in Slow mode, Osc 8 left in Fast (its values double as a check of the 
 
 Speed Mode (osc w25) is 1 on Osc 1–7 and 0 on Osc 8.
 
+## BPM sync (patch K3)
+
+From INIT: ENV 1–5 BPM Sync on with five Attack divisions; LFO 1–3 Slow and LFO 4–5 Fast, BPM Sync on.
+
+| Setting | Stored | Screen |
+|---|---|---|
+| ENV 1–5 BPM Sync (w4) | 1 | On |
+| ENV 1–5 synced Attack (w9) | 8, 11, 14, 17, 20 | 1/16, 1/8, 1/4, 1/2, 1/1 (t10) |
+| LFO 1–5 BPM Sync (w2) | 1 | On |
+| LFO 1–3 synced rate (w11), Slow | 26, 20, 18 | 1/4, 1/1, 8 (t18 at raw − 13) |
+| LFO 4–5 synced rate (w11), Fast | 19, 26 | 1/16, 1/64 T (t18) |
+
+The attack and rate words kept their INIT values.
+
 ## Algorithm
 
 A patch built with the custom routing 2→1, 4→3, 5→4 and 6→5 and Direct Out on Osc 1 and 3 decodes to exactly that routing using the grid rule in FORMAT.md §4.

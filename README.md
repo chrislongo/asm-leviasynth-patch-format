@@ -37,8 +37,8 @@ Most of the fixed 5120-byte patch body is decoded, with confidence marked on eve
 | Algorithm: mode (Single/Morph/Custom), number, morph list and position, custom routing grid | ✓ |
 | Digital and analog filters, VCA | ✓ (digital drive and drive position ~) |
 | Effects: Pre-FX, Delay, Reverb, Post-FX, all parameters | ✓ |
-| Envelopes 1–5 and the oscillator envelopes, Fast and Slow time lists | ✓ (BPM-synced divisions ~) |
-| LFOs 1–5, step values, Slow rates | ✓ (Fast rates between known points, delay scale, BPM divisions: open) |
+| Envelopes 1–5 and the oscillator envelopes, Fast and Slow time lists, BPM-synced attack | ✓ (other synced segments ~) |
+| LFOs 1–5, step values, Slow rates, BPM-synced rates | ✓ (Fast rates between known points, delay scale, longest Slow divisions: open) |
 | Voice pages: polyphony, unison, panner, vibrato, glide, bit depth, scale, key lock… | ✓ |
 | Arpeggiator, tempo | ✓ |
 | Mod matrix (32 routes) and macros (8 × 8) | ✓ |
@@ -53,6 +53,7 @@ Findings that are easy to get wrong:
 
 - **Oscillator blocks start at 0x0AE**, with the Mode word first. The word after the last block (0x42E) is the **algorithm mode**. Use that word, not the routing grid, to tell a custom algorithm: the grid can hold leftover cells.
 - **Stored list orders don't always match the manual.** Delay types follow the Hydrasynth's order. Reverb types follow neither: 0 Room, 1 Hall, 2 Plate, 3 Cloud.
+- **BPM-synced values have their own words.** The Hydrasynth reuses the time and rate words when BPM Sync is on; the Leviasynth stores divisions separately (envelope w9–w13, LFO w11), so read those, not the time words.
 - **Fast-mode times use the Hydrasynth tables. Slow mode doesn't**: it has its own round-number lists (100 ms … 600 s), as do LFO rates.
 - **INIT isn't neutral.** The default curves are Log 32 / Exp 32 rather than linear, Carrier Detune is +10 cents, and the digital filter starts as an open high-pass (Morph 128, Cutoff 0).
 - **One combined test patch beats twenty small ones.** Set many settings at once, each to a value no other setting uses, and a single diff maps them all. [METHOD.md](METHOD.md#the-loop) explains.

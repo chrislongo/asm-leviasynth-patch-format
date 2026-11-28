@@ -28,6 +28,7 @@ enum {
     LEVIA_TABLE_CURVE        = 12, /* decay/release curve, Log -64 .. Exp 64 */
     LEVIA_TABLE_ENV_DELAY    = 13, /* env and LFO delay, 0-127 -> 0 ms - 32 s */
     LEVIA_TABLE_LFO_FADE     = 16, /* LFO fade-in, 0-127 */
+    LEVIA_TABLE_LFO_SYNC     = 18, /* BPM-synced LFO rate: 64, 32 ... 1/64 T (0-26) */
     LEVIA_TABLE_FX_RATE      = 28, /* chorus/flanger/phaser/tremolo/rotary rate, Hz */
     LEVIA_TABLE_LOFI_CUTOFF  = 29,
     LEVIA_TABLE_LOFI_RESO    = 30,
@@ -95,6 +96,15 @@ static inline double levia_ratio(int16_t raw)
  * at 72, 86, 100, 292, 400, 423, 550, 699, 849 and 1024. The 550-699 stretch
  * (8 -> 12 Hz) is interpolated, so it may be slightly off.
  */
+/* Synced LFO rate (lfo.sync_rate) -> index into table t18 (64, 32 ... 1/64 T),
+   or -1 when not decoded. Fast reads t18 directly. Slow is the same list 13 places on
+   (13 = 64 ... 26 = 1/4); Slow 0-12 are divisions longer than 64, not read yet. */
+static inline int levia_lfo_sync_index(int16_t raw, int fast)
+{
+    int i = fast ? raw : raw - 13;
+    return (i >= 0 && i <= 26) ? i : -1;
+}
+
 static inline double levia_lfo_rate_slow_hz(int16_t raw)
 {
     if (raw <= 300) return raw / 100.0;

@@ -82,8 +82,12 @@ typedef struct {
     int16_t delay;            /* w23 0-127, table t13 (inferred) */
     int16_t hold;             /* w24 table t9 (inferred) */
     int16_t speed_mode;       /* w25 0 Fast, 1 Slow (Slow uses its own time lists) */
-    int16_t bpm_sync;         /* w26 0/1 (inferred) */
-    int16_t unknown26[5];     /* w27-w31 BPM-sync related, usually 0 */
+    int16_t bpm_sync;         /* w26 0/1 */
+    int16_t sync_attack;      /* w27 synced divisions, table t10. Order of w27-w31 assumed */
+    int16_t sync_decay;       /* w28   to match levia_env (inferred) */
+    int16_t sync_release;     /* w29 */
+    int16_t sync_delay;       /* w30 */
+    int16_t sync_hold;        /* w31 */
     int16_t velocity;         /* w32 +-64, 512 = 0 */
     int16_t attack_curve;     /* w33 0-128, table t8 (96 = Log 32) */
     int16_t decay_curve;      /* w34 0-128, table t12 (96 = Exp 32) */
@@ -114,16 +118,20 @@ LEVIA_STATIC_ASSERT(sizeof(levia_osc) == 112, "osc block size");
 /* ------------------------------------------------------------------------ */
 
 typedef struct {
-    int16_t attack;           /* w0  table t9; BPM sync on: t10 index */
+    int16_t attack;           /* w0  table t9 (unchanged when BPM sync is on) */
     int16_t decay;            /* w1  table t11 */
     int16_t sustain;          /* w2  0-1024 = 0.0-128.0 */
     int16_t release;          /* w3  table t11 */
-    int16_t bpm_sync;         /* w4  0/1 (inferred) */
+    int16_t bpm_sync;         /* w4  0/1 */
     int16_t delay;            /* w5  0-127, table t13 (inferred) */
     int16_t hold;             /* w6  table t9 (inferred) */
     int16_t speed_mode;       /* w7  rarely set (unknown) */
     int16_t level;            /* w8  0-1024 = 0.0-128.0 */
-    int16_t unknown9[5];      /* w9-w13 usually 0 */
+    int16_t sync_attack;      /* w9  synced attack, table t10 (used when bpm_sync = 1) */
+    int16_t sync_decay;       /* w10 synced segments, table t10; w10-w13 order */
+    int16_t sync_release;     /* w11   assumed from the time words (inferred) */
+    int16_t sync_delay;       /* w12 */
+    int16_t sync_hold;        /* w13 */
     int16_t attack_curve;     /* w14 table t8 */
     int16_t decay_curve;      /* w15 table t12 */
     int16_t quantize;         /* w16 0-8 */
@@ -147,7 +155,7 @@ LEVIA_STATIC_ASSERT(sizeof(levia_env) == 58, "envelope block size");
 typedef struct {
     int16_t wave;             /* w0  LEVIA_LFOWAVE_* */
     int16_t rate;             /* w1  see levia_lfo_rate_slow_hz(); Fast: VALUES.md */
-    int16_t bpm_sync;         /* w2  0/1 (by elimination) */
+    int16_t bpm_sync;         /* w2  0/1 */
     int16_t trig_sync;        /* w3  0 Poly, 1 Single, 2 Off */
     int16_t speed_mode;       /* w4  0 Slow, 1 Fast */
     int16_t delay;            /* w5  0-127 (display unconfirmed: 1 showed "2.0") */
@@ -156,7 +164,9 @@ typedef struct {
     int16_t phase;            /* w8  0-360 degrees */
     int16_t phase_stagger;    /* w9  0-360 degrees */
     int16_t level;            /* w10 0-1024 = 0.0-128.0 */
-    int16_t sync_settings[3]; /* w11-w13 BPM-sync related (w11 default 20) */
+    int16_t sync_rate;        /* w11 synced rate, levia_lfo_sync_index() (INIT 20 = 1/1) */
+    int16_t sync_delay;       /* w12 synced delay (inferred, Hydrasynth field) */
+    int16_t sync_fade_in;     /* w13 synced fade-in (inferred, Hydrasynth field) */
     int16_t steps;            /* w14 2-64 */
     int16_t smooth;           /* w15 0-127 */
     int16_t one_shot;         /* w16 0 Off, 1 On, 2 Step */
