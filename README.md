@@ -24,13 +24,38 @@ This repository holds **documentation only**: no tools, no patches, and nothing 
 
 ## Status
 
-About 90% of the fixed 5120-byte patch body is decoded, with confidence marked on every field:
+Most of the fixed 5120-byte patch body is decoded, with confidence marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)
 - **?** guess, still needs a test patch
 
-Still open: digital filter resonance vs morph, LFO BPM-sync divisions, and the sequencer extension chunk. [METHOD.md](METHOD.md#open-items) lists the test patch that would settle each.
+| Area | State |
+|---|---|
+| Bank container, patch header, names, colour | ✓ |
+| Oscillators (mode, wave, pitch, levels, envelope, keyscale, solo/mute) | ✓ |
+| Algorithm: mode (Single/Morph/Custom), number, morph list and position, custom routing grid | ✓ |
+| Digital and analog filters, VCA | ✓ (digital drive and drive position ~) |
+| Effects: Pre-FX, Delay, Reverb, Post-FX, all parameters | ✓ |
+| Envelopes 1–5 and the oscillator envelopes, Fast and Slow time lists | ✓ (BPM-synced divisions ~) |
+| LFOs 1–5, step values, Slow rates | ✓ (Fast rates between known points, delay scale, BPM divisions: open) |
+| Voice pages: polyphony, unison, panner, vibrato, glide, bit depth, scale, key lock… | ✓ |
+| Arpeggiator, tempo | ✓ |
+| Mod matrix (32 routes) and macros (8 × 8) | ✓ |
+| Sequencer data (extension chunk after byte 5120) | not decoded |
+| `.Leviasynthmulti` and `.Leviasynthbackup` files | not started |
+
+[METHOD.md](METHOD.md#open-items) lists the test patch that would settle each open item.
+
+## Things worth knowing
+
+Findings that are easy to get wrong:
+
+- **Oscillator blocks start at 0x0AE**, with the Mode word first. The word after the last block (0x42E) is the **algorithm mode**. Use that word, not the routing grid, to tell a custom algorithm: the grid can hold leftover cells.
+- **Stored list orders don't always match the manual.** Delay types follow the Hydrasynth's order. Reverb types follow neither: 0 Room, 1 Hall, 2 Plate, 3 Cloud.
+- **Fast-mode times use the Hydrasynth tables. Slow mode doesn't**: it has its own round-number lists (100 ms … 600 s), as do LFO rates.
+- **INIT isn't neutral.** The default curves are Log 32 / Exp 32 rather than linear, Carrier Detune is +10 cents, and the digital filter starts as an open high-pass (Morph 128, Cutoff 0).
+- **One combined test patch beats twenty small ones.** Set many settings at once, each to a value no other setting uses, and a single diff maps them all. [METHOD.md](METHOD.md#the-loop) explains.
 
 ## The Hydrasynth connection
 
@@ -54,7 +79,7 @@ Data in these docs comes from:
 | [privatepublic-de/hydrasynth-editor](https://github.com/privatepublic-de/hydrasynth-editor), `src/params/generated.ts` (`DISPLAY_TABLES`, `CHOICE_TABLES`), commit `7b8df27` | Display tables for times and FX values, the Hydrasynth field order (envelopes, LFOs, delay, reverb), and the per-type FX parameter layout | MIT |
 | [eclab/edisyn](https://github.com/eclab/edisyn), `edisyn/synth/asmhydrasynth/` (`ASMHydrasynth.java`, `info/SysexPatchFormat.txt`) | Hydrasynth lists and patch layout, used for cross-checks (delay type order, quantize labels). It's also the original source of hydrasynth-editor's tables | Apache-2.0 |
 
-No data came from ASM Manager, the firmware, or any other ASM software (see [METHOD.md](METHOD.md#ground-rules)).
+No data came from ASM Manager, the firmware, or any other ASM software (see [METHOD.md](METHOD.md#ground-rules)). The firmware update file is encrypted, and it stays that way.
 
 ## Contributing
 

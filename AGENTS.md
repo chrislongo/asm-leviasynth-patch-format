@@ -18,6 +18,8 @@ A brief for an AI agent (or a person) building a tool from these docs: a viewer,
 - **Respect the confidence marks.** Show ✓ and ~ fields in real units. Show ? fields as raw numbers, visibly marked as undecoded, rather than guessing a unit.
 - **Use the published display tables** for times and FX values (hydrasynth-editor `DISPLAY_TABLES`, MIT, or Edisyn, Apache-2.0). Keep their licence notice with any copy, and don't retype them by hand.
 - **Lists that differ from the manual:** delay types and reverb types are stored in a different order from the manual's (see ENUMS.md).
+- **Oscillator blocks start at 0x0AE with Mode first**, and the algorithm mode sits at 0x42E. Older copies of these notes had the blocks at 0x0B0.
+- **Check Speed Mode before converting times:** Fast uses the Hydrasynth tables, Slow uses the lists in VALUES.md.
 - **Unknown values happen.** Factory patches contain values outside documented ranges. Show `?n`, never crash.
 - **Round-tripping:** to write files, copy the original bytes and change only the fields you understand. Keep unknown words, the extension chunk and the bytes after string terminators exactly as read.
 

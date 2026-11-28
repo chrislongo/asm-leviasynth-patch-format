@@ -29,10 +29,11 @@ If a finding can't be reached the in-bounds way, it stays open.
 5. **Diff the patch against INIT.** Each changed word belongs to the knob you turned. The value you wrote down gives the scaling.
 6. **Check it against the corpus.** A new reading should agree with the factory banks. For example, a decoded field's value distribution across about a thousand patches should cluster where the manual says its defaults are.
 
-Two more techniques did a lot of the work:
+Three more techniques did a lot of the work:
 
 - **Macro names as labels.** Factory macros are named after what they control ("Reverb", "Delay", "Waveform", "Detune"). Tallying macro name against destination code across the corpus decoded the whole mod-destination list without any hardware test.
 - **Distinct values.** Set every knob on a page to a different, recognisable number (10, 20, 30 …). One diff then maps every field on the page.
+- **Combined patches.** Take that further: change dozens of settings across the whole patch in one go (filters, envelopes, LFOs, arp, macros), each to a value nothing else uses. Test patch K1 mapped about 60 settings at once. It also caught a layout mistake: an unexpected change pointed at the real location of the oscillator Mode words.
 
 ## Test patches used so far
 
