@@ -79,6 +79,24 @@ Every stored value below was paired with the value an ASM Leviasynth Desktop (fi
 | Division, mode, octaves, gate, swing | 10, 0, 1, 50, 50 | 1/16, Up, 1, 50 %, 50 % |
 | Tempo | 1211 | 109.9 shown. The synth was showing its global tempo, not the patch's |
 
+## Voice pages (patch T12)
+
+| Field | Stored | Screen |
+|---|---|---|
+| Polyphony, Density, Unison Detune, Analog Feel | 8, 5, 30, 40 | Unison Poly, 5, 30, 40 |
+| Panner, Panner Width | 10, 70 | Sides, 70 |
+| Pitch Bend, Bit Depth | 7, 5 | 7, 8 |
+| Vibrato Amount, BPM, Rate, Wave | 30, 1, 1, 1 | 3.0, On, 1/8, Triangle |
+| Glide, Time, Curve, Legato | 3, 50, 84, 1 | Gliss(Time), 50, Log(20), On |
+| Osc Stereo, Osc Pan, Carrier Detune | 1, 1, 73 | On, Mod Only, 9 cent |
+| Key Lock, Scale, Sustain Pedal | 3, 7, 1 | D, Lydian, Sostenuto |
+| Vintage Digital, Random Phase, Panner Mode, Snap | 0x54, 0x76, 0x74 = 1; 0x70 = 1 | On, On, Reset, On |
+| Random Phase alone (T12c-1) | 0x76 0 → 1 | On |
+| Panner Mode alone (T12c-2) | 0x74 0 → 1 | Sequential (INIT) → Reset |
+| Snap | INIT 1; Snap Off patch 0 | On (default) / Off |
+| Polyphony (T12b) | 1, 4, 6 | Poly Reassign, Mono Hi, Unison Lo |
+| Voice Limit (T12b-1) | 0x48 = 7 | 7 |
+
 ## Algorithm
 
 A patch built with the custom routing 2→1, 4→3, 5→4 and 6→5 and Direct Out on Osc 1 and 3 decodes to exactly that routing using the grid rule in FORMAT.md §4.

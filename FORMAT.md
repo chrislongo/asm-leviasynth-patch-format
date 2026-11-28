@@ -41,9 +41,34 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x2C | category, 20 bytes of text (`Pad`, `Keys`, `Bass Lead`, …) | ✓ |
 | 0x41 | byte 1–32, probably the patch colour (the Hydrasynth stores colour 1–32 in its header) | ~ |
 | 0x42 | `"FM"`, in every patch seen | ~ |
-| 0x48–0x8C | Voice pages 1–4 (polyphony, unison, panner, pitch bend, vibrato, glide, scale…). Mostly undecoded | ? |
-| 0x52 | pitch-bend range (default 2) | ~ |
-| 0x56 | Osc Stereo, 0/1 | ✓ |
+| 0x46 | Polyphony ([ENUMS](ENUMS.md#polyphony)) | ✓ |
+| 0x48 | Voice Limit 1–16 (Poly modes) | ✓ |
+| 0x4A | Density 1–16 (Unison modes) | ✓ |
+| 0x4C | Unison Detune 0–127 | ✓ |
+| 0x4E | Panner ([ENUMS](ENUMS.md#panner)) | ✓ |
+| 0x50 | Panner Width 0–127 | ✓ |
+| 0x52 | Pitch Bend range 0–24 | ✓ |
+| 0x54 | Vintage Digital 0/1 (the only switch left after T12c) | ✓ |
+| 0x56 | Osc Stereo 0/1 | ✓ |
+| 0x58 | Osc Pan 0 Carrier Only, 1 Mod Only, 2 Both | ✓ |
+| 0x5A | Carrier Detune, 64 = 0 cents (±20) | ✓ |
+| 0x5C | Vibrato Amount ×10 (0–120 = 0.0–12.0) | ✓ |
+| 0x5E | Vibrato Rate, unsynced (Hydrasynth table t44, 0.30–10.00 Hz) | ~ |
+| 0x60 | Vibrato Rate, synced (1/4, 1/8, 1/16, …; Hydrasynth list) | ✓ |
+| 0x62 | Vibrato BPM 0/1 | ✓ |
+| 0x64 | Vibrato Wave 0 Sine, 1 Triangle, 2 Square, 3 S&H, 4 Noise | ✓ |
+| 0x66 | Glide (0 Off, 3 = "Gliss(Time)"; others unconfirmed) | ~ |
+| 0x68 | Glide Time 0–127 | ✓ |
+| 0x6A | Glide Curve, 64 = Linear (84 = Log 20) | ✓ |
+| 0x6C | Glide Legato 0/1 | ✓ |
+| 0x6E | Bit Depth (0 Off, 1 16, 2 12, 3 10, 4 9, 5 8 … 11 2) | ✓ |
+| 0x70 | Snap 0/1, on by default | ✓ |
+| 0x72 | Analog Feel 0–127 | ✓ |
+| 0x74 | Panner Mode 0 Sequential (default), 1 Reset | ✓ |
+| 0x76 | Random Phase 0/1 | ✓ |
+| 0x78 | Key Lock 1–12 = C … B | ✓ |
+| 0x7A | Scale: 0 Custom, 1 Chromatic, then the manual's preset scales (7 = Lydian), then microtunings | ✓ |
+| 0x7C | Sustain Pedal 0 Sustain, 1 Sostenuto, 2 Mod Only | ✓ |
 | 0x8E | 16 × VoiceMod offsets, one per voice (128 = 0) | ~ |
 
 ---

@@ -42,6 +42,9 @@ Two more techniques did a lot of the work:
 | T07 | Osc 1–8 Ratio at 0.25, 0.5, 1, 1.5, 2, 3, 7, 64 | pitch mode word, ratio rule |
 | T09 | Osc 1: Velocity +10, PolyAT +30, Pan −20 (Osc Stereo on). Osc 2: ENV Source Env 2 | page-5 words, Osc Stereo |
 | T10 | VCA page: all 8 knobs at distinct values | VCA block |
+| T12 | Voice pages 1–4: every knob at a distinct non-default value | Voice block 0x46–0x7C |
+| T12c | Random Phase alone, Panner Mode alone, Snap Off | the Voice switches |
+| T12b | Polyphony Poly Reassign (Voice Limit 7), Mono Hi, Unison Lo | Polyphony list, Voice Limit |
 | L1 | LFO 1–5 Slow at 5, 8, 12, 18, 25 Hz | Slow rate curve |
 | L2 | LFO 1–5 Fast at 5, 10, 30, 80, 150 Hz | Speed Mode word, Fast rate points |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
@@ -50,7 +53,6 @@ Two more techniques did a lot of the work:
 
 | Open | Test patch that would settle it |
 |---|---|
-| Voice pages 1–4 (0x48–0x8C) | **T12**: every knob on Voice pages 1–4 at a distinct non-default value; photograph each page |
 | Digital filter resonance vs morph | **T11**: SEM type, Cutoff 50, Resonance 30, Morph 100. Then LP Ldr24 with Drive 70 |
 | Slow-mode envelope times | **E7**: Speed Mode Slow on Osc 1–8; Attacks at about 0.1 s, 1 s, 5 s, 20 s, 60 s, 150 s, 300 s, max |
 | LFO Fast rates between known points | More L2-style patches |
