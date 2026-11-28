@@ -25,16 +25,16 @@ Every stored value below was paired with the value an ASM Leviasynth Desktop (fi
 
 | Field | Stored | Screen |
 |---|---|---|
-| Ratio (w2) | 0, 13, 17, 27, 33, 48, 118, 1024 | 0.25, 0.50, 1.00, 1.50, 2.00, 3.00, 7.00, 64.00 |
+| Ratio (w3) | 0, 13, 17, 27, 33, 48, 118, 1024 | 0.25, 0.50, 1.00, 1.50, 2.00, 3.00, 7.00, 64.00 |
 | Ratio steps between 1.0 and 3.0 | knob | 1.0, 1.5, 2.0, 2.5, 3.0; 0.5 steps continue to 64 |
-| Feedback (w6) | 939 | 83.4 % |
-| Velocity (w31) | 592 | +10.0 |
-| PolyAT (w9) | 752 | +30.0 |
-| Pan (w41) | 352 | −20.0 |
-| ENV Source (w40) | 2 | Env 2 |
-| Frequency (w4, w5) | 2, 73 | 2.73 Hz |
-| Cents (w14) | 10 / −10 | +10 / −10 ct |
-| Waveform (w0) | 52, 3, 285, 144, 59, 69, 178 | Artrex 3, Square, Orland 8, Horizon 7, Rampadam 1, Rodimi 4, Klangor 4 |
+| Feedback (w7) | 939 | 83.4 % |
+| Velocity (w32) | 592 | +10.0 |
+| PolyAT (w10) | 752 | +30.0 |
+| Pan (w42) | 352 | −20.0 |
+| ENV Source (w41) | 2 | Env 2 |
+| Frequency (w5, w6) | 2, 73 | 2.73 Hz |
+| Cents (w15) | 10 / −10 | +10 / −10 ct |
+| Waveform (w1) | 52, 3, 285, 144, 59, 69, 178 | Artrex 3, Square, Orland 8, Horizon 7, Rampadam 1, Rodimi 4, Klangor 4 |
 | Attack / Decay / Sustain / Release | 475 / 353 / 772 / 660 | 304 ms / 224 ms / 96.5 / 3.07 s |
 
 ## VCA page
@@ -96,6 +96,29 @@ Every stored value below was paired with the value an ASM Leviasynth Desktop (fi
 | Snap | INIT 1; Snap Off patch 0 | On (default) / Off |
 | Polyphony (T12b) | 1, 4, 6 | Poly Reassign, Mono Hi, Unison Lo |
 | Voice Limit (T12b-1) | 0x48 = 7 | 7 |
+
+## Combined patch K1 (one patch, distinct values)
+
+Every value set landed on its own word. Highlights, stored → screen:
+
+| Field | Stored | Screen |
+|---|---|---|
+| Digital filter type, vowel order | 17, 4 | Vowel, IOUAE |
+| D. Morph, Cutoff, Resonance (0x4C6, 0x4C8, 0x4CA) | 800, 400, 240 | 100.0, 50.0, 30.0 |
+| D. ENV1, Vel>Env, **LFO1 (0x4D0)**, Keytrack, **PolyAT (0x4DA)**, Level | 600, 616, 664, 640, 376, 720 | +11, +13, +19, +50%, −17, 90.0 |
+| A. Reso, ENV2, Vel>Env, **LFO2 (0x4E8)**, Keytrack, **PolyAT (0x4EC)** | 184, 744, 760, 840, 512, 216 | 23.0, +29, +31, +41, 0%, −37 |
+| Env quantize, loop, stage loop, trig 2/3 | 6, 4 / 50, 2, 4 / 9 | 9, 5 / Inf, Delay>Hold, LFO 3 / SusPed On |
+| Env velocity curve, Vel>Env, level, attack curve, release curve | 84, 752, 720, 44, 54 | +20, +30, 90.0, Exp 20, Log 10 |
+| LFO trig sync, stagger, steps, smooth, one-shot, wave, quantize, semi lock, phase | 2, 30, 12, 40, 2, 10, 5, 1, 90 | Off, 30°, 12, 40, Step, Step, 17, On, 90° |
+| LFO delay / fade-in | 1 / 1 | 2 ms (1 ms not reachable) / 100 ms |
+| Osc keyscale break, lower, curves, upper | 52, 614, 44 / 94, 410 | E3, 60%, −20 / +30, 40% |
+| Osc Solo (w17), Mute (w18) | 1, 1 | Solo, Mute |
+| Morph list, position | 6, 13, 1, 31; 220 | 5, 12, Silence, 30; 2.50 |
+| Arp octave mode, octaves, mode, length, phrase, ratchet, chance, on, latch | 3, 3, 8, 12, 7, 20, 70, 1, 1 | Alt, 3, Phrase, 12, 7, 20, 70%, On, On |
+| Algorithm mode (0x42E) | 1 | Morph (Osc 8 Mode stayed Phase Mod, which exposed the shifted oscillator blocks) |
+| Osc 8 Mode, a user patch (word at 0x3FE) | 2 | PW Mod on Osc 8, confirming the block starts at 0xAE |
+| Reverb type, colour (0x41), macro knob / button | 2, 16 → 17, 512 / 912 | Plate, (changed), 64.0 / +100 |
+| VoiceMod 1–3 | 138, 108, 158 | +10, −20, +30 |
 
 ## Algorithm
 

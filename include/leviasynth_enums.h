@@ -130,6 +130,13 @@ typedef enum {
 } levia_osc_mode;
 
 /* levia_osc.pitch_mode */
+/* levia_patch.algorithm_mode */
+typedef enum {
+    LEVIA_ALGOMODE_SINGLE = 0,
+    LEVIA_ALGOMODE_MORPH = 1,
+    LEVIA_ALGOMODE_CUSTOM = 2,
+} levia_algorithm_mode;
+
 typedef enum {
     LEVIA_PITCH_SEMITONE = 0,
     LEVIA_PITCH_RATIO = 1,
@@ -144,7 +151,7 @@ typedef enum {
     LEVIA_ENVSRC_ENV3 = 3,
 } levia_env_source;
 
-/* Envelope trigger sources (inferred) */
+/* Envelope trigger sources */
 typedef enum {
     LEVIA_TRIG_OFF = 0,
     LEVIA_TRIG_NOTE_ON = 1,
@@ -160,7 +167,7 @@ typedef enum {
     LEVIA_TRIG_MOD_IN2 = 11,
 } levia_trigger;
 
-/* Stage loop (inferred) */
+/* Stage loop */
 typedef enum {
     LEVIA_STAGELOOP_DELAY_ATTACK = 1,
     LEVIA_STAGELOOP_DELAY_HOLD = 2,

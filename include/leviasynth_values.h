@@ -110,7 +110,8 @@ static inline double levia_lfo_rate_slow_hz(int16_t raw)
 static const int16_t levia_lfo_fast_raw[] = { 0, 100, 190, 420, 674, 1024 };
 static const double  levia_lfo_fast_hz[]  = { 5.0, 7.0, 10.0, 30.0, 80.0, 150.0 };
 
-/* Custom algorithm grid: does oscillator `mod` (1-8) modulate `car` (1-8)? */
+/* Custom algorithm grid: does oscillator `mod` (1-8) modulate `car` (1-8)?
+ * Only meaningful when algorithm_mode == LEVIA_ALGOMODE_CUSTOM. */
 #define LEVIA_GRID_LINK(patch, mod, car) ((patch)->custom_grid[8 - (mod)][(car) - 1] != 0)
 
 #endif /* LEVIASYNTH_VALUES_H */

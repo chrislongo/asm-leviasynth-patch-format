@@ -5,7 +5,7 @@
 Every code in the patch file and the name it stands for. Confidence marks as in [FORMAT.md](FORMAT.md). Most of these lists follow the order in the owner's manual. Where the stored order differs from the manual, that's noted.
 
 ## Waveforms
-Oscillator w0, 0–322 (323 waveforms) ✓
+Oscillator w1, 0–322 (323 waveforms) ✓
 
 The order is the manual's waveform table read **down the left column, then down the right column**. Checked on the synth across both columns (e.g. 52 = Artrex 3, 285 = Orland 8, 178 = Klangor 4).
 
@@ -66,6 +66,9 @@ The order is the manual's waveform table read **down the left column, then down 
 | 304–307 | Sano 1–4 |
 | 308–322 | SquRoo 1–15 |
 
+## Algorithm mode
+0x42E ✓ · 0 Single · 1 Morph · 2 Custom
+
 ## Polyphony
 0x46, manual order ✓ (1, 4, 6 and 8 checked) · 0 Poly Rotate · 1 Poly Reassign · 2 Mono · 3 Mono Lo · 4 Mono Hi · 5 Unison · 6 Unison Lo · 7 Unison Hi · 8 Unison Poly
 
@@ -76,22 +79,22 @@ The order is the manual's waveform table read **down the left column, then down 
 0x7A ✓ (1 and 7 checked) · 0 Custom · 1 Chromatic · 2 Major · 3 BeBop Maj · 4 BeBop · 5 Mixolydian · 6 Harmonic Major · 7 Lydian · 8 Lydian Aug · 9 Acoustic · 10 Pentatonic Maj · 11 Locrian Maj · 12 Prometheus · 13 Whole Tone · 14 Melodic Minor · 15 Half Diminished · 16 Aeolian · 17 Dorian · 18 Harmonic Minor · 19 Algerian · 20 Gypsy · 21 Hungarian · 22 Ukranian · 23 Dim. Whole Tone · 24 Locrian · 25 Neapolitan Major · 26 Neapolitan Minor · 27 Phrygian · 28 Flamenco · 29 Persian · 30 Phrygian Dominant · 31 Enigmatic · 32 Tritone · 33 In · 34 Insen · 35 Augmented · 36 Blues · 37 Pentatonic Minor · 38 Hirajoshi · 39+ microtuning scales (order not yet checked)
 
 ## Oscillator modes
-w55 ✓ · 0 Phase Mod · 1 Freq Mod · 2 PW Mod · 3 HTE Sync · 4 PD Square · 5 PD Saw · 6 PD Saw Pulse
+Oscillator w0 ✓ · 0 Phase Mod · 1 Freq Mod · 2 PW Mod · 3 HTE Sync · 4 PD Square · 5 PD Saw · 6 PD Saw Pulse
 
 ## Pitch modes
-w10 ✓ · 0 Semitone · 1 Ratio · 2 Frequency
+Oscillator w11 ✓ · 0 Semitone · 1 Ratio · 2 Frequency
 
 ## ENV source
-Oscillator w40 ✓ · 0 Self · 1 Env 1 · 2 Env 2 · 3 Env 3
+Oscillator w41 ✓ · 0 Self · 1 Env 1 · 2 Env 2 · 3 Env 3
 
 ## Envelope trigger sources
-~ · 0 Off · 1 Note On · 2–6 LFO 1–5 · 7 Ribbon On · 8 Ribbon Release · 9 Sustain Pedal On · 10 Mod In 1 · 11 Mod In 2
+✓ (4 = LFO 3 and 9 = SusPed On checked) · 0 Off · 1 Note On · 2–6 LFO 1–5 · 7 Ribbon On · 8 Ribbon Release · 9 Sustain Pedal On · 10 Mod In 1 · 11 Mod In 2
 
 ## Stage loop
-~ · 1 Delay>Attack · 2 Delay>Hold · 3 Delay>Decay
+✓ · 1 Delay>Attack · 2 Delay>Hold · 3 Delay>Decay
 
 ## Envelope / LFO quantize
-~ · 0 Off · 1 257 · 2 129 · 3 65 · 4 33 · 5 17 · 6 9 · 7 5 · 8 3 (Hydrasynth list; the range matches)
+✓ (6 = 9 and 5 = 17 checked) · 0 Off · 1 257 · 2 129 · 3 65 · 4 33 · 5 17 · 6 9 · 7 5 · 8 3 (Hydrasynth list; the range matches)
 
 ## Digital filter types
 0x4C4, manual order ✓ · 0 SEM LP-BP-HP · 1 SEM LP-NO-HP · 2 HP MS20 · 3 HP 3-Ler · 4 HP Stn12 · 5 BP 3-Ler · 6 BP Stn12 · 7 LP Ldr12 · 8 LP Ldr24 · 9 LP Fat12 · 10 LP Fat24 · 11 LP Gate · 12 LP MS20 · 13 LP 3-Ler · 14 LP Stn12 · 15 LP 1Pole · 16 LP 8Pole · 17 Vowel
@@ -106,7 +109,7 @@ Pre/Post-FX ✓ · 0 Bypass · 1 Chorus · 2 Flanger · 3 Rotary · 4 Phaser · 
 ✓ **Hydrasynth order, not the manual's** · 0 Basic Mono · 1 Basic Stereo · 2 Pan Delay · 3 LRC Delay · 4 Reverse
 
 ## Reverb types
-✓ **Neither the manual's order nor the Hydrasynth's** · 0 Room · 1 Hall · 2 Plate (by elimination) · 3 Cloud
+✓ **Neither the manual's order nor the Hydrasynth's** · 0 Room · 1 Hall · 2 Plate · 3 Cloud
 
 ## LFO waves
 ✓ · 0 Sine · 1 Triangle · 2 Saw Up · 3 Saw Down · 4 Square · 5 Pulse 27% · 6 Pulse 13% · 7 S&H · 8 Noise · 9 Random · 10 Step
@@ -115,10 +118,10 @@ Pre/Post-FX ✓ · 0 Bypass · 1 Chorus · 2 Flanger · 3 Rotary · 4 Phaser · 
 0x9C6, manual order ✓ (10 = 1/16 checked) · 0 64' · 1 32' · 2 24' · 3 16' · 4 12' · 5 8' · 6 1/1 · 7 1/2 · 8 1/4 · 9 1/8 · 10 1/16 · 11 1/32 · 12 1/1T · 13 1/2T · 14 1/4T · 15 1/8T · 16 1/16T · 17 1/32T
 
 ## Arp modes
-0x9D0, manual order (0 = Up checked) ~ · 0 Up · 1 Down · 2 Up/Dn · 3 Up&Dn · 4 Order · 5 RandOnce · 6 Random · 7 Chord · 8 Phrase
+0x9D0, manual order (0 Up and 8 Phrase checked) ✓ · 0 Up · 1 Down · 2 Up/Dn · 3 Up&Dn · 4 Order · 5 RandOnce · 6 Random · 7 Chord · 8 Phrase
 
 ## Arp octave modes
-~ · 0 Up · 1 Dn · 2 UpDn · 3 Alt · 4 Alt2 · 5 Random
+✓ (3 = Alt checked) · 0 Up · 1 Dn · 2 UpDn · 3 Alt · 4 Alt2 · 5 Random
 
 ## Mod sources
 Mod matrix sources, 0xA58 ✓ (the manual's order; it makes sense of every route in the corpus, e.g. Osc *n* Env → Osc *n* Feedback, Velocity Off → Env Release)

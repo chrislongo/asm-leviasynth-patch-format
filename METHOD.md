@@ -45,6 +45,7 @@ Two more techniques did a lot of the work:
 | T12 | Voice pages 1–4: every knob at a distinct non-default value | Voice block 0x46–0x7C |
 | T12c | Random Phase alone, Panner Mode alone, Snap Off | the Voice switches |
 | T12b | Polyphony Poly Reassign (Voice Limit 7), Mono Hi, Unison Lo | Polyphony list, Voice Limit |
+| K1 | One patch, ~60 settings at distinct values across filters, envelopes, LFOs, keyscale, algorithm, arp, macros | filter order, envelope/LFO options, arp, morph, macro values |
 | L1 | LFO 1–5 Slow at 5, 8, 12, 18, 25 Hz | Slow rate curve |
 | L2 | LFO 1–5 Fast at 5, 10, 30, 80, 150 Hz | Speed Mode word, Fast rate points |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
@@ -53,11 +54,12 @@ Two more techniques did a lot of the work:
 
 | Open | Test patch that would settle it |
 |---|---|
-| Digital filter resonance vs morph | **T11**: SEM type, Cutoff 50, Resonance 30, Morph 100. Then LP Ldr24 with Drive 70 |
+| Digital filter drive and drive position | LP Ldr24 with Drive 70, Drive Pos Post |
+| LFO delay and fade-in display tables | LFO delay and fade-in at several values, with readings |
 | Slow-mode envelope times | **E7**: Speed Mode Slow on Osc 1–8; Attacks at about 0.1 s, 1 s, 5 s, 20 s, 60 s, 150 s, 300 s, max |
 | LFO Fast rates between known points | More L2-style patches |
 | LFO and envelope BPM-sync divisions | LFOs and envelopes with BPM Sync on at distinct divisions |
-| Arp words after 0x9D2, morph position, unknown flags | Single-knob changes from INIT |
+| Algorithm mode (Single/Morph/Custom) flag | not found yet: K1 set Morph but no separate mode word changed |
 | Sequencer extension chunk (§12) | Sequences of 1, 2, 3 notes on known steps, plus a diff of each |
 | `.Leviasynthmulti`, `.Leviasynthbackup` | Not started |
 

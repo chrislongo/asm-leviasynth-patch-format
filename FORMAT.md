@@ -39,7 +39,7 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x04 | name, 20 bytes, NUL-padded | ✓ |
 | 0x18 | author, 20 bytes | ✓ |
 | 0x2C | category, 20 bytes of text (`Pad`, `Keys`, `Bass Lead`, …) | ✓ |
-| 0x41 | byte 1–32, probably the patch colour (the Hydrasynth stores colour 1–32 in its header) | ~ |
+| 0x41 | patch colour 1–32 (INIT 16) | ✓ |
 | 0x42 | `"FM"`, in every patch seen | ~ |
 | 0x46 | Polyphony ([ENUMS](ENUMS.md#polyphony)) | ✓ |
 | 0x48 | Voice Limit 1–16 (Poly modes) | ✓ |
@@ -69,57 +69,62 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x78 | Key Lock 1–12 = C … B | ✓ |
 | 0x7A | Scale: 0 Custom, 1 Chromatic, then the manual's preset scales (7 = Lydian), then microtunings | ✓ |
 | 0x7C | Sustain Pedal 0 Sustain, 1 Sostenuto, 2 Mod Only | ✓ |
-| 0x8E | 16 × VoiceMod offsets, one per voice (128 = 0) | ~ |
+| 0x8E | 16 × VoiceMod offsets, one per voice (128 = 0) | ✓ |
+| 0xAE | Osc 1 block starts here (§3) | ✓ |
 
 ---
 
-## 3. Oscillators: 8 × 112 bytes at 0x0B0 ✓ layout
+## 3. Oscillators: 8 × 112 bytes at 0x0AE ✓ layout
 
-Oscillator *k* (1–8) starts at `0x0B0 + 112·(k−1)`: 56 words.
+Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning with its **Mode**. The last block ends at 0x42E, where the algorithm section starts (§4).
 
 | w | Field | | w | Field | |
 |---|---|---|---|---|---|
-| 0 | waveform 0–322 ([ENUMS](ENUMS.md#waveforms)) | ✓ | 28–30 | (part of the BPM-sync group) | ? |
-| 1 | invert waveform 0/1 | ✓ | 31 | Velocity ±64 | ✓ |
-| 2 | ratio knob position ([VALUES](VALUES.md#oscillator-ratio)) | ✓ | 32 | attack curve | ✓ |
-| 3 | semitone −36…+36 | ✓ | 33 | decay curve | ✓ |
-| 4 | frequency, whole Hz 0–10000 | ✓ | 34 | envelope quantize 0–8 | ~ |
-| 5 | frequency, hundredths 0–99 | ✓ | 35 | release curve | ✓ |
-| 6 | feedback, 512 = 0% | ✓ | 36 / 37 / 38 | legato / reset / freerun | ~ |
-| 7 | ENV Level ±128 | ✓ | 39 | envelope loop 0 = Off, 2–49, 50 = Inf | ~ |
-| 8 | Initial Level 0–128 | ✓ | 40 | ENV Source 0 Self, 1–3 Env 1–3 | ✓ |
-| 9 | PolyAT ±64 | ✓ | 41 | Pan ±64 (only used with Osc Stereo on) | ✓ |
-| 10 | pitch mode 0 Semitone, 1 Ratio, 2 Frequency | ✓ | 42 | velocity curve | ~ |
-| 11 | Direct Out 0/1 | ✓ | 43 | Velocity > ENV ±64 | ~ |
-| 12 | phase 0–360° | ✓ | 44 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ~ |
-| 13 | ratio fine, ×100 (−5000…10000 = −50.00…+100.00) | ✓ | 45–48 | trigger sources 1–4 ([ENUMS](ENUMS.md#envelope-trigger-sources)) | ~ |
-| 14 | cents −50…+50 | ✓ | 49 | always 0 | |
-| 15 | keytrack, 200 = 0% (300 = 100%) | ✓ | 50 | keyscale breakpoint, MIDI note (60 = C4) | ✓ |
-| 16, 17 | unknown 0/1 (rarely set) | ? | 51 | keyscale lower depth 0–1024 = 0–100% | ✓ |
-| 18 | attack | ✓ | 52 / 53 | keyscale lower / upper curve | ✓ |
-| 19 | decay | ✓ | 54 | keyscale upper depth | ✓ |
-| 20 | sustain 0–128 | ✓ | 55 | **Mode** 0 PM, 1 FM, 2 PWM, 3 HTE Sync, 4 PD Square, 5 PD Saw, 6 PD Saw Pulse | ✓ |
-| 21 | release | ✓ | | | |
-| 22 | delay (0–127 table) | ~ | | | |
-| 23 | hold | ~ | | | |
-| 24 | Speed Mode? (rarely set) | ? | | | |
-| 25 | BPM Sync 0/1. When on, the time words hold a division index | ~ | | | |
-| 26–27 | (BPM-sync related, usually 0) | ? | | | |
+| 0 | **Mode** 0 PM, 1 FM, 2 PWM, 3 HTE Sync, 4 PD Square, 5 PD Saw, 6 PD Saw Pulse. Osc 1's is only used in Custom algorithm mode | ✓ | 29–31 | (part of the BPM-sync group) | ? |
+| 1 | waveform 0–322 ([ENUMS](ENUMS.md#waveforms)) | ✓ | 32 | Velocity ±64 | ✓ |
+| 2 | invert waveform 0/1 | ✓ | 33 | attack curve | ✓ |
+| 3 | ratio knob position ([VALUES](VALUES.md#oscillator-ratio)) | ✓ | 34 | decay curve | ✓ |
+| 4 | semitone −36…+36 | ✓ | 35 | envelope quantize 0–8 ([ENUMS](ENUMS.md#envelope--lfo-quantize)) | ✓ |
+| 5 | frequency, whole Hz 0–10000 | ✓ | 36 | release curve | ✓ |
+| 6 | frequency, hundredths 0–99 | ✓ | 37 / 38 / 39 | legato / reset / freerun | ~ |
+| 7 | feedback, 512 = 0% | ✓ | 40 | envelope loop: 0 Off, *n* = *n*+1 loops, 50 Inf | ✓ |
+| 8 | ENV Level ±128 | ✓ | 41 | ENV Source 0 Self, 1–3 Env 1–3 | ✓ |
+| 9 | Initial Level 0–128 | ✓ | 42 | Pan ±64 (only used with Osc Stereo on) | ✓ |
+| 10 | PolyAT ±64 | ✓ | 43 | velocity curve | ~ |
+| 11 | pitch mode 0 Semitone, 1 Ratio, 2 Frequency | ✓ | 44 | Velocity > ENV ±64 | ~ |
+| 12 | Direct Out 0/1 | ✓ | 45 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ~ |
+| 13 | phase 0–360° | ✓ | 46–49 | trigger sources 1–4 ([ENUMS](ENUMS.md#envelope-trigger-sources)) | ~ |
+| 14 | ratio fine, ×100 (−5000…10000 = −50.00…+100.00) | ✓ | 50 | always 0 | |
+| 15 | cents −50…+50 | ✓ | 51 | keyscale breakpoint, MIDI note (60 = C4) | ✓ |
+| 16 | keytrack, 200 = 0% (300 = 100%) | ✓ | 52 | keyscale Lower Scale 0–1024 = 0–100% | ✓ |
+| 17 / 18 | Solo / Mute 0/1 (saved with the patch) | ✓ | 53 / 54 | keyscale lower / upper curve, 64 = Linear | ✓ |
+| 19 | attack | ✓ | 55 | keyscale Upper Scale 0–1024 = 0–100% | ✓ |
+| 20 | decay | ✓ | | | |
+| 21 | sustain 0–128 | ✓ | | | |
+| 22 | release | ✓ | | | |
+| 23 | delay (0–127 table) | ~ | | | |
+| 24 | hold | ~ | | | |
+| 25 | Speed Mode? (rarely set) | ? | | | |
+| 26 | BPM Sync 0/1. When on, the time words hold a division index | ~ | | | |
+| 27–28 | (BPM-sync related, usually 0) | ? | | | |
 
-The pitch shown depends on w10: Semitone → w3 st + w14 ct; Ratio → w2 + w13; Frequency → w4.w5 Hz.
+The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14; Frequency → w5.w6 Hz.
+
+> Earlier versions of these notes started the block at 0x0B0, which put each oscillator's Mode at the end of the *previous* block. The fix came from test patch K1 (see VERIFICATION.md).
 
 ---
 
-## 4. Algorithm (0x430–0x4C3)
+## 4. Algorithm (0x42E–0x4C3)
 
 | Offset | Field | |
 |---|---|---|
+| 0x42E | **Algorithm mode** 0 Single, 1 Morph, 2 Custom | ✓ |
 | 0x430 | algorithm number 1–144 (preset algorithms) | ✓ |
-| 0x432 | morph position (0–700?) | ? |
-| 0x434 | 8 morph-list slots: 0 = Off, 1 = Silence, *n* = algorithm *n*−1 | ~ |
+| 0x432 | morph position: 0–1024 = 1.00–8.00 (2.50 = 220) | ✓ |
+| 0x434 | 8 morph-list slots: 0 = Off, 1 = Silence, *n* = algorithm *n*−1 | ✓ |
 | 0x444 | custom routing grid, 8×8 words | ✓ |
 
-**Custom grid:** the cell at `0x444 + 2·(8·row + col)` is 1 when **oscillator (8 − row) modulates oscillator (col + 1)**. Row 0 is Osc 8 as the modulator, and column 0 is Osc 1 as the carrier. There's no separate "custom" flag: any non-zero cell means the patch uses a custom algorithm. Direct Out is per oscillator (§3 w11), not part of the grid.
+**Custom grid:** the cell at `0x444 + 2·(8·row + col)` is 1 when **oscillator (8 − row) modulates oscillator (col + 1)**. Row 0 is Osc 8 as the modulator, and column 0 is Osc 1 as the carrier. The grid can hold leftover cells when the mode isn't Custom, so check the mode word (0x42E = 2), not the grid. Direct Out is per oscillator (§3 w11), not part of the grid.
 
 ---
 
@@ -128,25 +133,26 @@ The pitch shown depends on w10: Semitone → w3 st + w14 ct; Ratio → w2 + w13;
 | Offset | Field | |
 |---|---|---|
 | 0x4C4 | digital filter type 0–17 ([ENUMS](ENUMS.md#digital-filter-types)) | ✓ |
-| 0x4C6 | digital cutoff 0–128 | ~ |
-| 0x4C8, 0x4CA | digital resonance and morph (which is which is unconfirmed) | ? |
-| 0x4CC | ENV 1 Amt ±64 | ~ |
-| 0x4CE | Velocity > ENV ±64 | ~ |
-| 0x4D0 | PolyAT ±64 | ~ |
-| 0x4D2 | keytrack (512 = 0%, 768 = 100%) | ~ |
+| 0x4C6 | digital morph 0–128 (SEM and Vowel types; INIT 128) | ✓ |
+| 0x4C8 | digital cutoff 0–128 (INIT 0) | ✓ |
+| 0x4CA | digital resonance 0–128 | ✓ |
+| 0x4CC | ENV 1 Amt ±64 | ✓ |
+| 0x4CE | Velocity > ENV ±64 | ✓ |
+| 0x4D0 | LFO 1 Amt ±64 | ✓ |
+| 0x4D2 | keytrack (512 = 0%, 768 = 100%) | ✓ |
 | 0x4D4 | drive 0–128 (only on non-SEM, non-Vowel types) | ~ |
 | 0x4D6 | drive position 0 Pre, 1 Post | ~ |
 | 0x4D8 | vowel order 0–7 | ✓ |
-| 0x4DA | LFO 1 Amt ±64 | ~ |
+| 0x4DA | PolyAT ±64 | ✓ |
 | 0x4DC | digital filter level 0–128 (64 = unity). Also shown on the VCA page | ✓ |
 | 0x4DE | analog pre-drive 0–128 (default 16.0) | ✓ |
 | 0x4E0 | analog cutoff 0–128 | ✓ |
-| 0x4E2 | analog resonance 0–128 | ~ |
-| 0x4E4 | ENV 2 Amt ±64 | ~ |
-| 0x4E6 | Velocity > ENV ±64 | ~ |
-| 0x4E8 | PolyAT ±64 | ~ |
+| 0x4E2 | analog resonance 0–128 | ✓ |
+| 0x4E4 | ENV 2 Amt ±64 | ✓ |
+| 0x4E6 | Velocity > ENV ±64 | ✓ |
+| 0x4E8 | LFO 2 Amt ±64 | ✓ |
 | 0x4EA | analog keytrack (512 = 0%, 768 = 100%, the default) | ✓ |
-| 0x4EC | LFO 2 Amt ±64 | ~ |
+| 0x4EC | PolyAT ±64 | ✓ |
 | 0x4EE | VCA: OSCs Level 0–128 | ✓ |
 | 0x4F0 | VCA: Velocity > ENV ±64 | ✓ |
 | 0x4F2 | VCA: PolyAT ±64 | ✓ |
@@ -208,14 +214,14 @@ Envelope *k* starts at `0x56E + 58·(k−1)`: 29 words. ENV 1 is pre-wired to th
 |---|---|---|---|---|---|
 | 0 | attack | ✓ | 14 | attack curve | ✓ |
 | 1 | decay | ✓ | 15 | decay curve | ✓ |
-| 2 | sustain 0–128 | ✓ | 16 | quantize 0–8 | ~ |
+| 2 | sustain 0–128 | ✓ | 16 | quantize 0–8 | ✓ |
 | 3 | release | ✓ | 17 | release curve | ✓ |
-| 4 | BPM Sync 0/1 (Hydrasynth position) | ~ | 18 / 19 / 20 | legato / reset / freerun | ~ |
-| 5 | delay (0–127 table) | ~ | 21 | loop 0 Off … 50 Inf | ~ |
-| 6 | hold | ~ | 22 | velocity curve | ~ |
-| 7 | Speed Mode? (rarely set) | ? | 23 | Velocity > ENV ±64 | ~ |
-| 8 | level 0–128 | ✓ | 24 | stage loop 1–3 | ~ |
-| 9–13 | usually 0 (BPM-sync related?) | ? | 25–28 | trigger sources 1–4 | ~ |
+| 4 | BPM Sync 0/1 (Hydrasynth position) | ~ | 18 / 19 / 20 | legato / reset / freerun | ✓ |
+| 5 | delay (0–127; 1 = 2 ms, table unconfirmed) | ? | 21 | loop: 0 Off, *n* = *n*+1, 50 Inf | ✓ |
+| 6 | hold | ~ | 22 | velocity curve, 64 = Linear | ✓ |
+| 7 | Speed Mode? (rarely set) | ? | 23 | Velocity > ENV ±64 | ✓ |
+| 8 | level 0–128 | ✓ | 24 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ✓ |
+| 9–13 | usually 0 (BPM-sync related?) | ? | 25–28 | trigger sources 1–4 | ✓ |
 
 The oscillator envelopes in §3 hold the same set of fields, in a slightly different order.
 
@@ -233,16 +239,16 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 3 | trig sync 0 Poly, 1 Single, 2 Off | ✓ |
 | 4 | Speed Mode 0 Slow, 1 Fast | ✓ |
 | 5 | delay (0–127 table) | ~ |
-| 6 | fade-in (0–127 table) | ~ |
-| 7 | quantize 0–8 | ~ |
+| 6 | fade-in (0–127; 100 ms steps, see VALUES.md) | ✓ |
+| 7 | quantize 0–8 | ✓ |
 | 8 | phase 0–360° | ✓ |
-| 9 | phase stagger | ~ |
+| 9 | phase stagger 0–360° | ✓ |
 | 10 | level 0–128 | ✓ |
 | 11–13 | BPM-sync settings (w11 default 20) | ? |
 | 14 | steps 2–64 | ✓ |
 | 15 | smooth 0–127 | ✓ |
 | 16 | one-shot 0 Off, 1 On, 2 Step | ✓ |
-| 17 | semi lock 0/1 | ~ |
+| 17 | semi lock 0/1 | ✓ |
 | 18–81 | 64 step values, ±64 (512 = 0) | ✓ |
 
 ---
@@ -255,15 +261,15 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9C6 | division ([ENUMS](ENUMS.md#arp-divisions)) | ✓ |
 | 0x9C8 | swing 50–75 % | ✓ |
 | 0x9CA | gate 5–150 % | ✓ |
-| 0x9CC | octave mode | ~ |
+| 0x9CC | octave mode | ✓ |
 | 0x9CE | octave range 1–6 | ✓ |
 | 0x9D0 | mode ([ENUMS](ENUMS.md#arp-modes)) | ✓ |
-| 0x9D2 | length | ~ |
+| 0x9D2 | length (0 Default, 1–32) | ✓ |
 | 0x9D4 | tap trig? | ? |
-| 0x9D6 | phrase | ~ |
-| 0x9D8 | ratchet | ~ |
-| 0x9DA | chance | ~ |
-| 0x9E0, 0x9E2 | arp on / latch? | ? |
+| 0x9D6 | phrase | ✓ |
+| 0x9D8 | ratchet | ✓ |
+| 0x9DA | chance % | ✓ |
+| 0x9E0 / 0x9E2 | Arp On / Latch | ✓ |
 
 Some synths have a global tempo lock: the screen may then show the system tempo instead of the one stored in the patch.
 
@@ -287,8 +293,8 @@ Route *i* (1–32) is entry *i*−1 in each array. An empty route has source 0, 
 |---|---|---|
 | 0xAD8 | 64 × depth ±128 | ✓ |
 | 0xB58 | 64 × destination (same list as the mod matrix) | ✓ |
-| 0xBD8 | 64 × button value (512 default) | ~ |
-| 0xC58 | 8 × knob position 0–1024 | ~ |
+| 0xBD8 | 64 × button value ±128 (512 = 0) | ✓ |
+| 0xC58 | 8 × knob position 0–1024 = 0.0–128.0 | ✓ |
 | 0xC68 | 8 words, unknown (0) | ? |
 | 0xC78 | 8 × name, 10 bytes each, NUL-terminated (`"Macro 1"` …) | ✓ |
 | 0xCC8 | small signed value −3…2, unknown | ? |

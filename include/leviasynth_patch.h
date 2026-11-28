@@ -52,59 +52,59 @@ LEVIA_STATIC_ASSERT(sizeof(levia_bank_header) == 0x1D, "bank header size");
 LEVIA_STATIC_ASSERT(sizeof(levia_bank_entry) == 12, "bank entry size");
 
 /* ------------------------------------------------------------------------ */
-/* 3. Oscillator: 8 x 112 bytes at 0x0B0                                     */
+/* 3. Oscillator: 8 x 112 bytes at 0x0AE                                     */
 /* ------------------------------------------------------------------------ */
 
 typedef struct {
-    int16_t wave;             /* w0  0-322, leviasynth_enums.h LEVIA_WAVE_* */
-    int16_t invert;           /* w1  0/1 */
-    int16_t ratio;            /* w2  knob position in 1/16ths, see levia_ratio() */
-    int16_t semitone;         /* w3  -36..+36 */
-    int16_t freq_hz;          /* w4  whole Hz 0-10000 (pitch mode Frequency) */
-    int16_t freq_hundredths;  /* w5  0-99 */
-    int16_t feedback;         /* w6  512 = 0%, see levia_feedback_pct() */
-    int16_t env_level;        /* w7  +-128, 512 = 0 */
-    int16_t init_level;       /* w8  0-1024 = 0.0-128.0 */
-    int16_t polyat;           /* w9  +-64, 512 = 0 */
-    int16_t pitch_mode;       /* w10 LEVIA_PITCH_* */
-    int16_t direct_out;       /* w11 0/1 */
-    int16_t phase;            /* w12 0-360 degrees */
-    int16_t ratio_fine;       /* w13 x100, -5000..10000 */
-    int16_t cents;            /* w14 -50..+50 */
-    int16_t keytrack;         /* w15 200 = 0% (300 = 100%) */
-    int16_t unknown16;        /* w16 0/1, rarely set (unknown) */
-    int16_t unknown17;        /* w17 0/1, rarely set (unknown) */
-    int16_t attack;           /* w18 display table t9 (Fast) */
-    int16_t decay;            /* w19 table t11 */
-    int16_t sustain;          /* w20 0-1024 = 0.0-128.0 */
-    int16_t release;          /* w21 table t11 */
-    int16_t delay;            /* w22 0-127, table t13 (inferred) */
-    int16_t hold;             /* w23 table t9 (inferred) */
-    int16_t speed_mode;       /* w24 rarely set; Slow? (unknown) */
-    int16_t bpm_sync;         /* w25 0/1 (inferred) */
-    int16_t unknown26[5];     /* w26-w30 BPM-sync related, usually 0 */
-    int16_t velocity;         /* w31 +-64, 512 = 0 */
-    int16_t attack_curve;     /* w32 0-128, table t8 (96 = Log 32) */
-    int16_t decay_curve;      /* w33 0-128, table t12 (96 = Exp 32) */
-    int16_t quantize;         /* w34 0-8 (inferred) */
-    int16_t release_curve;    /* w35 0-128, table t12 */
-    int16_t legato;           /* w36 0/1 (inferred) */
-    int16_t reset;            /* w37 0/1 (inferred) */
-    int16_t freerun;          /* w38 0/1 (inferred) */
-    int16_t loop;             /* w39 0 Off, 2-49, 50 Inf (inferred) */
-    int16_t env_source;       /* w40 LEVIA_ENVSRC_* */
-    int16_t pan;              /* w41 +-64, 512 = 0 (needs Osc Stereo) */
-    int16_t velocity_curve;   /* w42 64 = Linear (inferred) */
-    int16_t velocity_to_env;  /* w43 +-64 (inferred) */
-    int16_t stage_loop;       /* w44 LEVIA_STAGELOOP_* (inferred) */
-    int16_t trigger[4];       /* w45-w48 LEVIA_TRIG_* (inferred) */
-    int16_t unknown49;        /* w49 always 0 */
-    int16_t keyscale_break;   /* w50 MIDI note, 60 = C4 */
-    int16_t keyscale_lower;   /* w51 0-1024 = 0-100% */
-    int16_t keyscale_lcurve;  /* w52 64 = Linear */
-    int16_t keyscale_ucurve;  /* w53 64 = Linear */
-    int16_t keyscale_upper;   /* w54 0-1024 = 0-100% */
-    int16_t mode;             /* w55 LEVIA_OSCMODE_* */
+    int16_t mode;             /* w0  LEVIA_OSCMODE_* (Osc 1: only used in Custom algorithm mode) */
+    int16_t wave;             /* w1  0-322, leviasynth_enums.h LEVIA_WAVE_* */
+    int16_t invert;           /* w2  0/1 */
+    int16_t ratio;            /* w3  knob position in 1/16ths, see levia_ratio() */
+    int16_t semitone;         /* w4  -36..+36 */
+    int16_t freq_hz;          /* w5  whole Hz 0-10000 (pitch mode Frequency) */
+    int16_t freq_hundredths;  /* w6  0-99 */
+    int16_t feedback;         /* w7  512 = 0%, see levia_feedback_pct() */
+    int16_t env_level;        /* w8  +-128, 512 = 0 */
+    int16_t init_level;       /* w9  0-1024 = 0.0-128.0 */
+    int16_t polyat;           /* w10  +-64, 512 = 0 */
+    int16_t pitch_mode;       /* w11 LEVIA_PITCH_* */
+    int16_t direct_out;       /* w12 0/1 */
+    int16_t phase;            /* w13 0-360 degrees */
+    int16_t ratio_fine;       /* w14 x100, -5000..10000 */
+    int16_t cents;            /* w15 -50..+50 */
+    int16_t keytrack;         /* w16 200 = 0% (300 = 100%) */
+    int16_t solo;             /* w17 0/1 */
+    int16_t mute;             /* w18 0/1 */
+    int16_t attack;           /* w19 display table t9 (Fast) */
+    int16_t decay;            /* w20 table t11 */
+    int16_t sustain;          /* w21 0-1024 = 0.0-128.0 */
+    int16_t release;          /* w22 table t11 */
+    int16_t delay;            /* w23 0-127, table t13 (inferred) */
+    int16_t hold;             /* w24 table t9 (inferred) */
+    int16_t speed_mode;       /* w25 rarely set; Slow? (unknown) */
+    int16_t bpm_sync;         /* w26 0/1 (inferred) */
+    int16_t unknown26[5];     /* w27-w31 BPM-sync related, usually 0 */
+    int16_t velocity;         /* w32 +-64, 512 = 0 */
+    int16_t attack_curve;     /* w33 0-128, table t8 (96 = Log 32) */
+    int16_t decay_curve;      /* w34 0-128, table t12 (96 = Exp 32) */
+    int16_t quantize;         /* w35 0-8 */
+    int16_t release_curve;    /* w36 0-128, table t12 */
+    int16_t legato;           /* w37 0/1 (inferred) */
+    int16_t reset;            /* w38 0/1 (inferred) */
+    int16_t freerun;          /* w39 0/1 (inferred) */
+    int16_t loop;             /* w40 0 Off, n = n+1 loops, 50 Inf */
+    int16_t env_source;       /* w41 LEVIA_ENVSRC_* */
+    int16_t pan;              /* w42 +-64, 512 = 0 (needs Osc Stereo) */
+    int16_t velocity_curve;   /* w43 64 = Linear (inferred) */
+    int16_t velocity_to_env;  /* w44 +-64 (inferred) */
+    int16_t stage_loop;       /* w45 LEVIA_STAGELOOP_* (inferred) */
+    int16_t trigger[4];       /* w46-w49 LEVIA_TRIG_* (inferred) */
+    int16_t unknown49;        /* w50 always 0 */
+    int16_t keyscale_break;   /* w51 MIDI note, 60 = C4 */
+    int16_t keyscale_lower;   /* w52 0-1024 = 0-100% */
+    int16_t keyscale_lcurve;  /* w53 64 = Linear */
+    int16_t keyscale_ucurve;  /* w54 64 = Linear */
+    int16_t keyscale_upper;   /* w55 0-1024 = 0-100% */
 } levia_osc;
 
 LEVIA_STATIC_ASSERT(sizeof(levia_osc) == 112, "osc block size");
@@ -126,16 +126,16 @@ typedef struct {
     int16_t unknown9[5];      /* w9-w13 usually 0 */
     int16_t attack_curve;     /* w14 table t8 */
     int16_t decay_curve;      /* w15 table t12 */
-    int16_t quantize;         /* w16 0-8 (inferred) */
+    int16_t quantize;         /* w16 0-8 */
     int16_t release_curve;    /* w17 table t12 */
-    int16_t legato;           /* w18 (inferred) */
-    int16_t reset;            /* w19 (inferred) */
-    int16_t freerun;          /* w20 (inferred) */
-    int16_t loop;             /* w21 0 Off .. 50 Inf (inferred) */
-    int16_t velocity_curve;   /* w22 64 = Linear (inferred) */
-    int16_t velocity_to_env;  /* w23 +-64 (inferred) */
-    int16_t stage_loop;       /* w24 (inferred) */
-    int16_t trigger[4];       /* w25-w28 (inferred) */
+    int16_t legato;           /* w18 0/1 */
+    int16_t reset;            /* w19 0/1 */
+    int16_t freerun;          /* w20 0/1 */
+    int16_t loop;             /* w21 0 Off, n = n+1 loops, 50 Inf */
+    int16_t velocity_curve;   /* w22 64 = Linear */
+    int16_t velocity_to_env;  /* w23 +-64 */
+    int16_t stage_loop;       /* w24 LEVIA_STAGELOOP_* */
+    int16_t trigger[4];       /* w25-w28 LEVIA_TRIG_* */
 } levia_env;
 
 LEVIA_STATIC_ASSERT(sizeof(levia_env) == 58, "envelope block size");
@@ -150,17 +150,17 @@ typedef struct {
     int16_t bpm_sync;         /* w2  0/1 (by elimination) */
     int16_t trig_sync;        /* w3  0 Poly, 1 Single, 2 Off */
     int16_t speed_mode;       /* w4  0 Slow, 1 Fast */
-    int16_t delay;            /* w5  0-127, table t13 (inferred) */
-    int16_t fade_in;          /* w6  0-127, table t16 (inferred) */
-    int16_t quantize;         /* w7  0-8 (inferred) */
+    int16_t delay;            /* w5  0-127 (display unconfirmed: 1 showed "2.0") */
+    int16_t fade_in;          /* w6  0-127, 100 ms per step */
+    int16_t quantize;         /* w7  0-8 */
     int16_t phase;            /* w8  0-360 degrees */
-    int16_t phase_stagger;    /* w9  (inferred) */
+    int16_t phase_stagger;    /* w9  0-360 degrees */
     int16_t level;            /* w10 0-1024 = 0.0-128.0 */
     int16_t sync_settings[3]; /* w11-w13 BPM-sync related (w11 default 20) */
     int16_t steps;            /* w14 2-64 */
     int16_t smooth;           /* w15 0-127 */
     int16_t one_shot;         /* w16 0 Off, 1 On, 2 Step */
-    int16_t semi_lock;        /* w17 0/1 (inferred) */
+    int16_t semi_lock;        /* w17 0/1 */
     int16_t step_value[64];   /* w18-w81 +-64, 512 = 0 */
 } levia_lfo;
 
@@ -215,7 +215,7 @@ typedef struct {
     char     author[20];       /* 0x018 */
     char     category[20];     /* 0x02C text, e.g. "Pad" */
     uint8_t  unknown40;        /* 0x040 */
-    uint8_t  colour;           /* 0x041 1-32 (inferred) */
+    uint8_t  colour;           /* 0x041 1-32 (INIT 16) */
     char     tag[4];           /* 0x042 "FM" */
 
     /* Voice pages */
@@ -248,40 +248,40 @@ typedef struct {
     int16_t  scale;            /* 0x07A 0 Custom, 1 Chromatic, ... */
     int16_t  sustain_pedal;    /* 0x07C 0 Sustain, 1 Sostenuto, 2 Mod Only */
     int16_t  unknown7e[8];     /* 0x07E */
-    int16_t  voice_mod[16];    /* 0x08E per-voice offsets, 128 = 0 (inferred) */
-    int16_t  unknown_ae;       /* 0x0AE */
+    int16_t  voice_mod[16];    /* 0x08E per-voice offsets, 128 = 0 */
 
     /* 3. Oscillators */
-    levia_osc osc[8];          /* 0x0B0 */
+    levia_osc osc[8];          /* 0x0AE */
 
     /* 4. Algorithm */
+    int16_t  algorithm_mode;   /* 0x42E 0 Single, 1 Morph, 2 Custom */
     int16_t  algorithm;        /* 0x430 1-144 */
-    int16_t  morph_position;   /* 0x432 (unknown scale) */
-    int16_t  morph_list[8];    /* 0x434 0 Off, 1 Silence, n = algorithm n-1 (inferred) */
-    int16_t  custom_grid[8][8];/* 0x444 [row][col] = 1: osc (8-row) modulates osc (col+1) */
+    int16_t  morph_position;   /* 0x432 0-1024 = 1.00-8.00 */
+    int16_t  morph_list[8];    /* 0x434 0 Off, 1 Silence, n = algorithm n-1 */
+    int16_t  custom_grid[8][8];/* 0x444 [row][col] = 1: osc (8-row) modulates osc (col+1); used when algorithm_mode == 2 */
 
     /* 5. Filters and VCA */
     int16_t  df_type;          /* 0x4C4 LEVIA_DFILTER_* */
-    int16_t  df_cutoff;        /* 0x4C6 0-128 (inferred) */
-    int16_t  df_reso_or_morph; /* 0x4C8 resonance or morph (unconfirmed) */
-    int16_t  df_morph_or_reso; /* 0x4CA the other one */
+    int16_t  df_morph;         /* 0x4C6 0-128 (SEM and Vowel types) */
+    int16_t  df_cutoff;        /* 0x4C8 0-128 */
+    int16_t  df_reso;          /* 0x4CA 0-128 */
     int16_t  df_env1_amt;      /* 0x4CC +-64 */
     int16_t  df_vel_to_env;    /* 0x4CE +-64 */
-    int16_t  df_polyat;        /* 0x4D0 +-64 */
+    int16_t  df_lfo1_amt;      /* 0x4D0 +-64 */
     int16_t  df_keytrack;      /* 0x4D2 512 = 0%, 768 = 100% */
     int16_t  df_drive;         /* 0x4D4 0-128 */
     int16_t  df_drive_post;    /* 0x4D6 0 Pre, 1 Post */
     int16_t  df_vowel_order;   /* 0x4D8 0-7 */
-    int16_t  df_lfo1_amt;      /* 0x4DA +-64 */
+    int16_t  df_polyat;        /* 0x4DA +-64 */
     int16_t  df_level;         /* 0x4DC 0-128 (64 = unity) */
     int16_t  af_pre_drive;     /* 0x4DE 0-128 */
     int16_t  af_cutoff;        /* 0x4E0 0-128 */
     int16_t  af_reso;          /* 0x4E2 0-128 */
     int16_t  af_env2_amt;      /* 0x4E4 +-64 */
     int16_t  af_vel_to_env;    /* 0x4E6 +-64 */
-    int16_t  af_polyat;        /* 0x4E8 +-64 */
+    int16_t  af_lfo2_amt;      /* 0x4E8 +-64 */
     int16_t  af_keytrack;      /* 0x4EA 512 = 0%, 768 = 100% */
-    int16_t  af_lfo2_amt;      /* 0x4EC +-64 */
+    int16_t  af_polyat;        /* 0x4EC +-64 */
     int16_t  vca_oscs_level;   /* 0x4EE 0-128 */
     int16_t  vca_vel_to_env;   /* 0x4F0 +-64 */
     int16_t  vca_polyat;       /* 0x4F2 +-64 */
@@ -306,17 +306,17 @@ typedef struct {
     int16_t  arp_division;     /* 0x9C6 LEVIA_ARPDIV_* */
     int16_t  arp_swing;        /* 0x9C8 50-75 % */
     int16_t  arp_gate;         /* 0x9CA 5-150 % */
-    int16_t  arp_octave_mode;  /* 0x9CC (inferred) */
+    int16_t  arp_octave_mode;  /* 0x9CC 0 Up, 1 Dn, 2 UpDn, 3 Alt, 4 Alt2, 5 Random */
     int16_t  arp_octaves;      /* 0x9CE 1-6 */
     int16_t  arp_mode;         /* 0x9D0 LEVIA_ARPMODE_* */
-    int16_t  arp_length;       /* 0x9D2 (inferred) */
+    int16_t  arp_length;       /* 0x9D2 0 Default, 1-32 */
     int16_t  arp_unknown9d4;   /* 0x9D4 */
-    int16_t  arp_phrase;       /* 0x9D6 (inferred) */
-    int16_t  arp_ratchet;      /* 0x9D8 (inferred) */
-    int16_t  arp_chance;       /* 0x9DA (inferred) */
+    int16_t  arp_phrase;       /* 0x9D6 */
+    int16_t  arp_ratchet;      /* 0x9D8 */
+    int16_t  arp_chance;       /* 0x9DA 0-100 % */
     int16_t  arp_unknown9dc[2];/* 0x9DC */
-    int16_t  arp_on;           /* 0x9E0 (unknown) */
-    int16_t  arp_latch;        /* 0x9E2 (unknown) */
+    int16_t  arp_on;           /* 0x9E0 0/1 */
+    int16_t  arp_latch;        /* 0x9E2 0/1 */
     int16_t  unknown9e4[26];   /* 0x9E4 */
 
     /* 10. Mod matrix: route i is index i-1 */
@@ -327,8 +327,8 @@ typedef struct {
     /* 11. Macros: assignment j of macro m is index 8*m + j */
     int16_t  macro_depth[64];  /* 0xAD8 +-128 */
     int16_t  macro_dest[64];   /* 0xB58 LEVIA_DST_* */
-    int16_t  macro_button[64]; /* 0xBD8 512 default (inferred) */
-    int16_t  macro_knob[8];    /* 0xC58 0-1024 (inferred) */
+    int16_t  macro_button[64]; /* 0xBD8 +-128, 512 = 0 */
+    int16_t  macro_knob[8];    /* 0xC58 0-1024 = 0.0-128.0 */
     int16_t  unknownc68[8];    /* 0xC68 */
     char     macro_name[8][10];/* 0xC78 NUL-terminated */
     int16_t  unknowncc8;       /* 0xCC8 */
@@ -354,7 +354,8 @@ LEVIA_CHECK(colour, 0x041);
 LEVIA_CHECK(polyphony, 0x046);
 LEVIA_CHECK(sustain_pedal, 0x07C);
 LEVIA_CHECK(voice_mod, 0x08E);
-LEVIA_CHECK(osc, 0x0B0);
+LEVIA_CHECK(osc, 0x0AE);
+LEVIA_CHECK(algorithm_mode, 0x42E);
 LEVIA_CHECK(algorithm, 0x430);
 LEVIA_CHECK(custom_grid, 0x444);
 LEVIA_CHECK(df_type, 0x4C4);

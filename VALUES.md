@@ -28,11 +28,12 @@ The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydras
 |---|---|---|---|
 | Envelope Attack, Hold (Speed = Fast) | t9 | 0–1024 | 0 ms … 36 s |
 | Envelope Decay, Release (Speed = Fast) | t11 | 0–1024 | 0 ms … 60 s |
-| Envelope Delay, LFO Delay | t13 | 0–127 | 0 ms … 32 s |
+| Envelope Delay | t13 | 0–127 | 0 ms … 32 s |
+| LFO Delay | unconfirmed: raw 1 = 2 ms (the Hydrasynth table says 1 ms) | 0–127 | ? |
 | BPM-synced envelope segment | t10 | 0–27 | 0, 1/64 T … 64 |
 | Attack curve | t8 | 0–128 | Exp −64 … Linear … Log 64 |
 | Decay / Release curve | t12 | 0–128 | Log −64 … Linear … Exp 64 |
-| LFO Fade-in | t16 | 0–127 | 0 … 5943 |
+| LFO Fade-in | **not t16**: the Leviasynth shows 100 ms per step (1 = 100 ms) | 0–127 | ? |
 | Delay time | t5 | 0–1024 | 1.0 ms … 3.00 s |
 | Delay synced division | (list) | 0–20 | 1/64 T, 1/64, 1/32 T, 1/64 D, 1/32, 1/16 T, 1/32 D, 1/16, 1/8 T, 1/16 D, 1/8, 1/4 T, 1/8 D, 1/4, 1/2 T, 1/4 D, 1/2, 1/1 T, 1/2 D, 1/1, 1/1 D |
 | Reverb time | t40 | 0–1024 | 120 ms … 90 s, Freeze |
@@ -42,6 +43,10 @@ The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydras
 The INIT patch stores 96 in every curve, which the screen shows as **Log 32** (attack) and **Exp 32** (decay, release). Nothing is linear by default.
 
 **Not shared:** the LFO rate table differs (the Leviasynth has Slow and Fast ranges; the Hydrasynth has one). Slow-mode envelope times (up to 600 s) aren't covered by any known table yet.
+
+## Algorithm morph position ✓
+
+0x432 runs 0–1024 for 1.00–8.00: `shown = 1 + raw / 1024 · 7` (2.50 = 220).
 
 ## Oscillator ratio ✓
 
