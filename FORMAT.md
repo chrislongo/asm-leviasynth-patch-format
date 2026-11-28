@@ -24,13 +24,17 @@ Covers ASM Leviasynth single-bank files (`.Leviasynth`) written by ASM Manager a
 | 0x19 | u32 | base offset of patch data (= 0x1D + 12·*n*) |
 | 0x1D | 12·*n* | index entries: `u32 slot`, `u32 offset` (from base), `u32 size` |
 
-A single-patch export is the same container with *n* = 1.
+A single-patch export is the same container with *n* = 1, base 0x29 and slot 0.
+
+The index `slot` is where the patch sits in this file; the patch's own location word (§2, 0x02) keeps the bank and slot it was saved from. A single-patch export, for example, has index slot 0 but keeps the location it was saved from (say 0x0206).
+
+**Writing banks:** there is no checksum anywhere. Re-encoding a bank from this layout reproduces it byte for byte, as long as the byte at 0x14 is kept, and files written this way load on the synth (see [VERIFICATION.md](VERIFICATION.md#writing-files)).
 
 Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an **extension chunk** (§12). Patches saved by firmware 1.2.x are 5542 bytes (5120 + 422). Older factory patches are mostly exactly 5120, with a few larger ones that carry sequencer data.
 
 ---
 
-## 2. Patch header (0x000–0x0AF)
+## 2. Patch header (0x000–0x0AD)
 
 | Offset | Field | |
 |---|---|---|
@@ -102,8 +106,8 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 | 20 | decay | ✓ | | | |
 | 21 | sustain 0–128 | ✓ | | | |
 | 22 | release | ✓ | | | |
-| 23 | delay (0–127 table) | ~ | | | |
-| 24 | hold | ~ | | | |
+| 23 | delay 0–127 (Fast: table t13) | ✓ | | | |
+| 24 | hold (Fast: table t9) | ✓ | | | |
 | 25 | Speed Mode 0 Fast, 1 Slow (Slow uses its own time lists, VALUES.md) | ✓ | | | |
 | 26 | BPM Sync 0/1. When on, the synced words w27–w31 are used; the time words keep their values | ✓ | | | |
 | 27–28 | synced attack, decay (Hydrasynth table t10; same order as the envelopes' w9–w13) | ✓ | | | |
@@ -124,7 +128,7 @@ The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14;
 | 0x434 | 8 morph-list slots: 0 = Off, 1 = Silence, *n* = algorithm *n*−1 | ✓ |
 | 0x444 | custom routing grid, 8×8 words | ✓ |
 
-**Custom grid:** the cell at `0x444 + 2·(8·row + col)` is 1 when **oscillator (8 − row) modulates oscillator (col + 1)**. Row 0 is Osc 8 as the modulator, and column 0 is Osc 1 as the carrier. The grid can hold leftover cells when the mode isn't Custom, so check the mode word (0x42E = 2), not the grid. Direct Out is per oscillator (§3 w11), not part of the grid.
+**Custom grid:** the cell at `0x444 + 2·(8·row + col)` is 1 when **oscillator (8 − row) modulates oscillator (col + 1)**. Row 0 is Osc 8 as the modulator, and column 0 is Osc 1 as the carrier. The grid can hold leftover cells when the mode isn't Custom, so check the mode word (0x42E = 2), not the grid. Direct Out is per oscillator (§3 w12), not part of the grid.
 
 ---
 
@@ -217,9 +221,9 @@ Envelope *k* starts at `0x56E + 58·(k−1)`: 29 words. ENV 1 is pre-wired to th
 | 2 | sustain 0–128 | ✓ | 16 | quantize 0–8 | ✓ |
 | 3 | release | ✓ | 17 | release curve | ✓ |
 | 4 | BPM Sync 0/1 | ✓ | 18 / 19 / 20 | legato / reset / freerun | ✓ |
-| 5 | delay (0–127; 1 = 2 ms, table unconfirmed) | ? | 21 | loop: 0 Off, *n* = *n*+1, 50 Inf | ✓ |
-| 6 | hold | ~ | 22 | velocity curve, 64 = Linear | ✓ |
-| 7 | Speed Mode? (rarely set) | ? | 23 | Velocity > ENV ±64 | ✓ |
+| 5 | delay 0–127 (Fast: table t13, as on the oscillator envelopes) | ~ | 21 | loop: 0 Off, *n* = *n*+1, 50 Inf | ✓ |
+| 6 | hold (Fast: table t9) | ~ | 22 | velocity curve, 64 = Linear | ✓ |
+| 7 | Speed Mode? (rarely set; the oscillator envelopes' Speed Mode is §3 w25) | ? | 23 | Velocity > ENV ±64 | ✓ |
 | 8 | level 0–128 | ✓ | 24 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ✓ |
 | 9–13 | synced attack, decay, release, delay, hold (table t10), used when BPM Sync is on | ✓ | 25–28 | trigger sources 1–4 | ✓ |
 
@@ -240,8 +244,8 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 2 | BPM Sync 0/1 | ✓ |
 | 3 | trig sync 0 Poly, 1 Single, 2 Off | ✓ |
 | 4 | Speed Mode 0 Slow, 1 Fast | ✓ |
-| 5 | delay (0–127 table) | ~ |
-| 6 | fade-in (0–127; 100 ms steps, see VALUES.md) | ✓ |
+| 5 | delay 0–127 (display table unconfirmed: raw 1 shows 2 ms) | ~ |
+| 6 | fade-in 0–127, 100 ms per step | ✓ |
 | 7 | quantize 0–8 | ✓ |
 | 8 | phase 0–360° | ✓ |
 | 9 | phase stagger 0–360° | ✓ |
@@ -310,7 +314,7 @@ Assignment *j* (0–7) of macro *m* (0–7) is entry `8·m + j` in each 64-entry
 
 ## 12. Extension chunk (byte 5120 to the end of the patch) ~
 
-Holds sequencer and arpeggiator data. Present on every 1.2.x save (422 bytes by default) and on factory patches that carry sequences.
+Holds sequencer and arpeggiator data. Present on most patches saved by firmware 1.2.x (422 bytes by default) and on factory patches that carry sequences; some user patches are a bare 5120 bytes. Copy it unchanged when writing: files that keep it load and sound the same.
 
 ```
 u32   chunk length (= patch size − 5120)

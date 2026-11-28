@@ -20,14 +20,15 @@ A brief for an AI agent (or a person) building a tool from these docs: a viewer,
 - **Lists that differ from the manual:** delay types and reverb types are stored in a different order from the manual's (see ENUMS.md).
 - **Oscillator blocks start at 0x0AE with Mode first**, and the algorithm mode sits at 0x42E. Older copies of these notes had the blocks at 0x0B0.
 - **Check Speed Mode before converting times:** Fast uses the Hydrasynth tables, Slow uses the lists in VALUES.md.
+- **BPM-synced values have their own words** (envelope w9–w13, oscillator w27–w31, LFO w11–w13). When BPM Sync is on, read those; the time and rate words keep their unsynced values.
 - **Unknown values happen.** Factory patches contain values outside documented ranges. Show `?n`, never crash.
-- **Round-tripping:** to write files, copy the original bytes and change only the fields you understand. Keep unknown words, the extension chunk and the bytes after string terminators exactly as read.
+- **Round-tripping:** to write files, copy the original bytes and change only the fields you understand. Keep unknown words, the extension chunk and the bytes after string terminators exactly as read. There's no checksum; keep the bank's byte 0x14 and rebuild the index (FORMAT.md §1).
 
 ## Test data
 
 - **Don't commit ASM's factory banks** or other people's patch packs to your repository. They're copyrighted sound content.
 - Ask the user for their own banks, or have them save a few patches from INIT. Each pair in VERIFICATION.md gives the stored value and the expected screen value, so tests can build a patch body in memory: start from zeros, set the word, check the decoded output.
-- An all-default patch is easy to make: 5120 bytes, with the defaults listed in FORMAT.md (sustain 1024, levels 512 = 0, curves 96, LFO rate 100, and so on).
+- **To create patches, start from an INIT patch** the user saved on their synth, not from zeros. Several undecoded words have non-zero defaults (0x550–0x56D, 0xCCA), and INIT isn't neutral (curves 96, Carrier Detune +10 cents, the digital filter an open high-pass).
 
 ## Ground rules
 

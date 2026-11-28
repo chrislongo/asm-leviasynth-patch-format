@@ -219,7 +219,7 @@ typedef enum {
     LEVIA_DELAY_REVERSE = 4,
 } levia_delay_type;
 
-/* levia_reverb.type: neither the manual's order nor the Hydrasynth's (2 Plate by elimination) */
+/* levia_reverb.type: neither the manual's order nor the Hydrasynth's (all four checked) */
 typedef enum {
     LEVIA_REVERB_ROOM = 0,
     LEVIA_REVERB_HALL = 1,

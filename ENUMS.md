@@ -100,7 +100,7 @@ Oscillator w41 ✓ · 0 Self · 1 Env 1 · 2 Env 2 · 3 Env 3
 0x4C4, manual order ✓ · 0 SEM LP-BP-HP · 1 SEM LP-NO-HP · 2 HP MS20 · 3 HP 3-Ler · 4 HP Stn12 · 5 BP 3-Ler · 6 BP Stn12 · 7 LP Ldr12 · 8 LP Ldr24 · 9 LP Fat12 · 10 LP Fat24 · 11 LP Gate · 12 LP MS20 · 13 LP 3-Ler · 14 LP Stn12 · 15 LP 1Pole · 16 LP 8Pole · 17 Vowel
 
 ## Vowel orders
-~ · 0 AEIOU · 1 AIUEO · 2 AUIOE · 3 AOUIE · 4 IOUAE · 5 UEOAI · 6 IOEAU · 7 UIEAO
+0x4D8 ✓ (4 = IOUAE checked) · 0 AEIOU · 1 AIUEO · 2 AUIOE · 3 AOUIE · 4 IOUAE · 5 UEOAI · 6 IOEAU · 7 UIEAO
 
 ## FX types
 Pre/Post-FX ✓ · 0 Bypass · 1 Chorus · 2 Flanger · 3 Rotary · 4 Phaser · 5 Lo-Fi · 6 Tremolo · 7 EQ · 8 Compressor · 9 Distort

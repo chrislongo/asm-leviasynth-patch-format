@@ -91,11 +91,6 @@ static inline double levia_ratio(int16_t raw)
     return r > 64.0 ? 64.0 : r;
 }
 
-/*
- * LFO rate in Slow mode (levia_lfo.speed_mode == 0), Hz. Checked on hardware
- * at 72, 86, 100, 292, 400, 423, 550, 699, 849 and 1024. The 550-699 stretch
- * (8 -> 12 Hz) is interpolated, so it may be slightly off.
- */
 /* Synced LFO rate (lfo.sync_rate) -> index into table t18 (64, 32 ... 1/64 T),
    or -1 for Slow 0-12. Fast reads t18 directly; Slow is the same list 13 places on
    (13 = 64 ... 26 = 1/4). Slow 0-12: levia_lfo_sync_slow_bars(). */
@@ -115,6 +110,11 @@ static inline int levia_lfo_sync_time_index(int16_t raw, int fast)
     return raw == 0 ? 0 : (fast ? raw : raw + 13);
 }
 
+/*
+ * LFO rate in Slow mode (levia_lfo.speed_mode == 0), Hz. Checked on hardware
+ * at 72, 86, 100, 292, 400, 423, 550, 699, 849 and 1024. The 550-699 stretch
+ * (8 -> 12 Hz) is interpolated, so it may be slightly off.
+ */
 static inline double levia_lfo_rate_slow_hz(int16_t raw)
 {
     if (raw <= 300) return raw / 100.0;

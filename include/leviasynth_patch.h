@@ -43,7 +43,7 @@ typedef struct {
 } levia_bank_header;
 
 typedef struct {
-    uint32_t slot;           /* storage slot */
+    uint32_t slot;           /* position in this file (single exports: 0); the patch keeps its own location */
     uint32_t offset;         /* from data_offset */
     uint32_t size;           /* >= LEVIA_PATCH_BODY_SIZE; anything past it is the extension chunk */
 } levia_bank_entry;
@@ -79,8 +79,8 @@ typedef struct {
     int16_t decay;            /* w20 table t11 */
     int16_t sustain;          /* w21 0-1024 = 0.0-128.0 */
     int16_t release;          /* w22 table t11 */
-    int16_t delay;            /* w23 0-127, table t13 (inferred) */
-    int16_t hold;             /* w24 table t9 (inferred) */
+    int16_t delay;            /* w23 0-127, table t13 (Fast) */
+    int16_t hold;             /* w24 table t9 (Fast) */
     int16_t speed_mode;       /* w25 0 Fast, 1 Slow (Slow uses its own time lists) */
     int16_t bpm_sync;         /* w26 0/1 */
     int16_t sync_attack;      /* w27 synced divisions, table t10 (used when bpm_sync = 1) */

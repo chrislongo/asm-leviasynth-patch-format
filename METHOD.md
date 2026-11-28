@@ -46,10 +46,10 @@ Three more techniques did a lot of the work:
 | T12 | Voice pages 1–4: every knob at a distinct non-default value | Voice block 0x46–0x7C |
 | T12c | Random Phase alone, Panner Mode alone, Snap Off | the Voice switches |
 | T12b | Polyphony Poly Reassign (Voice Limit 7), Mono Hi, Unison Lo | Polyphony list, Voice Limit |
+| K1 | One patch, ~60 settings at distinct values across filters, envelopes, LFOs, keyscale, algorithm, arp, macros | filter order, envelope/LFO options, arp, morph, macro values |
 | K2 | Osc 1–7 in Slow mode with distinct Attack, Decay, Release, Delay and Hold (5 group-page photos) | Slow time lists, Speed Mode word |
 | K3 | ENV 1–5 BPM on at 1/16 … 1/1; LFO 1–3 Slow and 4–5 Fast, BPM on, at distinct divisions | synced words for envelopes and LFOs, both LFO division lists |
 | K4 | ENV 1 and Osc 1 with five distinct synced segments; LFO synced delay and fade-in (Fast and Slow); slowest Slow synced rates | synced segment order, LFO synced delay/fade-in, long Slow divisions |
-| K1 | One patch, ~60 settings at distinct values across filters, envelopes, LFOs, keyscale, algorithm, arp, macros | filter order, envelope/LFO options, arp, morph, macro values |
 | L1 | LFO 1–5 Slow at 5, 8, 12, 18, 25 Hz | Slow rate curve |
 | L2 | LFO 1–5 Fast at 5, 10, 30, 80, 150 Hz | Speed Mode word, Fast rate points |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
@@ -59,8 +59,10 @@ Three more techniques did a lot of the work:
 | Open | Test patch that would settle it |
 |---|---|
 | Digital filter drive and drive position | LP Ldr24 with Drive 70, Drive Pos Post |
-| LFO delay and fade-in display tables | LFO delay and fade-in at several values, with readings |
+| LFO delay display table (unsynced) | LFO delay at several values, with readings |
 | LFO Fast rates between known points | More L2-style patches |
+| Envelope Speed Mode (ENV w7) and its Slow times | ENV 1–5 in Slow mode with distinct times |
+| Unknown words: FX +14, 0x53E–0x56D, 0x9D4, 0xC68, 0xCC8 | Not targeted yet |
 | Sequencer extension chunk (§12) | Sequences of 1, 2, 3 notes on known steps, plus a diff of each |
 | `.Leviasynthmulti`, `.Leviasynthbackup` | Not started |
 

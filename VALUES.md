@@ -28,7 +28,7 @@ The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydras
 |---|---|---|---|
 | Envelope Attack, Hold (Speed = Fast) | t9 | 0–1024 | 0 ms … 36 s |
 | Envelope Decay, Release (Speed = Fast) | t11 | 0–1024 | 0 ms … 60 s |
-| Envelope Delay | t13 | 0–127 | 0 ms … 32 s |
+| Envelope Delay (Speed = Fast) | t13 | 0–127 | 0 ms … 32 s |
 | LFO Delay | unconfirmed: raw 1 = 2 ms (the Hydrasynth table says 1 ms) | 0–127 | ? |
 | BPM-synced envelope segment (separate words: env w9–w13, osc w27–w31) | t10 | 0–27 | 0, 1/64 T … 64 |
 | BPM-synced LFO rate, Fast | t18 | 0–26 | 64, 32, 24, 16, 12, 8, 1/1 D … 1/64 T |
@@ -36,9 +36,9 @@ The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydras
 | BPM-synced LFO delay and fade-in | t10; Slow: t10[raw + 13] | 0–27 | Fast 1/64 T …; Slow starts at 1/4 |
 | Attack curve | t8 | 0–128 | Exp −64 … Linear … Log 64 |
 | Decay / Release curve | t12 | 0–128 | Log −64 … Linear … Exp 64 |
-| LFO Fade-in | **not t16**: the Leviasynth shows 100 ms per step (1 = 100 ms) | 0–127 | ? |
+| LFO Fade-in | **not t16**: 100 ms per step (1 = 100 ms) | 0–127 | 0 ms … 12.7 s |
 | Delay time | t5 | 0–1024 | 1.0 ms … 3.00 s |
-| Delay synced division | (list) | 0–20 | 1/64 T, 1/64, 1/32 T, 1/64 D, 1/32, 1/16 T, 1/32 D, 1/16, 1/8 T, 1/16 D, 1/8, 1/4 T, 1/8 D, 1/4, 1/2 T, 1/4 D, 1/2, 1/1 T, 1/2 D, 1/1, 1/1 D |
+| Delay synced division | t10[raw + 1] | 0–20 | 1/64 T, 1/64, 1/32 T, 1/64 D, 1/32, 1/16 T, 1/32 D, 1/16, 1/8 T, 1/16 D, 1/8, 1/4 T, 1/8 D, 1/4, 1/2 T, 1/4 D, 1/2, 1/1 T, 1/2 D, 1/1, 1/1 D |
 | Reverb time | t40 | 0–1024 | 120 ms … 90 s, Freeze |
 | Reverb pre-delay | t39 | 0–1024 | 0.5 … 250 ms |
 | FX Dry/Wet | t7 | 0–1024 | 0.0 … 100.0 % |
@@ -71,7 +71,7 @@ Fast-mode maxima, also checked in K2: Attack 36.0 s, Decay and Release 60.0 s, D
 
 ## Oscillator ratio ✓
 
-w2 is a knob position in sixteenths, rounded **down** to the steps the synth allows: 0.25, then every 0.5 up to 64.
+Oscillator w3 is a knob position in sixteenths, rounded **down** to the steps the synth allows: 0.25, then every 0.5 up to 64.
 
 ```
 r = raw / 16
@@ -83,7 +83,7 @@ shown = 0.25            if r < 0.5
 |---|---|---|---|---|---|---|---|---|
 | shown | 0.25 | 0.50 | 1.00 | 1.50 | 2.00 | 3.00 | 7.00 | 64.00 |
 
-Ratio fine (shown after the colon, `1.00:0.00`) is w13 / 100.
+Ratio fine (shown after the colon, `1.00:0.00`) is w14 / 100.
 
 ## LFO rate
 
