@@ -61,7 +61,7 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x60 | Vibrato Rate, synced (1/4, 1/8, 1/16, …; Hydrasynth list) | ✓ |
 | 0x62 | Vibrato BPM 0/1 | ✓ |
 | 0x64 | Vibrato Wave 0 Sine, 1 Triangle, 2 Square, 3 S&H, 4 Noise | ✓ |
-| 0x66 | Glide (0 Off, 3 = "Gliss(Time)"; others unconfirmed) | ~ |
+| 0x66 | Glide: 0 Off, 1 Glide(Time), 3 Gliss(Time); others unconfirmed | ✓ |
 | 0x68 | Glide Time 0–127 | ✓ |
 | 0x6A | Glide Curve, 64 = Linear (84 = Log 20) | ✓ |
 | 0x6C | Glide Legato 0/1 | ✓ |
@@ -225,7 +225,7 @@ Envelope *k* starts at `0x56E + 58·(k−1)`: 29 words. ENV 1 is pre-wired to th
 | 4 | BPM Sync 0/1 | ✓ | 18 / 19 / 20 | legato / reset / freerun | ✓ |
 | 5 | delay 0–127 (Fast: table t13, as on the oscillator envelopes) | ~ | 21 | loop: 0 Off, *n* = *n*+1, 50 Inf | ✓ |
 | 6 | hold (Fast: table t9) | ~ | 22 | velocity curve, 64 = Linear | ✓ |
-| 7 | Speed Mode? (rarely set; the oscillator envelopes' Speed Mode is §3 w25) | ? | 23 | Velocity > ENV ±64 | ✓ |
+| 7 | Speed Mode 0 Fast, 1 Slow (Slow uses the lists in VALUES.md) | ✓ | 23 | Velocity > ENV ±64 | ✓ |
 | 8 | level 0–128 | ✓ | 24 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ✓ |
 | 9–13 | synced attack, decay, release, delay, hold (table t10), used when BPM Sync is on | ✓ | 25–28 | trigger sources 1–4 | ✓ |
 
@@ -274,11 +274,24 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9CE | octave range 1–6 | ✓ |
 | 0x9D0 | mode ([ENUMS](ENUMS.md#arp-modes)) | ✓ |
 | 0x9D2 | length (0 Default, 1–32) | ✓ |
-| 0x9D4 | tap trig? | ? |
+| 0x9D4 | Tap Rhythm 0/1 | ✓ |
 | 0x9D6 | phrase | ✓ |
 | 0x9D8 | ratchet | ✓ |
 | 0x9DA | chance % | ✓ |
+| 0x9DC | Step Offset −64…+64 | ✓ |
+| 0x9DE | Entropy Shuffle: 0 Off, then V1.01–1.20 … V4.01–4.20 (1–80), V5.01–5.05 … V8.01–8.05 (81–100); V2.03 = 23 | ✓ |
 | 0x9E0 / 0x9E2 | Arp On / Latch | ✓ |
+| 0x9E4–0x9EE | unknown (INIT 1, 0, 0, 0, 15, 0) | ? |
+
+### Chord (0x9F0–0xA17) ✓
+
+| Offset | Field | |
+|---|---|---|
+| 0x9F0 | Random Velocity 0–127 | ✓ |
+| 0x9F2 | Flam, ms (0–200) | ✓ |
+| 0x9F4 | 0/1: the Chord button or Arp Clock Lock (K6 set both; only this word changed) | ~ |
+| 0x9F6 | number of notes in the chord (0 = none; up to 16) | ✓ |
+| 0x9F8 | 16 × interval in semitones from the root (root first, 0); C E G B = 0, 4, 7, 11 | ✓ |
 
 Some synths have a global tempo lock: the screen may then show the system tempo instead of the one stored in the patch.
 
@@ -304,9 +317,9 @@ Route *i* (1–32) is entry *i*−1 in each array. An empty route has source 0, 
 | 0xB58 | 64 × destination (same list as the mod matrix) | ✓ |
 | 0xBD8 | 64 × button value ±128 (512 = 0) | ✓ |
 | 0xC58 | 8 × knob position 0–1024 = 0.0–128.0 | ✓ |
-| 0xC68 | 8 words, unknown (0) | ? |
+| 0xC68 | 8 × button state 0/1 (the Macro button lit when saved) | ✓ |
 | 0xC78 | 8 × name, 10 bytes each, NUL-terminated (`"Macro 1"` …) | ✓ |
-| 0xCC8 | small signed value −3…2, unknown | ? |
+| 0xCC8 | Octave shift, −3…+3 (saved with the patch in Single mode) | ✓ |
 | 0xCCA | 4 words, always 512 | |
 | 0xCD2–0x13FF | always zero | |
 

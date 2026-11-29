@@ -186,3 +186,19 @@ Recorded test tones (CAL 1–4): A3 unless noted, sine carrier (Osc 1, ratio 1) 
 | Decay curves | the table in VALUES.md |
 
 Note: the first rounds had keyscale Lower/Upper at 0 %, which is the strongest scaling (100 % is none). It scales all those readings by the same factor at A3, so the shape of the curves stands, but the absolute constant (7.33) comes from the A2 readings at 100 %. With keyscale at 0 %, ratio 1 at level 64 read 1.01 / 1.63 / 1.18 / 0.54 on A2 / A3 / A4 / A5.
+
+## Chord, arp page 2 and leftovers (patch K6)
+
+From INIT: chord C E G B with Random Velocity 30 and Flam 50 ms, Chord button lit; Arp Entropy Shuffle V2.03, Tap Rhythm On, Clock Lock On, Step Offset +13; Octave up twice; ENV 2 Speed Slow; Macro 2 and 7 buttons lit; Glide set to Glide; Scale Micro #1.
+
+| Setting | Stored |
+|---|---|
+| Chord count, notes (0x9F6, 0x9F8…) | 4; 0, 4, 7, 11 |
+| Random Velocity, Flam (0x9F0, 0x9F2) | 30, 50 |
+| Chord button / Clock Lock | 0x9F4 = 1 (only one word changed for the two) |
+| Entropy Shuffle V2.03, Step Offset +13, Tap Rhythm On | 0x9DE = 23, 0x9DC = 13, 0x9D4 = 1 |
+| Octave +2 | 0xCC8 = 2 |
+| ENV 2 Speed Slow | ENV 2 w7 = 1 |
+| Macro 2 and 7 buttons lit | 0xC6A = 1, 0xC74 = 1 |
+| Glide(Time) | 0x66 = 1 |
+| Micro #1 | 0x7A = 39 |

@@ -125,7 +125,7 @@ typedef struct {
     int16_t bpm_sync;         /* w4  0/1 */
     int16_t delay;            /* w5  0-127, table t13 (inferred) */
     int16_t hold;             /* w6  table t9 (inferred) */
-    int16_t speed_mode;       /* w7  rarely set (unknown) */
+    int16_t speed_mode;       /* w7  0 Fast, 1 Slow */
     int16_t level;            /* w8  0-1024 = 0.0-128.0 */
     int16_t sync_attack;      /* w9  synced attack, table t10 (used when bpm_sync = 1) */
     int16_t sync_decay;       /* w10 synced segments, table t10 */
@@ -320,14 +320,20 @@ typedef struct {
     int16_t  arp_octaves;      /* 0x9CE 1-6 */
     int16_t  arp_mode;         /* 0x9D0 LEVIA_ARPMODE_* */
     int16_t  arp_length;       /* 0x9D2 0 Default, 1-32 */
-    int16_t  arp_unknown9d4;   /* 0x9D4 */
+    int16_t  arp_tap_rhythm;   /* 0x9D4 0/1 */
     int16_t  arp_phrase;       /* 0x9D6 */
     int16_t  arp_ratchet;      /* 0x9D8 */
     int16_t  arp_chance;       /* 0x9DA 0-100 % */
-    int16_t  arp_unknown9dc[2];/* 0x9DC */
+    int16_t  arp_step_offset;  /* 0x9DC -64..+64 */
+    int16_t  arp_entropy;      /* 0x9DE 0 Off, 1-80 V1.01-V4.20 (20 each), 81-100 V5.01-V8.05 (5 each) */
     int16_t  arp_on;           /* 0x9E0 0/1 */
     int16_t  arp_latch;        /* 0x9E2 0/1 */
-    int16_t  unknown9e4[26];   /* 0x9E4 */
+    int16_t  unknown9e4[6];    /* 0x9E4 INIT 1, 0, 0, 0, 15, 0 */
+    int16_t  chord_random_vel; /* 0x9F0 0-127 */
+    int16_t  chord_flam_ms;    /* 0x9F2 0-200 */
+    int16_t  chord_flag;       /* 0x9F4 0/1: Chord button or Arp Clock Lock (inferred) */
+    int16_t  chord_count;      /* 0x9F6 notes in the chord, 0 = none */
+    int16_t  chord_notes[16];  /* 0x9F8 semitones from the root, root first */
 
     /* 10. Mod matrix: route i is index i-1 */
     int16_t  mod_depth[32];    /* 0xA18 +-128, 512 = 0 */
@@ -339,9 +345,9 @@ typedef struct {
     int16_t  macro_dest[64];   /* 0xB58 LEVIA_DST_* */
     int16_t  macro_button[64]; /* 0xBD8 +-128, 512 = 0 */
     int16_t  macro_knob[8];    /* 0xC58 0-1024 = 0.0-128.0 */
-    int16_t  unknownc68[8];    /* 0xC68 */
+    int16_t  macro_button_on[8];/* 0xC68 0/1, button lit when saved */
     char     macro_name[8][10];/* 0xC78 NUL-terminated */
-    int16_t  unknowncc8;       /* 0xCC8 */
+    int16_t  octave_shift;     /* 0xCC8 -3..+3 */
     int16_t  constantcca[4];   /* 0xCCA always 512 */
     uint8_t  reserved[LEVIA_PATCH_BODY_SIZE - 0xCD2]; /* 0xCD2 always zero */
 } levia_patch;
@@ -377,6 +383,11 @@ LEVIA_CHECK(post_fx, 0x52C);
 LEVIA_CHECK(env, 0x56E);
 LEVIA_CHECK(lfo, 0x690);
 LEVIA_CHECK(tempo, 0x9C4);
+LEVIA_CHECK(arp_tap_rhythm, 0x9D4);
+LEVIA_CHECK(arp_entropy, 0x9DE);
+LEVIA_CHECK(chord_count, 0x9F6);
+LEVIA_CHECK(chord_notes, 0x9F8);
+LEVIA_CHECK(octave_shift, 0xCC8);
 LEVIA_CHECK(mod_depth, 0xA18);
 LEVIA_CHECK(mod_source, 0xA58);
 LEVIA_CHECK(mod_dest, 0xA98);

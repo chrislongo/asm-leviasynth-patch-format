@@ -64,6 +64,7 @@ A reference renderer for the other synth (for DX7 voices, an offline render from
 | K3 | ENV 1–5 BPM on at 1/16 … 1/1; LFO 1–3 Slow and 4–5 Fast, BPM on, at distinct divisions | synced words for envelopes and LFOs, both LFO division lists |
 | K4 | ENV 1 and Osc 1 with five distinct synced segments; LFO synced delay and fade-in (Fast and Slow); slowest Slow synced rates | synced segment order, LFO synced delay/fade-in, long Slow divisions |
 | L1 | LFO 1–5 Slow at 5, 8, 12, 18, 25 Hz | Slow rate curve |
+| K6 | Chord, arp page 2, octave shift, ENV Speed, macro buttons, glide, scale | chord block, Entropy/Step Offset/Tap Rhythm, octave word, macro button states |
 | CAL 1–4 | Recorded two-oscillator tones: modulator level, Initial vs ENV level, feedback, ratio fine, loudness, sustain, decay curves, modulator ratio and note | the oscillator-behaviour section of VALUES.md |
 | L2 | LFO 1–5 Fast at 5, 10, 30, 80, 150 Hz | Speed Mode word, Fast rate points |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
