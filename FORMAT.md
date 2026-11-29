@@ -341,7 +341,59 @@ char  "ASM\0"
 ...   records: u16 length, u16 type, payload
 ```
 
-Record types seen: 0x10, 0x12, 0x16, 0x1A, 0x2A, 0x30. Sequence patches carry 22-byte type-0x10 records that look like notes. Otherwise this is undecoded.
+| Record type | Size (empty) | Contents |
+|---|---|---|
+| 0x00 | 20 | undecoded |
+| 0x1A | 128 | sequencer **Track 1**, then a second 0x1A for **Track 2** (§12.1) |
+| 0x1E | 134 | Macro track: undecoded; grows to several kB when macro motion is recorded |
+
+### 12.1 Sequencer track (record 0x1A) ✓ structure
+
+Decoded from step-recorded test patches and checked against every factory sequence (374 tracks parse exactly to their ends). All values are u16 unless noted.
+
+**Track header, 22 bytes**
+
+| Offset | Field | |
+|---|---|---|
+| +0 | 10 on nearly every track (9 on a few) | ? |
+| +2 | number of stored step blocks (also at +12) | ✓ |
+| +4 | 1 once the track has been recorded, 0 if not. An unrecorded track can still hold a stale note in step 1; ignore it | ✓ |
+| +8 | 50 (54 seen once) | ? |
+| +19 | u8: 1 by default, 2 or 3 on some factory tracks | ? |
+| +20 | track length in steps (16 by default; 8 seen) | ~ |
+
+Then one **step block** per step, up to the last step that holds anything. An empty track stores one block.
+
+**Step block**
+
+| Offset | Field | |
+|---|---|---|
+| +0 | block size in bytes | ✓ |
+| +2 | 18 | |
+| +4 | 50 by default; 16–150 in factory sequences. Likely the step's gate | ? |
+| +6 | 0 or 1 | ? |
+| +10 | 100 | ? |
+| +12 | 0 (28 on some factory steps) | ? |
+| +16 | element count | ✓ |
+| +18 | elements, each starting with its own u16 size | ✓ |
+
+**Note element, 22 bytes** (24–30 when it carries a pressure curve)
+
+| Offset | Field | |
+|---|---|---|
+| +0 | size | ✓ |
+| +2 | 16 | |
+| +4 | MIDI note number. A step-recorded note sent from the synth came out as this note and velocity | ✓ |
+| +8 | velocity 1–127 | ✓ |
+| +10 | 64 on step-recorded notes; 21–76 in factory sequences | ? |
+| +12–+14 | u8 flags (step-recorded: 1, 2, 2) | ? |
+| +15 | u8: 1 when a pressure curve follows | ~ |
+| +20, +21 | u8 rate (?) and count *n* of the curve | ~ |
+| +22 | *n* 7-bit pressure values, padded to an even size | ~ |
+
+A chord stores one note element per note in the same step block, the last-played note first.
+
+**Lane elements, 42 bytes and up.** Every step block ends with two of them; their type byte at +15 is 2 and 4 (3, 5 and others occur in factory sequences). Bytes +4…+14 hold leftover memory (copies of nearby record bytes), not data. Longer lanes end with u8 0x30, u8 count *n* and *n* u16 samples near 2012, probably recorded pitch bend or modulation.
 
 ---
 

@@ -44,7 +44,7 @@ Almost all of the fixed 5120-byte patch body is decoded. Of the bytes that ever 
 | Writing banks (no checksum; written files load on the synth) | ✓ |
 | Oscillator behaviour: loudness, FM depth, feedback, decay-curve shapes (measured from recordings) | ✓ |
 | Mod matrix (32 routes) and macros (8 × 8) | ✓ |
-| Sequencer data (extension chunk after byte 5120) | not decoded |
+| Sequencer tracks: steps, notes, velocities, chords (extension chunk after byte 5120) | ✓ structure (step settings, lanes, Macro track ?) |
 | `.Leviasynthmulti` Multi banks: container, Upper/Lower patches | ✓ (Multi Edit settings ~) |
 | `.Leviasynthbackup`: archive layout, banks, Multis | ✓ (microtunings, arp phrases not decoded) |
 

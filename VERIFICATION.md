@@ -213,6 +213,20 @@ Recorded test tones (CAL 1–4): A3 unless noted, sine carrier (Osc 1, ratio 1) 
 
 Note: the first rounds had keyscale Lower/Upper at 0 %, which is the strongest scaling (100 % is none). It scales all those readings by the same factor at A3, so the shape of the curves stands, but the absolute constant (7.33) comes from the A2 readings at 100 %. With keyscale at 0 %, ratio 1 at level 64 read 1.01 / 1.63 / 1.18 / 0.54 on A2 / A3 / A4 / A5.
 
+## Sequencer
+
+Four test patches, each step-recorded from INIT on firmware 1.2.x, then saved and exported:
+
+| Recorded | Decoded (track.step: note / velocity) |
+|---|---|
+| One note on step 1, Track 1 | 1.1: 72 / 74 |
+| Three notes on steps 1, 5, 9 at different velocities | 1.1: 72 / 60, 1.5: 76 / 49, 1.9: 79 / 85; 9 step blocks stored |
+| One note on step 1, Track 2 | 2.1: 72 / 83 (Track 1 unrecorded, +4 = 0) |
+| A three-note chord on step 1 | 2.1: 79 / 98, 76 / 100, 72 / 96 |
+
+- With the first patch playing, the synth's MIDI output sent note 72 at velocity 74 on its channel: the stored note and velocity are the MIDI values.
+- All 374 tracks in the factory banks and a full backup parse exactly to their ends with the §12.1 layout.
+
 ## Multi banks and backups
 
 No screen readings yet; the container evidence is structural:
