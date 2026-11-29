@@ -2,7 +2,7 @@
 
 > **Work in progress.** Incomplete, and fields marked ~ or ? may be wrong. See the [README](README.md).
 
-Covers ASM Leviasynth single-bank files (`.Leviasynth`) written by ASM Manager and ASM Leviasynth Desktop firmware 1.2.x. Multi files (`.Leviasynthmulti`) and backups (`.Leviasynthbackup`) aren't covered yet.
+Covers ASM Leviasynth single-bank files (`.Leviasynth`), Multi banks (`.Leviasynthmulti`, §13) and backups (`.Leviasynthbackup`, §14), as written by ASM Manager and ASM Leviasynth Desktop firmware 1.2.x.
 
 **Conventions**
 - All multi-byte values are **little-endian**. Patch fields are **signed 16-bit words** unless noted.
@@ -340,3 +340,54 @@ char  "ASM\0"
 ```
 
 Record types seen: 0x10, 0x12, 0x16, 0x1A, 0x2A, 0x30. Sequence patches carry 22-byte type-0x10 records that look like notes. Otherwise this is undecoded.
+
+---
+
+## 13. Multi bank (`.Leviasynthmulti`) ✓ container
+
+The same container as §1 with magic `"LEVIAMULTIBANK\0\0"` (16 bytes), the factory flag at 0x14, the count at 0x15 and the base offset at 0x19 (= 0x1D + 28·*n*). Each index entry is **28 bytes**:
+
+| Offset in entry | Field |
+|---|---|
+| +0 | u32 slot |
+| +4 / +8 | offset (from base) and size of the **Multi header**, 256 bytes |
+| +12 / +16 | offset and size of the **Upper** patch (a full patch, §2–§12) |
+| +20 / +24 | offset and size of the **Lower** patch |
+
+The pieces follow each other in that order. ASM's factory part banks (`… M1-U.Leviasynth`, `… M1-L.Leviasynth`) hold exactly the Upper and Lower pieces, patch for patch, and the files re-encode byte for byte.
+
+### Multi header (256 bytes)
+
+0x00–0x45 copy the patch header's layout (§2): build stamp, location (Multi number across the five Multi banks, 0–639), name, author, category, colour at 0x41 and `"FM"`. Then the Multi Edit settings. Their placement comes from the manual's Multi Edit pages and the defaults across the 640 Multis in a backup; they're not yet checked on the synth.
+
+| Offset | Field | |
+|---|---|---|
+| 0x44 | Multi mode 0 Dual, 1 KeySplit | ~ |
+| 0x46 | Velocity Split 0/1 (Dual) | ~ |
+| 0x48 / 0x4A | Lower Max / Upper Min velocity (defaults 63 / 64) | ~ |
+| 0x4C / 0x4E | Lower / Upper Level, dB × 10 + 360 (−36.0 … +12.0 dB; 360 = 0 dB) | ~ |
+| 0x50 / 0x52 | Lower / Upper Fade 0–127 | ~ |
+| 0x54 | KeySplit point, MIDI note (60 = C4) | ~ |
+| 0x56 | Crossfade | ~ |
+| 0x58 / 0x5A | Lower / Upper Octave, +4 offset (4 = 0) | ~ |
+| 0x5C | Balance ±64, 512 = 0 | ~ |
+| 0x5E–0x76 | 13 words of 0/1/2: likely per-part routing (sustain pedal, ribbon, pitch bend, mod wheel, arp assign) and per-macro part assignments | ? |
+| 0x78 / 0x7A | Lower / Upper Pan ±64, 512 = 0 | ~ |
+| 0x7C–0xFF | zero in every Multi seen | |
+
+---
+
+## 14. Backup (`.Leviasynthbackup`) ✓ container
+
+A ZIP archive with every entry **stored** (no compression):
+
+| Entry | Contents |
+|---|---|
+| `A` … `H` | the eight single banks (§1), 128 patches each |
+| `M1` … `M5` | the five Multi banks (§13) |
+| `microtuning/00` … `microtuning/1f` | 32 microtuning tables, 532 bytes each (format not decoded: all zero when no custom tunings exist) |
+| `arpPhrase` | 327 680 bytes starting `"PHRASDAT"` (user arp phrases, not decoded) |
+| `hydrasynth.hydrafav` | favourites, XML: `<list><patch id="0x000d"/>…</list>` (ids look like bank·128 + slot) |
+| `timestamp` | ISO 8601 text, e.g. `2026-11-28T13:33:37.713-08:00` |
+
+Reading the banks out of a backup needs only the ZIP local headers: each entry is a 30-byte header, the name, any extra field, then the data, uncompressed.

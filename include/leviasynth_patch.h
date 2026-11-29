@@ -363,6 +363,50 @@ typedef struct {
 
 #pragma pack(pop)
 
+/* 13. Multi bank (.Leviasynthmulti): levia_bank_header with magic
+   "LEVIAMULTIBANK\0\0" and data_offset = 0x1D + 28 * n, then n of these: */
+#define LEVIA_MULTIBANK_MAGIC "LEVIAMULTIBANK"
+#pragma pack(push, 1)
+typedef struct {
+    uint32_t slot;
+    uint32_t header_offset, header_size;   /* 256-byte levia_multi_header */
+    uint32_t upper_offset, upper_size;     /* a patch, as in a single bank */
+    uint32_t lower_offset, lower_size;
+} levia_multi_entry;
+
+typedef struct {
+    uint16_t build_stamp;      /* 0x00 */
+    uint16_t location;         /* 0x02 Multi number 0-639 */
+    char     name[20];         /* 0x04 */
+    char     author[20];       /* 0x18 */
+    char     category[20];     /* 0x2C */
+    uint8_t  unknown40;        /* 0x40 */
+    uint8_t  colour;           /* 0x41 */
+    char     tag[2];           /* 0x42 "FM" */
+    int16_t  keysplit_mode;    /* 0x44 0 Dual, 1 KeySplit (inferred from the manual) */
+    int16_t  velocity_split;   /* 0x46 0/1 (inferred) */
+    int16_t  lower_max_vel;    /* 0x48 (inferred) */
+    int16_t  upper_min_vel;    /* 0x4A (inferred) */
+    int16_t  lower_level;      /* 0x4C dB*10 + 360 (inferred) */
+    int16_t  upper_level;      /* 0x4E dB*10 + 360 (inferred) */
+    int16_t  lower_fade;       /* 0x50 (inferred) */
+    int16_t  upper_fade;       /* 0x52 (inferred) */
+    int16_t  split_note;       /* 0x54 MIDI note (inferred) */
+    int16_t  crossfade;        /* 0x56 (inferred) */
+    int16_t  lower_octave;     /* 0x58 +4 offset (inferred) */
+    int16_t  upper_octave;     /* 0x5A +4 offset (inferred) */
+    int16_t  balance;          /* 0x5C +-64, 512 = 0 (inferred) */
+    int16_t  routing[13];      /* 0x5E 0/1/2 words: per-part controller routing, macro parts (unknown) */
+    int16_t  lower_pan;        /* 0x78 +-64, 512 = 0 (inferred) */
+    int16_t  upper_pan;        /* 0x7A +-64, 512 = 0 (inferred) */
+    uint8_t  reserved[0x100 - 0x7C];
+} levia_multi_header;
+#pragma pack(pop)
+LEVIA_STATIC_ASSERT(sizeof(levia_multi_entry) == 28, "multi entry size");
+LEVIA_STATIC_ASSERT(sizeof(levia_multi_header) == 256, "multi header size");
+LEVIA_STATIC_ASSERT(offsetof(levia_multi_header, keysplit_mode) == 0x44, "multi mode offset");
+LEVIA_STATIC_ASSERT(offsetof(levia_multi_header, lower_pan) == 0x78, "multi pan offset");
+
 /* Every block offset in FORMAT.md, checked at compile time. */
 #define LEVIA_CHECK(field, off) LEVIA_STATIC_ASSERT(offsetof(levia_patch, field) == (off), #field " offset")
 LEVIA_CHECK(name, 0x004);

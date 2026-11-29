@@ -12,7 +12,7 @@ This repository holds **documentation only**: no tools, no patches, and nothing 
 
 | File | Contents |
 |---|---|
-| [FORMAT.md](FORMAT.md) | Byte layout: bank container, patch header, oscillators, algorithm, filters, VCA, FX, envelopes, LFOs, arp, mod matrix, macros |
+| [FORMAT.md](FORMAT.md) | Byte layout: bank container, patch header, oscillators, algorithm, filters, VCA, FX, envelopes, LFOs, arp, chord, mod matrix, macros, Multi banks, backups |
 | [VALUES.md](VALUES.md) | How stored numbers become what the screen shows: scalings, display tables, measured curves |
 | [ENUMS.md](ENUMS.md) | Lists: waveforms, oscillator modes, filter and FX types, mod sources and destinations, … |
 | [VERIFICATION.md](VERIFICATION.md) | Every hardware reading the docs rely on: stored value → what the synth showed |
@@ -45,7 +45,8 @@ Most of the fixed 5120-byte patch body is decoded, with confidence marked on eve
 | Oscillator behaviour: loudness, FM depth, feedback, decay-curve shapes (measured from recordings) | ✓ |
 | Mod matrix (32 routes) and macros (8 × 8) | ✓ |
 | Sequencer data (extension chunk after byte 5120) | not decoded |
-| `.Leviasynthmulti` and `.Leviasynthbackup` files | not started |
+| `.Leviasynthmulti` Multi banks: container, Upper/Lower patches | ✓ (Multi Edit settings ~) |
+| `.Leviasynthbackup`: archive layout, banks, Multis | ✓ (microtunings, arp phrases not decoded) |
 
 [METHOD.md](METHOD.md#open-items) lists the test patch that would settle each open item.
 

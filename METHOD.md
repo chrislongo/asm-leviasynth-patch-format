@@ -80,6 +80,7 @@ A reference renderer for the other synth (for DX7 voices, an offline render from
 | Velocity response (osc Velocity) and keyscale shape (how fast level falls per octave at 0 %) | Recorded test tones at several velocities, and on several notes with keyscale at 0 % |
 | Feedback at levels other than 64 | The feedback series repeated at level 128 |
 | Sequencer extension chunk (§12) | Sequences of 1, 2, 3 notes on known steps, plus a diff of each |
-| `.Leviasynthmulti`, `.Leviasynthbackup` | Not started |
+| Multi Edit settings (§13: ~ fields and the 0/1/2 routing words) | One Multi from INIT with every Multi Edit setting at a distinct value |
+| Microtuning tables, arp phrases (§14) | A backup after making one custom tuning and one user phrase |
 
 Please report results with the test setup, the stored values (or the exported bank) and what the screen showed.
