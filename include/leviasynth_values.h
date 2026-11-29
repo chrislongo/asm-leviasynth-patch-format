@@ -128,8 +128,9 @@ static inline double levia_lfo_rate_slow_hz(int16_t raw)
  * LFO rate in Fast mode: only these points are known (raw, Hz). Interpolate
  * between them for an estimate.
  */
-static const int16_t levia_lfo_fast_raw[] = { 0, 100, 190, 420, 674, 1024 };
-static const double  levia_lfo_fast_hz[]  = { 5.0, 7.0, 10.0, 30.0, 80.0, 150.0 };
+static const int16_t levia_lfo_fast_raw[] = { 0, 100, 190, 270, 320, 420, 474, 574, 674, 774, 1024 };
+static const double  levia_lfo_fast_hz[]  = { 5.0, 7.0, 10.0, 15.0, 20.0, 30.0, 40.0, 60.0, 80.0, 100.0, 150.0 };
+/* From 474 up the curve is straight: 40 + (raw - 474) * 0.2 Hz. */
 
 /*
  * Measured from recordings (VALUES.md, "Oscillator behaviour"): phase-mod depth in radians

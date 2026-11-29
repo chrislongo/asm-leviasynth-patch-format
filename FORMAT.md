@@ -146,8 +146,8 @@ The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14;
 | 0x4CE | Velocity > ENV ±64 | ✓ |
 | 0x4D0 | LFO 1 Amt ±64 | ✓ |
 | 0x4D2 | keytrack (512 = 0%, 768 = 100%) | ✓ |
-| 0x4D4 | drive 0–128 (only on non-SEM, non-Vowel types) | ~ |
-| 0x4D6 | drive position 0 Pre, 1 Post | ~ |
+| 0x4D4 | drive 0–128 (only on non-SEM, non-Vowel types) | ✓ |
+| 0x4D6 | drive position 0 Pre, 1 Post | ✓ |
 | 0x4D8 | vowel order 0–7 | ✓ |
 | 0x4DA | PolyAT ±64 | ✓ |
 | 0x4DC | digital filter level 0–128 (64 = unity). Also shown on the VCA page | ✓ |
@@ -246,7 +246,7 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 2 | BPM Sync 0/1 | ✓ |
 | 3 | trig sync 0 Poly, 1 Single, 2 Off | ✓ |
 | 4 | Speed Mode 0 Slow, 1 Fast | ✓ |
-| 5 | delay 0–127 (display table unconfirmed: raw 1 shows 2 ms) | ~ |
+| 5 | delay 0–127, Hydrasynth table t13 (raw 1 showed 2 ms) | ✓ |
 | 6 | fade-in 0–127, 100 ms per step | ✓ |
 | 7 | quantize 0–8 | ✓ |
 | 8 | phase 0–360° | ✓ |

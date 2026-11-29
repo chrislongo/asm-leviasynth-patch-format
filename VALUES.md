@@ -29,7 +29,7 @@ The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydras
 | Envelope Attack, Hold (Speed = Fast) | t9 | 0–1024 | 0 ms … 36 s |
 | Envelope Decay, Release (Speed = Fast) | t11 | 0–1024 | 0 ms … 60 s |
 | Envelope Delay (Speed = Fast) | t13 | 0–127 | 0 ms … 32 s |
-| LFO Delay | unconfirmed: raw 1 = 2 ms (the Hydrasynth table says 1 ms) | 0–127 | ? |
+| LFO Delay | t13 (five readings; raw 1 showed 2 ms where the table says 1 ms) | 0–127 | 0 ms … 32 s |
 | BPM-synced envelope segment (separate words: env w9–w13, osc w27–w31) | t10 | 0–27 | 0, 1/64 T … 64 |
 | BPM-synced LFO rate, Fast | t18 | 0–26 | 64, 32, 24, 16, 12, 8, 1/1 D … 1/64 T |
 | BPM-synced LFO rate, Slow | 0–12: `272 − 16·raw` bars; 13–26: t18[raw − 13] | 0–26 | 272', 256' … 80', 64' … 1/4 |
@@ -94,11 +94,11 @@ Ratio fine (shown after the colon, `1.00:0.00`) is w14 / 100.
 | rule | `raw / 100` Hz | `3 + (raw − 300) · 0.02` | 8 → 12 Hz, shape unconfirmed | `12 + (raw − 699) · 0.04` |
 | status | ✓ (4 readings) | ✓ (2 readings) | ? | ✓ (2 readings) |
 
-**Fast mode** (Speed Mode = 1): only these points are known. Interpolating between them gets close, but isn't exact.
+**Fast mode** (Speed Mode = 1): read at eleven points. From 474 up the rate climbs a steady 0.2 Hz per step (`40 + (raw − 474) · 0.2`), so it's exact there; below 474 the steps shrink, and interpolating between the points gets close.
 
-| raw | 0 | 100 | 190 | 420 | 674 | 1024 |
-|---|---|---|---|---|---|---|
-| Hz | 5.00 | 7.00 | 10.00 | 30.00 | 80.00 | 150.00 |
+| raw | 0 | 100 | 190 | 270 | 320 | 420 | 474 | 574 | 674 | 774 | 1024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hz | 5.00 | 7.00 | 10.00 | 15.00 | 20.00 | 30.00 | 40.00 | 60.00 | 80.00 | 100.00 | 150.00 |
 
 **BPM-synced rates** live in their own word (LFO w11), not in the rate word. Both speeds use hydrasynth-editor table t18 (64, 32, 24, 16, 12, 8, 1/1 D, 1/1, 1/2 D, 1/1 T, 1/2 … 1/64, 1/64 T):
 

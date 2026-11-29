@@ -187,6 +187,16 @@ Recorded test tones (CAL 1–4): A3 unless noted, sine carrier (Osc 1, ratio 1) 
 
 Note: the first rounds had keyscale Lower/Upper at 0 %, which is the strongest scaling (100 % is none). It scales all those readings by the same factor at A3, so the shape of the curves stands, but the absolute constant (7.33) comes from the A2 readings at 100 %. With keyscale at 0 %, ratio 1 at level 64 read 1.01 / 1.63 / 1.18 / 0.54 on A2 / A3 / A4 / A5.
 
+## Drive, Fast LFO rates and LFO delay (patch K5)
+
+From INIT: digital filter LP Ldr24 with Drive 70 and Drive Position Post; LFO 1–5 in Fast mode at 15, 20, 40, 60, 100 Hz with BPM Sync off and Delay set to 10 ms, 96 ms, 480 ms, 1.02 s, 5.12 s (the nearest values the synth offered).
+
+| Setting | Stored | Screen |
+|---|---|---|
+| Filter type, Drive, Drive Pos (0x4C4, 0x4D4, 0x4D6) | 8, 560, 1 | LP Ldr24, 70.0, Post |
+| LFO 1–5 rate, Fast | 270, 320, 474, 574, 774 | 15, 20, 40, 60, 100 Hz |
+| LFO 1–5 delay (w5) | 10, 42, 65, 76, 100 | 10 ms, 96 ms, 480 ms, 1.02 s, 5.12 s (table t13) |
+
 ## Chord, arp page 2 and leftovers (patch K6)
 
 From INIT: chord C E G B with Random Velocity 30 and Flam 50 ms, Chord button lit; Arp Entropy Shuffle V2.03, Tap Rhythm On, Clock Lock On, Step Offset +13; Octave up twice; ENV 2 Speed Slow; Macro 2 and 7 buttons lit; Glide set to Glide; Scale Micro #1.

@@ -158,7 +158,7 @@ typedef struct {
     int16_t bpm_sync;         /* w2  0/1 */
     int16_t trig_sync;        /* w3  0 Poly, 1 Single, 2 Off */
     int16_t speed_mode;       /* w4  0 Slow, 1 Fast */
-    int16_t delay;            /* w5  0-127 (display unconfirmed: 1 showed "2.0") */
+    int16_t delay;            /* w5  0-127, table t13 */
     int16_t fade_in;          /* w6  0-127, 100 ms per step */
     int16_t quantize;         /* w7  0-8 */
     int16_t phase;            /* w8  0-360 degrees */
