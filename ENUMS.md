@@ -78,6 +78,9 @@ The order is the manual's waveform table read **down the left column, then down 
 ## Scales
 0x7A ✓ (1, 7 and 39 checked) · 0 Custom · 1 Chromatic · 2 Major · 3 BeBop Maj · 4 BeBop · 5 Mixolydian · 6 Harmonic Major · 7 Lydian · 8 Lydian Aug · 9 Acoustic · 10 Pentatonic Maj · 11 Locrian Maj · 12 Prometheus · 13 Whole Tone · 14 Melodic Minor · 15 Half Diminished · 16 Aeolian · 17 Dorian · 18 Harmonic Minor · 19 Algerian · 20 Gypsy · 21 Hungarian · 22 Ukranian · 23 Dim. Whole Tone · 24 Locrian · 25 Neapolitan Major · 26 Neapolitan Minor · 27 Phrygian · 28 Flamenco · 29 Persian · 30 Phrygian Dominant · 31 Enigmatic · 32 Tritone · 33 In · 34 Insen · 35 Augmented · 36 Blues · 37 Pentatonic Minor · 38 Hirajoshi · 39 Micro #1 … (the microtuning scales follow; 39 checked)
 
+## Glide
+0x66 · 0 Off · 1 Glide (Time) ✓ · 3 Gliss (Time) ✓ · 2 and 4 not yet read (probably Glide (Rate) and Gliss (Rate))
+
 ## Oscillator modes
 Oscillator w0 ✓ · 0 Phase Mod · 1 Freq Mod · 2 PW Mod · 3 HTE Sync · 4 PD Square · 5 PD Saw · 6 PD Saw Pulse
 
@@ -204,3 +207,9 @@ This list is the manual's destination table, flattened in order. It was worked o
 | 322–449 | MIDI CC 0–127 |  | ? |
 
 Oscillator parameter index (0–13): 0 Initial Level, 1 ENV Level, 2 Pitch, 3 Ratio, 4 Fine, 5 Feedback, 6 Phase, 7 Pan, 8 Wave, 9 Attack, 10 Hold, 11 Decay, 12 Sustain, 13 Release.
+
+## Multi mode
+Multi header 0x44 ~ · 0 Dual · 1 KeySplit (from the manual's Multi Edit page 1; not yet read off the synth)
+
+## Multi controller routing
+Multi header 0x5E–0x76 ? · values 0, 1, 2 · the manual's lists are Both / Upper / Lower (sustain, ribbon, pitch bend, mod wheel) and Upper / Lower (arp assign); which word is which, and the order, aren't known yet

@@ -1,4 +1,4 @@
-# ASM Leviasynth `.Leviasynth` file format
+# ASM Leviasynth file formats
 
 > **Work in progress.** Incomplete, and fields marked ~ or ? may be wrong. See the [README](README.md).
 
@@ -43,6 +43,7 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x04 | name, 20 bytes, NUL-padded | ✓ |
 | 0x18 | author, 20 bytes | ✓ |
 | 0x2C | category, 20 bytes of text (`Pad`, `Keys`, `Bass Lead`, …) | ✓ |
+| 0x40 | always zero | |
 | 0x41 | patch colour 1–32 (INIT 16) | ✓ |
 | 0x42 | `"FM"`, in every patch seen | ~ |
 | 0x46 | Polyphony ([ENUMS](ENUMS.md#polyphony)) | ✓ |
@@ -71,8 +72,9 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x74 | Panner Mode 0 Sequential (default), 1 Reset | ✓ |
 | 0x76 | Random Phase 0/1 | ✓ |
 | 0x78 | Key Lock 1–12 = C … B | ✓ |
-| 0x7A | Scale: 0 Custom, 1 Chromatic, then the manual's preset scales (7 = Lydian), then microtunings | ✓ |
+| 0x7A | Scale: 0 Custom, 1 Chromatic, then the manual's preset scales (7 = Lydian), then the microtunings (39 = Micro #1) | ✓ |
 | 0x7C | Sustain Pedal 0 Sustain, 1 Sostenuto, 2 Mod Only | ✓ |
+| 0x7E–0x8D | always zero | |
 | 0x8E | 16 × VoiceMod offsets, one per voice (128 = 0) | ✓ |
 | 0xAE | Osc 1 block starts here (§3) | ✓ |
 
@@ -87,7 +89,7 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 | 0 | **Mode** 0 PM, 1 FM, 2 PWM, 3 HTE Sync, 4 PD Square, 5 PD Saw, 6 PD Saw Pulse. Osc 1's is only used in Custom algorithm mode | ✓ | 29–31 | synced release, delay, hold | ✓ |
 | 1 | waveform 0–322 ([ENUMS](ENUMS.md#waveforms)) | ✓ | 32 | Velocity ±64 | ✓ |
 | 2 | invert waveform 0/1 | ✓ | 33 | attack curve | ✓ |
-| 3 | ratio knob position ([VALUES](VALUES.md#oscillator-ratio)) | ✓ | 34 | decay curve | ✓ |
+| 3 | ratio knob position ([VALUES](VALUES.md#oscillator-ratio-)) | ✓ | 34 | decay curve | ✓ |
 | 4 | semitone −36…+36 | ✓ | 35 | envelope quantize 0–8 ([ENUMS](ENUMS.md#envelope--lfo-quantize)) | ✓ |
 | 5 | frequency, whole Hz 0–10000 | ✓ | 36 | release curve | ✓ |
 | 6 | frequency, hundredths 0–99 | ✓ | 37 / 38 / 39 | legato / reset / freerun | ~ |
@@ -208,7 +210,7 @@ The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14;
 
 The delay and reverb field orders match the Hydrasynth's, not the knob order in the manual.
 
-0x53E–0x54F: 9 words, values 0–124, purpose unknown. 0x550–0x56D: near-constant (`1 4 0 0 0 1 1 1 0 …`), unknown.
+0x53E–0x56D is unknown. 0x53E–0x54C hold 8 words of 0–124 (zero in 96–98 % of patches) and 0x54E a 0/2 flag; 0x550–0x56D are near-constant (`1 4 0 0 0 1 1 1 0 …`) with 0x554 0/1 and 0x558 0/28 the only words that vary. Copy them as read.
 
 ---
 
@@ -262,7 +264,7 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 
 ---
 
-## 9. Arpeggiator and tempo (0x9C4–0xA17)
+## 9. Arpeggiator and tempo (0x9C4–0x9EF)
 
 | Offset | Field | |
 |---|---|---|
@@ -283,6 +285,8 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9E0 / 0x9E2 | Arp On / Latch | ✓ |
 | 0x9E4–0x9EE | unknown (INIT 1, 0, 0, 0, 15, 0) | ? |
 
+Some synths have a global tempo lock: the screen may then show the system tempo instead of the one stored in the patch.
+
 ### Chord (0x9F0–0xA17) ✓
 
 | Offset | Field | |
@@ -292,8 +296,6 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9F4 | 0/1: the Chord button or Arp Clock Lock (K6 set both; only this word changed) | ~ |
 | 0x9F6 | number of notes in the chord (0 = none; up to 16) | ✓ |
 | 0x9F8 | 16 × interval in semitones from the root (root first, 0); C E G B = 0, 4, 7, 11 | ✓ |
-
-Some synths have a global tempo lock: the screen may then show the system tempo instead of the one stored in the patch.
 
 ---
 
@@ -309,7 +311,7 @@ Route *i* (1–32) is entry *i*−1 in each array. An empty route has source 0, 
 
 ---
 
-## 11. Macros: 8 macros × 8 assignments ✓
+## 11. Macros (8 × 8 assignments), octave shift, reserved space ✓
 
 | Offset | Field | |
 |---|---|---|

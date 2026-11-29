@@ -1,5 +1,6 @@
 /*
- * leviasynth_patch.h: ASM Leviasynth `.Leviasynth` single-bank file layout.
+ * leviasynth_patch.h: ASM Leviasynth file layouts: single banks (.Leviasynth),
+ * Multi banks (.Leviasynthmulti) and the patch body they share.
  *
  * Documentation in C form. It mirrors FORMAT.md and is checked against it with
  * static asserts on every block offset. WORK IN PROGRESS: fields commented

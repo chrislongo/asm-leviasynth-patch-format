@@ -2,7 +2,7 @@
 
 > **Work in progress.** These notes are incomplete and may contain mistakes. Fields marked **~** or **?** are inferred, not yet confirmed on hardware, and offsets or meanings may change as more test patches are read. Check against your own synth before relying on anything, and please report what you find.
 
-Documentation of the **ASM Leviasynth** (Ashun Sound Machines) single-bank patch file (`.Leviasynth`), written so that people, and coding agents, can build their own ASM Leviasynth viewers, librarians, editors and converters.
+Documentation of the **ASM Leviasynth** (Ashun Sound Machines) patch files: single banks (`.Leviasynth`), Multi banks (`.Leviasynthmulti`) and backups (`.Leviasynthbackup`), written so that people, and coding agents, can build their own ASM Leviasynth viewers, librarians, editors and converters.
 
 This repository holds **documentation only**: no tools, no patches, and nothing taken from ASM's software or firmware. The C headers in [`include/`](include) are documentation too, the same layout in a form a compiler can check. The documentation came from saving patches on the synth, comparing the files, and reading values off the synth's own screen. [METHOD.md](METHOD.md) describes the process, so anyone can check a claim or extend it the same way.
 
@@ -24,7 +24,7 @@ This repository holds **documentation only**: no tools, no patches, and nothing 
 
 ## Status
 
-Most of the fixed 5120-byte patch body is decoded, with confidence marked on every field:
+Almost all of the fixed 5120-byte patch body is decoded. Of the bytes that ever vary between patches, about 92 % are confirmed, 6 % inferred and 2 % still unknown (the rest of the body is reserved space that's zero or constant in every patch seen). Confidence is marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)

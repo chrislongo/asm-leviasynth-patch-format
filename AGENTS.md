@@ -1,15 +1,16 @@
 # For coding agents: building ASM Leviasynth tools
 
-A brief for an AI agent (or a person) building a tool from these docs: a viewer, librarian, converter or editor for ASM Leviasynth `.Leviasynth` banks.
+A brief for an AI agent (or a person) building a tool from these docs: a viewer, librarian, converter or editor for ASM Leviasynth banks (`.Leviasynth`), Multi banks (`.Leviasynthmulti`) and backups (`.Leviasynthbackup`).
 
 ## Read in this order
 
 1. [FORMAT.md](FORMAT.md) §1–§2: the container and header. Enough to list a bank.
-2. FORMAT.md §3–§11: the patch body. Every field has an offset, a range and a confidence mark.
-3. [VALUES.md](VALUES.md): converting raw words into what the synth's screen shows.
-4. [ENUMS.md](ENUMS.md): code → name for every list.
-5. [VERIFICATION.md](VERIFICATION.md): known stored → screen pairs. Use them as unit tests.
-6. [`include/`](include): the same information as C headers. Usable directly from C or C++ (structs are packed, little-endian), or as a precise reference when writing a parser in another language. Fields commented "inferred" or "unknown" carry the same caveats as the ~ and ? marks in the docs.
+2. FORMAT.md §3–§12: the patch body and its extension chunk. Every field has an offset, a range and a confidence mark.
+3. FORMAT.md §13–§14: Multi banks (two patches plus a header per slot) and backups (a ZIP of all banks), if your tool needs them.
+4. [VALUES.md](VALUES.md): converting raw words into what the synth's screen shows.
+5. [ENUMS.md](ENUMS.md): code → name for every list.
+6. [VERIFICATION.md](VERIFICATION.md): known stored → screen pairs. Use them as unit tests.
+7. [`include/`](include): the same information as C headers. Usable directly from C or C++ (structs are packed, little-endian), or as a precise reference when writing a parser in another language. Fields commented "inferred" or "unknown" carry the same caveats as the ~ and ? marks in the docs.
 
 ## Rules for the build
 
@@ -21,6 +22,7 @@ A brief for an AI agent (or a person) building a tool from these docs: a viewer,
 - **Oscillator blocks start at 0x0AE with Mode first**, and the algorithm mode sits at 0x42E. Older copies of these notes had the blocks at 0x0B0.
 - **Check Speed Mode before converting times:** Fast uses the Hydrasynth tables, Slow uses the lists in VALUES.md.
 - **BPM-synced values have their own words** (envelope w9–w13, oscillator w27–w31, LFO w11–w13). When BPM Sync is on, read those; the time and rate words keep their unsynced values.
+- **Multi banks use 28-byte index entries**, not 12, and backups are ZIPs with every entry stored: read the local headers and you have the banks (FORMAT.md §13–§14).
 - **Unknown values happen.** Factory patches contain values outside documented ranges. Show `?n`, never crash.
 - **Round-tripping:** to write files, copy the original bytes and change only the fields you understand. Keep unknown words, the extension chunk and the bytes after string terminators exactly as read. There's no checksum; keep the bank's byte 0x14 and rebuild the index (FORMAT.md §1).
 

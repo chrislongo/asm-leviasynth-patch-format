@@ -161,6 +161,32 @@ The attack and rate words kept their INIT values.
 | LFO Slow, synced delay / fade-in at their lowest non-zero setting | 1 / 1 | 1/4 / 1/4 (t10 at raw + 13) |
 | LFO Slow, synced rate, the seven slowest settings | 0 … 6 | 272', 256', 240', 224', 208', 192', 176' |
 
+## Drive, Fast LFO rates and LFO delay (patch K5)
+
+From INIT: digital filter LP Ldr24 with Drive 70 and Drive Position Post; LFO 1–5 in Fast mode at 15, 20, 40, 60, 100 Hz with BPM Sync off and Delay set to 10 ms, 96 ms, 480 ms, 1.02 s, 5.12 s (the nearest values the synth offered).
+
+| Setting | Stored | Screen |
+|---|---|---|
+| Filter type, Drive, Drive Pos (0x4C4, 0x4D4, 0x4D6) | 8, 560, 1 | LP Ldr24, 70.0, Post |
+| LFO 1–5 rate, Fast | 270, 320, 474, 574, 774 | 15, 20, 40, 60, 100 Hz |
+| LFO 1–5 delay (w5) | 10, 42, 65, 76, 100 | 10 ms, 96 ms, 480 ms, 1.02 s, 5.12 s (table t13) |
+
+## Chord, arp page 2 and leftovers (patch K6)
+
+From INIT: chord C E G B with Random Velocity 30 and Flam 50 ms, Chord button lit; Arp Entropy Shuffle V2.03, Tap Rhythm On, Clock Lock On, Step Offset +13; Octave up twice; ENV 2 Speed Slow; Macro 2 and 7 buttons lit; Glide set to Glide; Scale Micro #1.
+
+| Setting | Stored |
+|---|---|
+| Chord count, notes (0x9F6, 0x9F8…) | 4; 0, 4, 7, 11 |
+| Random Velocity, Flam (0x9F0, 0x9F2) | 30, 50 |
+| Chord button / Clock Lock | 0x9F4 = 1 (only one word changed for the two) |
+| Entropy Shuffle V2.03, Step Offset +13, Tap Rhythm On | 0x9DE = 23, 0x9DC = 13, 0x9D4 = 1 |
+| Octave +2 | 0xCC8 = 2 |
+| ENV 2 Speed Slow | ENV 2 w7 = 1 |
+| Macro 2 and 7 buttons lit | 0xC6A = 1, 0xC74 = 1 |
+| Glide(Time) | 0x66 = 1 |
+| Micro #1 | 0x7A = 39 |
+
 ## Algorithm
 
 A patch built with the custom routing 2→1, 4→3, 5→4 and 6→5 and Direct Out on Osc 1 and 3 decodes to exactly that routing using the grid rule in FORMAT.md §4.
@@ -187,28 +213,11 @@ Recorded test tones (CAL 1–4): A3 unless noted, sine carrier (Osc 1, ratio 1) 
 
 Note: the first rounds had keyscale Lower/Upper at 0 %, which is the strongest scaling (100 % is none). It scales all those readings by the same factor at A3, so the shape of the curves stands, but the absolute constant (7.33) comes from the A2 readings at 100 %. With keyscale at 0 %, ratio 1 at level 64 read 1.01 / 1.63 / 1.18 / 0.54 on A2 / A3 / A4 / A5.
 
-## Drive, Fast LFO rates and LFO delay (patch K5)
+## Multi banks and backups
 
-From INIT: digital filter LP Ldr24 with Drive 70 and Drive Position Post; LFO 1–5 in Fast mode at 15, 20, 40, 60, 100 Hz with BPM Sync off and Delay set to 10 ms, 96 ms, 480 ms, 1.02 s, 5.12 s (the nearest values the synth offered).
+No screen readings yet; the container evidence is structural:
 
-| Setting | Stored | Screen |
-|---|---|---|
-| Filter type, Drive, Drive Pos (0x4C4, 0x4D4, 0x4D6) | 8, 560, 1 | LP Ldr24, 70.0, Post |
-| LFO 1–5 rate, Fast | 270, 320, 474, 574, 774 | 15, 20, 40, 60, 100 Hz |
-| LFO 1–5 delay (w5) | 10, 42, 65, 76, 100 | 10 ms, 96 ms, 480 ms, 1.02 s, 5.12 s (table t13) |
-
-## Chord, arp page 2 and leftovers (patch K6)
-
-From INIT: chord C E G B with Random Velocity 30 and Flam 50 ms, Chord button lit; Arp Entropy Shuffle V2.03, Tap Rhythm On, Clock Lock On, Step Offset +13; Octave up twice; ENV 2 Speed Slow; Macro 2 and 7 buttons lit; Glide set to Glide; Scale Micro #1.
-
-| Setting | Stored |
-|---|---|
-| Chord count, notes (0x9F6, 0x9F8…) | 4; 0, 4, 7, 11 |
-| Random Velocity, Flam (0x9F0, 0x9F2) | 30, 50 |
-| Chord button / Clock Lock | 0x9F4 = 1 (only one word changed for the two) |
-| Entropy Shuffle V2.03, Step Offset +13, Tap Rhythm On | 0x9DE = 23, 0x9DC = 13, 0x9D4 = 1 |
-| Octave +2 | 0xCC8 = 2 |
-| ENV 2 Speed Slow | ENV 2 w7 = 1 |
-| Macro 2 and 7 buttons lit | 0xC6A = 1, 0xC74 = 1 |
-| Glide(Time) | 0x66 = 1 |
-| Micro #1 | 0x7A = 39 |
+- ASM's three factory `.Leviasynthmulti` files re-encode byte for byte from the §13 layout.
+- In every one of their 128 Multis, the second piece equals the patch at the same slot in the `-U` part bank and the third the one in the `-L` bank (all 128 Upper and 128 Lower patches, in each of the three files).
+- A backup made on the synth (firmware 1.2.x) unpacks to banks A–H and M1–M5; each Multi bank in it re-encodes byte for byte, and each single bank parses as §1.
+- Across the backup's 640 Multis, the header words placed from the manual sit at the manual's defaults in most Multis (Lower Max 63 / Upper Min 64 in 632, levels 360 = 0 dB in about 390, octaves 4 = 0 in about 580, split 60 = C4 in 594).

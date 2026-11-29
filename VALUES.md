@@ -49,6 +49,8 @@ The INIT patch stores 96 in every curve, which the screen shows as **Log 32** (a
 
 ## Envelope times, Speed = Slow ✓ at these points
 
+Read on the oscillator envelopes (patch K2). ENV 1–5 have the same Speed Mode switch (w7) and are assumed to use the same lists.
+
 Slow mode has its own lists with round values. Attack and Hold share one list, and Decay and Release another, like Fast mode. They're read off the synth (test patch K2), indexed by step = raw >> 3. Between points the values are unknown: interpolating on a log scale gets close.
 
 | Attack / Hold step | 1 | 10 | 35 | 45 | 55 | 72 | 84 | 90 | 113 | 121 | 128 |

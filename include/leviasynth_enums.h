@@ -311,7 +311,7 @@ typedef enum {
 } levia_arp_mode;
 
 
-/* levia_patch.scale: 0 Custom, 1 Chromatic, then preset scales; 39+ microtunings (order not checked) */
+/* levia_patch.scale: 0 Custom, 1 Chromatic, then preset scales; 39 = Micro #1, then the other microtunings */
 static const char *const levia_scale_names[] = {
     "Custom", "Chromatic", "Major", "BeBop Maj", "BeBop", "Mixolydian", "Harmonic Major", "Lydian",
     "Lydian Aug", "Acoustic", "Pentatonic Maj", "Locrian Maj", "Prometheus", "Whole Tone",
