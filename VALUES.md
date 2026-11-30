@@ -51,7 +51,7 @@ The INIT patch stores 96 in every curve, which the screen shows as **Log 32** (a
 
 Read on the oscillator envelopes (patch K2). ENV 1–5 have the same Speed Mode switch (w7) and are assumed to use the same lists.
 
-Slow mode has its own lists with round values. Attack and Hold share one list, and Decay and Release another, like Fast mode. They're read off the synth (test patch K2), indexed by step = raw >> 3. Between points the values are unknown: interpolating on a log scale gets close.
+ENV 1–5 in Slow mode use the same lists as the oscillator envelopes (checked on Attack, Decay, Release, Delay and Hold). Slow mode has its own lists with round values. Attack and Hold share one list, and Decay and Release another, like Fast mode. They're read off the synth (test patch K2), indexed by step = raw >> 3. Between points the values are unknown: interpolating on a log scale gets close.
 
 | Attack / Hold step | 1 | 10 | 35 | 45 | 55 | 72 | 84 | 90 | 113 | 121 | 128 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -96,11 +96,14 @@ Ratio fine (shown after the colon, `1.00:0.00`) is w14 / 100.
 | rule | `raw / 100` Hz | `3 + (raw − 300) · 0.02` | 8 → 12 Hz, shape unconfirmed | `12 + (raw − 699) · 0.04` |
 | status | ✓ (4 readings) | ✓ (2 readings) | ? | ✓ (2 readings) |
 
-**Fast mode** (Speed Mode = 1): read at eleven points. From 474 up the rate climbs a steady 0.2 Hz per step (`40 + (raw − 474) · 0.2`), so it's exact there; below 474 the steps shrink, and interpolating between the points gets close.
+**Fast mode** (Speed Mode = 1): four straight stretches, exact at all 21 points read (0, 50, 100, 125, 150, 170, 190, 230, 250, 270, 295, 320, 370, 420, 440, 450, 474, 574, 674, 774, 1024):
 
-| raw | 0 | 100 | 190 | 270 | 320 | 420 | 474 | 574 | 674 | 774 | 1024 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Hz | 5.00 | 7.00 | 10.00 | 15.00 | 20.00 | 30.00 | 40.00 | 60.00 | 80.00 | 100.00 | 150.00 |
+| raw | Hz |
+|---|---|
+| 0–150 | 5 + 0.02 · raw |
+| 150–250 | 8 + 0.05 · (raw − 150) |
+| 250–428 | 13 + 0.1 · (raw − 250) |
+| 428–1024 | 30.8 + 0.2 · (raw − 428) |
 
 **BPM-synced rates** live in their own word (LFO w11), not in the rate word. Both speeds use hydrasynth-editor table t18 (64, 32, 24, 16, 12, 8, 1/1 D, 1/1, 1/2 D, 1/1 T, 1/2 … 1/64, 1/64 T):
 

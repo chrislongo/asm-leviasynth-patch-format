@@ -225,8 +225,8 @@ Envelope *k* starts at `0x56E + 58·(k−1)`: 29 words. ENV 1 is pre-wired to th
 | 2 | sustain 0–128 | ✓ | 16 | quantize 0–8 | ✓ |
 | 3 | release | ✓ | 17 | release curve | ✓ |
 | 4 | BPM Sync 0/1 | ✓ | 18 / 19 / 20 | legato / reset / freerun | ✓ |
-| 5 | delay 0–127 (display table still open: raw 12 = 12 ms, 40 = 80 ms) | ~ | 21 | loop: 0 Off, *n* = *n*+1, 50 Inf | ✓ |
-| 6 | hold (display table still open) | ~ | 22 | velocity curve, 64 = Linear | ✓ |
+| 5 | delay 0–127 (Fast: table t13) | ✓ | 21 | loop: 0 Off, *n* = *n*+1, 50 Inf | ✓ |
+| 6 | hold (Fast: table t9) | ✓ | 22 | velocity curve, 64 = Linear | ✓ |
 | 7 | Speed Mode 0 Fast, 1 Slow (Slow uses the lists in VALUES.md) | ✓ | 23 | Velocity > ENV ±64 | ✓ |
 | 8 | level 0–128 | ✓ | 24 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ✓ |
 | 9–13 | synced attack, decay, release, delay, hold (table t10), used when BPM Sync is on | ✓ | 25–28 | trigger sources 1–4 | ✓ |

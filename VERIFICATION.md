@@ -169,6 +169,11 @@ From INIT: digital filter LP Ldr24 with Drive 70 and Drive Position Post; LFO 1�
 |---|---|---|
 | Filter type, Drive, Drive Pos (0x4C4, 0x4D4, 0x4D6) | 8, 560, 1 | LP Ldr24, 70.0, Post |
 | LFO 1–5 rate, Fast | 270, 320, 474, 574, 774 | 15, 20, 40, 60, 100 Hz |
+| LFO rate, Fast (K7, over NRPN) | 50, 125, 150, 170, 230, 250, 295, 370, 440, 450 | 6.00, 7.50, 8.00, 9.00, 12.00, 13.00, 17.50, 25.00, 33.20, 35.20 Hz |
+| LFO 1 rate, Slow (NRPN) | 512, 1024 | 7.24, 25.00 Hz |
+| ENV Delay, Fast (K7) | 0, 1, 4, 12, 16, 24, 32, 40, 48 | 0, 1, 4, 12, 16, 28, 48, 80, 144 ms (= t13) |
+| ENV Hold, Fast (K7) | 5, 40, 120, 250 | 0, 5, 15, 44 ms (= t9) |
+| ENV 1–4 Slow: Attack 280, Delay 33, Attack 576, Hold 80, Decay 200, Release 624 (K7) | | 5.0 s, 104 ms, 60 s, 1.0 s, 3.0 s, 100 s (= the oscillator Slow lists) |
 | LFO 1–5 delay (w5) | 10, 42, 65, 76, 100 | 10 ms, 96 ms, 480 ms, 1.02 s, 5.12 s (table t13) |
 
 ## Chord, arp page 2 and leftovers (patch K6)

@@ -38,7 +38,7 @@ Almost all of the fixed 5120-byte patch body is decoded. Of the bytes that ever 
 | Digital and analog filters, VCA | ✓ |
 | Effects: Pre-FX, Delay, Reverb, Post-FX, all parameters | ✓ |
 | Envelopes 1–5 and the oscillator envelopes, Fast and Slow time lists, BPM-synced segments | ✓ |
-| LFOs 1–5, step values, Slow and Fast rates, delay, BPM-synced rates | ✓ (Fast rates below 474 interpolated) |
+| LFOs 1–5, step values, Slow and Fast rates, delay, BPM-synced rates | ✓ |
 | Voice pages: polyphony, unison, panner, vibrato, glide, bit depth, scale, key lock… | ✓ |
 | Arpeggiator (pages 1–2), tempo, chord mode, octave shift | ✓ |
 | Writing banks (no checksum; written files load on the synth) | ✓ |

@@ -68,6 +68,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | CAL 1–4 | Recorded two-oscillator tones: modulator level, Initial vs ENV level, feedback, ratio fine, loudness, sustain, decay curves, modulator ratio and note | the oscillator-behaviour section of VALUES.md |
 | CAL 5–7 | Feedback at levels 32/64/128, velocity series, keyscale at C2–C6, feedback modulators in a chain | feedback vs level, velocity and keyscale response, modulator feedback |
 | Vintage sets | CAL-style tones with Vintage Digital on + 12-bit | the Vintage Digital depth law and feedback |
+| K7 | Over NRPN from INIT: osc envelope switches, curves and trigger sources, ENV delay/hold, ENV Slow times, Fast LFO rates, Clock Lock, Chord button | osc envelope w37–w49, ENV w5/w6 tables, Slow lists shared, the Fast LFO curve, 0x9E4, 0x9F4 |
 | SQ1–SQ4 | Step-recorded single note, three steps, Track 2 note, chord | the sequencer track layout (§12.1) |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
 
@@ -75,8 +76,6 @@ The file says what a knob is set to; recordings say what it does. To measure how
 
 | Open | Test patch that would settle it |
 |---|---|
-| LFO Fast rates below 474 (steps between the read points) | More L2-style patches in that range |
-| ENV 1–5 Slow times (assumed to use the oscillator envelopes' Slow lists) | ENV 1–5 in Slow mode with distinct times, with readings |
 | Unknown words: FX +14, 0x53E–0x56D, 0x9E6–0x9EE | Not targeted yet; the ribbon, MPE, CV or aftertouch pages are the likeliest owners |
 | Sequencer step settings (§12.1 `?` fields), lanes, the 0x00 and Macro (0x1E) records | Single-step patches that each change one step setting (gate, probability, ratchet…), one with recorded aftertouch or pitch bend, one with a recorded macro |
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
