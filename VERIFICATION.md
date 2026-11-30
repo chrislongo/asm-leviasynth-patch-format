@@ -181,6 +181,7 @@ From INIT: chord C E G B with Random Velocity 30 and Flam 50 ms, Chord button li
 | Random Velocity, Flam (0x9F0, 0x9F2) | 30, 50 |
 | Chord button | 0x9F4 = 1 (Clock Lock was already On in INIT, so only the Chord button changed) |
 | Clock Lock Off, saved, reloaded after INIT (K7) | 0x9E4 1 → 0; INIT loads On, K7 loads Off |
+| Chord button lit with C + E (K7, Clock Lock Off) | 0x9F4 0 → 1, chord count 0x9F6 = 2, intervals 0, 4; 0x9E4 stays 0 |
 | Entropy Shuffle V2.03, Step Offset +13, Tap Rhythm On | 0x9DE = 23, 0x9DC = 13, 0x9D4 = 1 |
 | Octave +2 | 0xCC8 = 2 |
 | ENV 2 Speed Slow | ENV 2 w7 = 1 |
