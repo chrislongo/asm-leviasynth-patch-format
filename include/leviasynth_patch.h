@@ -185,7 +185,7 @@ typedef struct {
     int16_t type;             /* LEVIA_FX_* */
     int16_t preset;           /* knob 2, 0-based */
     int16_t param[5];         /* knobs 3-7, meaning depends on type (VALUES.md) */
-    int16_t unknown;          /* usually 0 */
+    int16_t sidechain;        /* +14 Compressor Sidechain: 0 Off, 1 BPM Duck, 2 Tap, 3 Mod In 1, 4 Mod In 2 */
     int16_t dry_wet;          /* 0-1024 = 0-100% */
 } levia_fx;
 

@@ -180,7 +180,7 @@ The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14;
 | +0 | type 0–9 ([ENUMS](ENUMS.md#fx-types)) |
 | +2 | preset (knob 2), 0-based |
 | +4 … +12 | 5 parameters: knobs 3–7 for the selected type ([VALUES](VALUES.md#fx-parameters)) |
-| +14 | unknown (usually 0) |
+| +14 | Compressor Sidechain ([ENUMS](ENUMS.md#fx-sidechain)); only shown for the Compressor, reset to 0 when the type changes |
 | +16 | Dry/Wet 0–1024 = 0–100% |
 
 ### Delay at 0x50E ✓

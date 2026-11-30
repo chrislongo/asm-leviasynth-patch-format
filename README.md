@@ -24,7 +24,7 @@ This repository holds **documentation only**: no tools, no patches, and nothing 
 
 ## Status
 
-The fixed 5120-byte patch body is decoded except for a few words that stay at their defaults in nearly every patch: FX +14, 0x53E–0x56D and 0x9E6–0x9EE. Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, which are inferred. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
+The fixed 5120-byte patch body is decoded except for a few words that stay at their defaults in nearly every patch: 0x53E–0x56D and 0x9E6–0x9EE. Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, which are inferred. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)

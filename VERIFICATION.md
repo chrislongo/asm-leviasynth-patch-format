@@ -208,6 +208,12 @@ From INIT, with values set over NRPN (METHOD.md) and read off the screen, then s
 | Clock Lock Off, saved; INIT then loads On, K7 loads Off | 0x9E4 1 → 0 |
 | Chord button lit with C + E (Clock Lock Off) | 0x9F4 0 → 1, chord count 0x9F6 = 2, intervals 0, 4; 0x9E4 stays 0 |
 
+U1, from INIT over NRPN: Pre/Post-FX set to Compressor (type change resets +14 to 0), then 59/115 = 24, 60/115 = 16.
+
+| Setting | Stored | Screen |
+|---|---|---|
+| Pre-FX +14 (0x50A), Post-FX +14 (0x53A) | 3, 2 | Sidechain Mod In 1, Tap |
+
 ## Algorithm
 
 A patch built with the custom routing 2→1, 4→3, 5→4 and 6→5 and Direct Out on Osc 1 and 3 decodes to exactly that routing using the grid rule in FORMAT.md §4.

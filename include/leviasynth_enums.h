@@ -321,6 +321,15 @@ static const char *const levia_scale_names[] = {
     "Augmented", "Blues", "Pentatonic Minor", "Hirajoshi",
 };
 
+/* levia_fx.sidechain (Compressor only) */
+enum {
+    LEVIA_SIDECHAIN_OFF = 0,
+    LEVIA_SIDECHAIN_BPM_DUCK = 1,
+    LEVIA_SIDECHAIN_TAP = 2,
+    LEVIA_SIDECHAIN_MOD_IN_1 = 3,
+    LEVIA_SIDECHAIN_MOD_IN_2 = 4,
+};
+
 /* Mod matrix sources (levia_patch.mod_source) */
 typedef enum {
     LEVIA_SRC_NONE = 0,

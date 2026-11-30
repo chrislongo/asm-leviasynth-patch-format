@@ -51,6 +51,8 @@ What the messages look like:
 - Per-instance controls step through consecutive numbers: Osc *n* envelope Legato, Reset and Freerun are 95/(79+*n*), 95/(31+*n*), 95/(15+*n*).
 - A received switch doesn't redraw on the open page; leave the page and come back.
 - Not everything is received: Arp Clock Lock is sent (57/3) but a received Off didn't change it. The Chord button sends nothing.
+- Arp settings share 57/3 (the high bits pick the setting, e.g. 1 Division, 5 Octaves, 6 Mode, 7 Length, 15 Clock Lock); Swing has its own number, 57/5. Pre/Post-FX: type 59/127 and 60/127, preset 59/0 and 60/0, Sidechain 59/115 and 60/115, knobs 65/111–112 and 59/48, 59/64, 59/80 (Post: 65/114–115, 60/48, 60/64, 60/80), Dry/Wet 65/110 and 65/113.
+- Not sent at all: the sequencer track settings and step edits, the aftertouch, MPE and control-input pages (machine-wide), and most of Multi Edit (one setting sent 112/32).
 - An unconnected input may send noise (here 63/56 and 63/87 every few seconds); filter it out.
 
 ## Calibrating from recordings
@@ -87,6 +89,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | CAL 5–7 | Feedback at levels 32/64/128, velocity series, keyscale at C2–C6, feedback modulators in a chain | feedback vs level, velocity and keyscale response, modulator feedback |
 | Vintage sets | CAL-style tones with Vintage Digital on + 12-bit | the Vintage Digital depth law and feedback |
 | K7 | Over NRPN from INIT: osc envelope switches, curves and trigger sources, ENV delay/hold, ENV Slow times, Fast LFO rates, Clock Lock, Chord button | osc envelope w37–w49, ENV w5/w6 tables, Slow lists shared, the Fast LFO curve, 0x9E4, 0x9F4 |
+| U1 | From INIT over NRPN: Pre/Post-FX Sidechain, unused arp settings | FX +14 = Compressor Sidechain |
 | SQ1–SQ4 | Step-recorded single note, three steps, Track 2 note, chord | the sequencer track layout (§12.1) |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
 
@@ -94,7 +97,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 
 | Open | Test patch that would settle it |
 |---|---|
-| Unknown words: FX +14, 0x53E–0x56D, 0x9E6–0x9EE | NRPN discovery on the pages not yet explored (ribbon, MPE, CV, aftertouch, arp/sequencer settings). Lead: 0x9E8 is 2 in every patch of one sound designer's bank (0 in INIT and almost everywhere else), so it's a setting they changed |
+| Unknown words: 0x53E–0x56D, 0x9E6–0x9EE | Not reachable over NRPN: the aftertouch, MPE and control-input pages are global (they send nothing), the arp's settings all map to known words, and the sequencer track settings send nothing. Next: saved test patches that change sequencer track settings, in case these words belong to them. Lead: 0x9E8 is 2 in every patch of one sound designer's bank (0 in INIT and almost everywhere else), so it's a setting they changed |
 | Sequencer step settings (§12.1 `?` fields), lanes, the 0x00 and Macro (0x1E) records | Single-step patches that each change one step setting (gate, probability, ratchet…), one with recorded aftertouch or pitch bend, one with a recorded macro |
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
 | Multi Edit settings (§13: ~ fields and the 0/1/2 routing words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |

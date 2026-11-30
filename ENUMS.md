@@ -108,6 +108,9 @@ Oscillator w41 ✓ · 0 Self · 1 Env 1 · 2 Env 2 · 3 Env 3
 ## FX types
 Pre/Post-FX ✓ · 0 Bypass · 1 Chorus · 2 Flanger · 3 Rotary · 4 Phaser · 5 Lo-Fi · 6 Tremolo · 7 EQ · 8 Compressor · 9 Distort
 
+## FX sidechain
+Pre/Post-FX +14 (Compressor only) ✓ (2 = Tap and 3 = Mod In 1 checked) · 0 Off · 1 BPM Duck · 2 Tap · 3 Mod In 1 · 4 Mod In 2 (Hydrasynth list)
+
 ## Delay types
 ✓ **Hydrasynth order, not the manual's** · 0 Basic Mono · 1 Basic Stereo · 2 Pan Delay · 3 LRC Delay · 4 Reverse
 
