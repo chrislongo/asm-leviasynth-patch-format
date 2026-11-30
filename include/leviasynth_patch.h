@@ -94,16 +94,16 @@ typedef struct {
     int16_t decay_curve;      /* w34 0-128, table t12 (96 = Exp 32) */
     int16_t quantize;         /* w35 0-8 */
     int16_t release_curve;    /* w36 0-128, table t12 */
-    int16_t legato;           /* w37 0/1 (inferred) */
-    int16_t reset;            /* w38 0/1 (inferred) */
-    int16_t freerun;          /* w39 0/1 (inferred) */
+    int16_t legato;           /* w37 0/1 */
+    int16_t reset;            /* w38 0/1 */
+    int16_t freerun;          /* w39 0/1 */
     int16_t loop;             /* w40 0 Off, n = n+1 loops, 50 Inf */
     int16_t env_source;       /* w41 LEVIA_ENVSRC_* */
     int16_t pan;              /* w42 +-64, 512 = 0 (needs Osc Stereo) */
-    int16_t velocity_curve;   /* w43 64 = Linear (inferred) */
-    int16_t velocity_to_env;  /* w44 +-64 (inferred) */
-    int16_t stage_loop;       /* w45 LEVIA_STAGELOOP_* (inferred) */
-    int16_t trigger[4];       /* w46-w49 LEVIA_TRIG_* (inferred) */
+    int16_t velocity_curve;   /* w43 64 = Linear */
+    int16_t velocity_to_env;  /* w44 +-64, 512 = 0 */
+    int16_t stage_loop;       /* w45 LEVIA_STAGELOOP_*, INIT 3 */
+    int16_t trigger[4];       /* w46-w49 LEVIA_TRIG_* */
     int16_t unknown49;        /* w50 always 0 */
     int16_t keyscale_break;   /* w51 MIDI note, 60 = C4 */
     int16_t keyscale_lower;   /* w52 0-1024 = 0-100%; 1024 (INIT) = no scaling, 0 = most */

@@ -92,13 +92,13 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 | 3 | ratio knob position ([VALUES](VALUES.md#oscillator-ratio-)) | ✓ | 34 | decay curve | ✓ |
 | 4 | semitone −36…+36 | ✓ | 35 | envelope quantize 0–8 ([ENUMS](ENUMS.md#envelope--lfo-quantize)) | ✓ |
 | 5 | frequency, whole Hz 0–10000 | ✓ | 36 | release curve | ✓ |
-| 6 | frequency, hundredths 0–99 | ✓ | 37 / 38 / 39 | legato / reset / freerun | ~ |
+| 6 | frequency, hundredths 0–99 | ✓ | 37 / 38 / 39 | legato / reset / freerun 0/1 | ✓ |
 | 7 | feedback, 512 = 0% | ✓ | 40 | envelope loop: 0 Off, *n* = *n*+1 loops, 50 Inf | ✓ |
 | 8 | ENV Level ±128 | ✓ | 41 | ENV Source 0 Self, 1–3 Env 1–3 | ✓ |
 | 9 | Initial Level 0–128: a constant level that adds to the envelope's (w8) | ✓ | 42 | Pan ±64 (only used with Osc Stereo on) | ✓ |
 | 10 | PolyAT ±64 | ✓ | 43 | velocity curve, 64 = Linear | ✓ |
 | 11 | pitch mode 0 Semitone, 1 Ratio, 2 Frequency | ✓ | 44 | Velocity > ENV ±64, 512 = 0 | ✓ |
-| 12 | Direct Out 0/1 | ✓ | 45 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ~ |
+| 12 | Direct Out 0/1 | ✓ | 45 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec (INIT 3) | ✓ |
 | 13 | phase 0–360° | ✓ | 46–49 | trigger sources 1–4 ([ENUMS](ENUMS.md#envelope-trigger-sources)) | ✓ |
 | 14 | ratio fine, ×100 (−5000…10000 = −50.00…+100.00), a **percentage** of the ratio: 2.00:50.00 plays at 3× | ✓ | 50 | always 0 | |
 | 15 | cents −50…+50 | ✓ | 51 | keyscale breakpoint, MIDI note (60 = C4) | ✓ |
