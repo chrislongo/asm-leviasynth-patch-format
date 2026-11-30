@@ -10,6 +10,7 @@ The ASM Leviasynth's software licence (owner's manual, page 2) forbids reverse e
 - Patch files you saved yourself, with the synth or with ASM Manager's normal save/export.
 - Comparing those files: which bytes change when one knob changes.
 - Reading values off the synth's own screen.
+- The synth's own MIDI parameter messages (NRPN), sent and received over its normal MIDI port.
 - The published owner's manual (for parameter names, ranges and lists).
 - Openly licensed work on the Hydrasynth (Edisyn, hydrasynth-editor), which shares many tables.
 
@@ -34,6 +35,23 @@ Three more techniques did a lot of the work:
 - **Macro names as labels.** Factory macros are named after what they control ("Reverb", "Delay", "Waveform", "Detune"). Tallying macro name against destination code across the corpus decoded the whole mod-destination list without any hardware test.
 - **Distinct values.** Set every knob on a page to a different, recognisable number (10, 20, 30 …). One diff then maps every field on the page.
 - **Combined patches.** Take that further: change dozens of settings across the whole patch in one go (filters, envelopes, LFOs, arp, macros), each to a value nothing else uses. Test patch K1 mapped about 60 settings at once. It also caught a layout mistake: an unexpected change pointed at the real location of the oscillator Mode words.
+
+## Working over MIDI (NRPN)
+
+With **Param TX** and **Param RX** set to NRPN, the synth sends a 14-bit NRPN message (CC 99, 98, 6, 38) whenever a knob moves, and applies the ones it receives. That turns the loop into a conversation, with one save to tie it to the file:
+
+1. **Discover:** listen while the controls under test are nudged once each, in a set order. Each control shows up as its own NRPN number.
+2. **Link to the file:** send a distinctive value to every control found, save once from INIT, and diff. Each changed word belongs to one NRPN.
+3. **Read tables:** send values one by one (or one per envelope or LFO at a time) and read the screen. No saving or exporting in between.
+
+What the messages look like:
+
+- Most controls send the stored value × 8 (0–8192 for 0–1024; 8 = On for switches).
+- Some NRPNs (63/*x*) carry several settings: the value's high bits pick the setting and its low 7 bits hold a value of 0–63 at most. ENV *k* Delay is 63/(*k*−1) with 1024 + raw; values above 63 can't be sent that way.
+- Per-instance controls step through consecutive numbers: Osc *n* envelope Legato, Reset and Freerun are 95/(79+*n*), 95/(31+*n*), 95/(15+*n*).
+- A received switch doesn't redraw on the open page; leave the page and come back.
+- Not everything is received: Arp Clock Lock is sent (57/3) but a received Off didn't change it. The Chord button sends nothing.
+- An unconnected input may send noise (here 63/56 and 63/87 every few seconds); filter it out.
 
 ## Calibrating from recordings
 

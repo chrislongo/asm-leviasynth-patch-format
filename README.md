@@ -4,7 +4,7 @@
 
 Documentation of the **ASM Leviasynth** (Ashun Sound Machines) patch files: single banks (`.Leviasynth`), Multi banks (`.Leviasynthmulti`) and backups (`.Leviasynthbackup`), written so that people, and coding agents, can build their own ASM Leviasynth viewers, librarians, editors and converters.
 
-This repository holds **documentation only**: no tools, no patches, and nothing taken from ASM's software or firmware. The C headers in [`include/`](include) are documentation too, the same layout in a form a compiler can check. The documentation came from saving patches on the synth, comparing the files, and reading values off the synth's own screen. [METHOD.md](METHOD.md) describes the process, so anyone can check a claim or extend it the same way.
+This repository holds **documentation only**: no tools, no patches, and nothing taken from ASM's software or firmware. The C headers in [`include/`](include) are documentation too, the same layout in a form a compiler can check. The documentation came from saving patches on the synth, comparing the files, reading values off the synth's own screen, and the synth's own MIDI parameter messages (NRPN). [METHOD.md](METHOD.md) describes the process, so anyone can check a claim or extend it the same way.
 
 > Not affiliated with or endorsed by Ashun Sound Machines (ASM). ASM, Leviasynth and Hydrasynth are ASM's trademarks.
 
@@ -20,11 +20,11 @@ This repository holds **documentation only**: no tools, no patches, and nothing 
 | [AGENTS.md](AGENTS.md) | A brief for coding agents building tools from these docs |
 | [include/leviasynth_patch.h](include/leviasynth_patch.h) | The layout as packed C structs (`levia_patch`, `levia_osc`, `levia_env`, `levia_lfo`…), with every block offset checked by `_Static_assert` |
 | [include/leviasynth_enums.h](include/leviasynth_enums.h) | The lists as C enums, plus waveform and scale name tables |
-| [include/leviasynth_values.h](include/leviasynth_values.h) | Scalings as small inline functions (levels, bipolar amounts, ratio, Slow LFO rate…) and the display-table numbers |
+| [include/leviasynth_values.h](include/leviasynth_values.h) | Scalings as small inline functions (levels, bipolar amounts, ratio, LFO and vibrato rates, FM depth…) and the display-table numbers |
 
 ## Status
 
-Almost all of the fixed 5120-byte patch body is decoded. Of the bytes that ever vary between patches, about 92 % are confirmed, 6 % inferred and 2 % still unknown (the rest of the body is reserved space that's zero or constant in every patch seen). Confidence is marked on every field:
+The fixed 5120-byte patch body is decoded except for a few words that stay at their defaults in nearly every patch: FX +14, 0x53E–0x56D and 0x9E6–0x9EE. Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, which are inferred. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)
@@ -40,7 +40,7 @@ Almost all of the fixed 5120-byte patch body is decoded. Of the bytes that ever 
 | Envelopes 1–5 and the oscillator envelopes, Fast and Slow time lists, BPM-synced segments | ✓ |
 | LFOs 1–5, step values, Slow and Fast rates, delay, BPM-synced rates | ✓ |
 | Voice pages: polyphony, unison, panner, vibrato, glide, bit depth, scale, key lock… | ✓ |
-| Arpeggiator (pages 1–2), tempo, chord mode, octave shift | ✓ |
+| Arpeggiator (pages 1–2), Clock Lock, tempo, chord mode and Chord button, octave shift | ✓ |
 | Writing banks (no checksum; written files load on the synth) | ✓ |
 | Oscillator behaviour: loudness, FM depth (normal and Vintage Digital), feedback, velocity, keyscale, decay-curve shapes (measured from recordings) | ✓ |
 | Mod matrix (32 routes) and macros (8 × 8) | ✓ |
@@ -57,7 +57,7 @@ Findings that are easy to get wrong:
 - **Oscillator blocks start at 0x0AE**, with the Mode word first. The word after the last block (0x42E) is the **algorithm mode**. Use that word, not the routing grid, to tell a custom algorithm: the grid can hold leftover cells.
 - **Stored list orders don't always match the manual.** Delay types follow the Hydrasynth's order. Reverb types follow neither: 0 Room, 1 Hall, 2 Plate, 3 Cloud.
 - **BPM-synced values have their own words.** The Hydrasynth reuses the time and rate words when BPM Sync is on; the Leviasynth stores divisions separately (envelope w9–w13, LFO w11), so read those, not the time words.
-- **Fast-mode times use the Hydrasynth tables. Slow mode doesn't**: it has its own round-number lists (100 ms … 600 s), as do LFO rates.
+- **Fast-mode times use the Hydrasynth tables. Slow mode doesn't**: it has its own round-number lists (100 ms … 600 s). LFO rates and the unsynced vibrato rate have their own curves too.
 - **INIT isn't neutral.** The default curves are Log 32 / Exp 32 rather than linear, Carrier Detune is +10 cents, Vibrato Amount is 2.0, the analog filter's pre-drive is 16.0 (it adds audible intermodulation to rich FM tones), and the digital filter starts as an open high-pass (Morph 128, Cutoff 0).
 - **Keyscale 100 % means no scaling.** It's the INIT value; 0 % is the strongest scaling, not none.
 - **Levels sound linear, but FM depth is squared.** Loudness follows the level knob linearly, while phase-modulation depth goes with level² and falls off above about 625 Hz of modulator frequency. Measured curves are in [VALUES.md](VALUES.md#oscillator-behaviour-measured-from-recordings).
@@ -81,7 +81,7 @@ Data in these docs comes from:
 
 | Source | Used for | License |
 |---|---|---|
-| Patches saved on an ASM Leviasynth Desktop (firmware 1.2.x), and readings off its screen | Byte layout, scalings, all ✓ marks ([VERIFICATION.md](VERIFICATION.md)) | Own observations |
+| Patches saved on an ASM Leviasynth Desktop (firmware 1.2.x), readings off its screen, and its MIDI (NRPN) output | Byte layout, scalings, all ✓ marks ([VERIFICATION.md](VERIFICATION.md)) | Own observations |
 | *ASM Leviasynth Desktop Owner's Manual*, v1.2.1, Ashun Sound Machines | Parameter names, ranges and list orders (waveforms, filter types, mod sources and destinations) | Referenced, not copied |
 | [privatepublic-de/hydrasynth-editor](https://github.com/privatepublic-de/hydrasynth-editor), `src/params/generated.ts` (`DISPLAY_TABLES`, `CHOICE_TABLES`), commit `7b8df27` | Display tables for times and FX values, the Hydrasynth field order (envelopes, LFOs, delay, reverb), and the per-type FX parameter layout | MIT |
 | [eclab/edisyn](https://github.com/eclab/edisyn), `edisyn/synth/asmhydrasynth/` (`ASMHydrasynth.java`, `info/SysexPatchFormat.txt`) | Hydrasynth lists and patch layout, used for cross-checks (delay type order, quantize labels). It's also the original source of hydrasynth-editor's tables | Apache-2.0 |

@@ -87,7 +87,6 @@ Every stored value below was paired with the value an ASM Leviasynth Desktop (fi
 | Panner, Panner Width | 10, 70 | Sides, 70 |
 | Pitch Bend, Bit Depth | 7, 5 | 7, 8 |
 | Vibrato Amount, BPM, Rate, Wave | 30, 1, 1, 1 | 3.0, On, 1/8, Triangle |
-| Vibrato Rate, BPM off (0x5E, K7 over NRPN) | 0, 10, 20, 30, 50, 63, 70, 75, 80, 90, 100, 102, 127 | 0.10, 0.20, 0.30, 0.50, 0.90, 1.40, 1.75, 2.00, 2.50, 3.50, 4.60, 5.00, 10.00 Hz |
 | Glide, Time, Curve, Legato | 3, 50, 84, 1 | Gliss(Time), 50, Log(20), On |
 | Osc Stereo, Osc Pan, Carrier Detune | 1, 1, 73 | On, Mod Only, 9 cent |
 | Key Lock, Scale, Sustain Pedal | 3, 7, 1 | D, Lydian, Sostenuto |
@@ -170,11 +169,6 @@ From INIT: digital filter LP Ldr24 with Drive 70 and Drive Position Post; LFO 1�
 |---|---|---|
 | Filter type, Drive, Drive Pos (0x4C4, 0x4D4, 0x4D6) | 8, 560, 1 | LP Ldr24, 70.0, Post |
 | LFO 1–5 rate, Fast | 270, 320, 474, 574, 774 | 15, 20, 40, 60, 100 Hz |
-| LFO rate, Fast (K7, over NRPN) | 50, 125, 150, 170, 230, 250, 295, 370, 440, 450 | 6.00, 7.50, 8.00, 9.00, 12.00, 13.00, 17.50, 25.00, 33.20, 35.20 Hz |
-| LFO 1 rate, Slow (NRPN) | 512, 1024 | 7.24, 25.00 Hz |
-| ENV Delay, Fast (K7) | 0, 1, 4, 12, 16, 24, 32, 40, 48 | 0, 1, 4, 12, 16, 28, 48, 80, 144 ms (= t13) |
-| ENV Hold, Fast (K7) | 5, 40, 120, 250 | 0, 5, 15, 44 ms (= t9) |
-| ENV 1–4 Slow: Attack 280, Delay 33, Attack 576, Hold 80, Decay 200, Release 624 (K7) | | 5.0 s, 104 ms, 60 s, 1.0 s, 3.0 s, 100 s (= the oscillator Slow lists) |
 | LFO 1–5 delay (w5) | 10, 42, 65, 76, 100 | 10 ms, 96 ms, 480 ms, 1.02 s, 5.12 s (table t13) |
 
 ## Chord, arp page 2 and leftovers (patch K6)
@@ -186,17 +180,33 @@ From INIT: chord C E G B with Random Velocity 30 and Flam 50 ms, Chord button li
 | Chord count, notes (0x9F6, 0x9F8…) | 4; 0, 4, 7, 11 |
 | Random Velocity, Flam (0x9F0, 0x9F2) | 30, 50 |
 | Chord button | 0x9F4 = 1 (Clock Lock was already On in INIT, so only the Chord button changed) |
-| Clock Lock Off, saved, reloaded after INIT (K7) | 0x9E4 1 → 0; INIT loads On, K7 loads Off |
-| Chord button lit with C + E (K7, Clock Lock Off) | 0x9F4 0 → 1, chord count 0x9F6 = 2, intervals 0, 4; 0x9E4 stays 0 |
-| Osc 1 Legato Off with Reset and Freerun On; Osc 2 Reset On; Osc 3 Freerun On (K7) | Osc 1 w37 0, w38 1, w39 1; Osc 2 w38 1; Osc 3 w39 1 |
-| Osc 1 Stage Loop Dly>Atk, from INIT's Dly>Dec (K7) | w45 3 → 1 |
-| Osc 1 Velocity Curve 77, Vel>ENV 549 (raw), Trigger Sources LFO 3, Ribbon On, Sustain Pedal On, Mod In 2 (K7) | w43 77, w44 549, w46–w49 4, 7, 9, 11 |
 | Entropy Shuffle V2.03, Step Offset +13, Tap Rhythm On | 0x9DE = 23, 0x9DC = 13, 0x9D4 = 1 |
 | Octave +2 | 0xCC8 = 2 |
 | ENV 2 Speed Slow | ENV 2 w7 = 1 |
 | Macro 2 and 7 buttons lit | 0xC6A = 1, 0xC74 = 1 |
 | Glide(Time) | 0x66 = 1 |
 | Micro #1 | 0x7A = 39 |
+
+## Patch K7 (over NRPN)
+
+From INIT, with values set over NRPN (METHOD.md) and read off the screen, then saved and diffed.
+
+| Setting | Stored | Screen |
+|---|---|---|
+| ENV Delay, Fast | 0, 1, 4, 12, 16, 24, 32, 40, 48 | 0, 1, 4, 12, 16, 28, 48, 80, 144 ms (= t13) |
+| ENV Hold, Fast | 5, 40, 120, 250 | 0, 5, 15, 44 ms (= t9) |
+| ENV 1–4 Slow: Attack 280, Delay 33, Attack 576, Hold 80, Decay 200, Release 624 | | 5.0 s, 104 ms, 60 s, 1.0 s, 3.0 s, 100 s (= the oscillator Slow lists) |
+| LFO rate, Fast | 50, 125, 150, 170, 230, 250, 295, 370, 440, 450 | 6.00, 7.50, 8.00, 9.00, 12.00, 13.00, 17.50, 25.00, 33.20, 35.20 Hz |
+| LFO 1 rate, Slow | 512, 1024 | 7.24, 25.00 Hz |
+| Vibrato Rate, BPM off (0x5E) | 0, 10, 20, 30, 50, 63, 70, 75, 80, 90, 100, 102, 127 | 0.10, 0.20, 0.30, 0.50, 0.90, 1.40, 1.75, 2.00, 2.50, 3.50, 4.60, 5.00, 10.00 Hz |
+
+| Set | Stored |
+|---|---|
+| Osc 1 Legato Off with Reset and Freerun On; Osc 2 Reset On; Osc 3 Freerun On | Osc 1 w37 0, w38 1, w39 1; Osc 2 w38 1; Osc 3 w39 1 |
+| Osc 1 Stage Loop Dly>Atk, from INIT's Dly>Dec | w45 3 → 1 |
+| Osc 1 Velocity Curve 77, Vel>ENV 549 (raw), Trigger Sources LFO 3, Ribbon On, Sustain Pedal On, Mod In 2 | w43 77, w44 549, w46–w49 4, 7, 9, 11 |
+| Clock Lock Off, saved; INIT then loads On, K7 loads Off | 0x9E4 1 → 0 |
+| Chord button lit with C + E (Clock Lock Off) | 0x9F4 0 → 1, chord count 0x9F6 = 2, intervals 0, 4; 0x9E4 stays 0 |
 
 ## Algorithm
 

@@ -42,7 +42,7 @@ For tools that draw envelopes, meter depth or convert voices, match what the syn
 
 - **Don't commit ASM's factory banks** or other people's patch packs to your repository. They're copyrighted sound content.
 - Ask the user for their own banks, or have them save a few patches from INIT. Each pair in VERIFICATION.md gives the stored value and the expected screen value, so tests can build a patch body in memory: start from zeros, set the word, check the decoded output.
-- **To create patches, start from an INIT patch** the user saved on their synth, not from zeros. Several undecoded words have non-zero defaults (0x550–0x56D, 0xCCA), and INIT isn't neutral (curves 96, Carrier Detune +10 cents, Vibrato 2.0, pre-drive 16.0, the digital filter an open high-pass).
+- **To create patches, start from an INIT patch** the user saved on their synth, not from zeros. Several undecoded words have non-zero defaults (0x550–0x56D, 0x9EC, 0xCCA), and INIT isn't neutral (curves 96, Carrier Detune +10 cents, Vibrato 2.0, pre-drive 16.0, the digital filter an open high-pass).
 
 ## Ground rules
 

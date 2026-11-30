@@ -124,8 +124,8 @@ typedef struct {
     int16_t sustain;          /* w2  0-1024 = 0.0-128.0 */
     int16_t release;          /* w3  table t11 */
     int16_t bpm_sync;         /* w4  0/1 */
-    int16_t delay;            /* w5  0-127, table t13 (inferred) */
-    int16_t hold;             /* w6  table t9 (inferred) */
+    int16_t delay;            /* w5  0-127, table t13 (Fast) */
+    int16_t hold;             /* w6  table t9 (Fast) */
     int16_t speed_mode;       /* w7  0 Fast, 1 Slow */
     int16_t level;            /* w8  0-1024 = 0.0-128.0 */
     int16_t sync_attack;      /* w9  synced attack, table t10 (used when bpm_sync = 1) */

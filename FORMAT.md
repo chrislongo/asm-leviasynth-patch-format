@@ -224,7 +224,7 @@ Envelope *k* starts at `0x56E + 58·(k−1)`: 29 words. ENV 1 is pre-wired to th
 | 1 | decay | ✓ | 15 | decay curve | ✓ |
 | 2 | sustain 0–128 | ✓ | 16 | quantize 0–8 | ✓ |
 | 3 | release | ✓ | 17 | release curve | ✓ |
-| 4 | BPM Sync 0/1 | ✓ | 18 / 19 / 20 | legato / reset / freerun | ✓ |
+| 4 | BPM Sync 0/1 | ✓ | 18 / 19 / 20 | legato / reset / freerun 0/1 | ✓ |
 | 5 | delay 0–127 (Fast: table t13) | ✓ | 21 | loop: 0 Off, *n* = *n*+1, 50 Inf | ✓ |
 | 6 | hold (Fast: table t9) | ✓ | 22 | velocity curve, 64 = Linear | ✓ |
 | 7 | Speed Mode 0 Fast, 1 Slow (Slow uses the lists in VALUES.md) | ✓ | 23 | Velocity > ENV ±64 | ✓ |
@@ -330,9 +330,9 @@ Assignment *j* (0–7) of macro *m* (0–7) is entry `8·m + j` in each 64-entry
 
 ---
 
-## 12. Extension chunk (byte 5120 to the end of the patch) ~
+## 12. Extension chunk (byte 5120 to the end of the patch) ✓ structure
 
-Holds sequencer and arpeggiator data. Present on most patches saved by firmware 1.2.x (422 bytes by default) and on factory patches that carry sequences; some user patches are a bare 5120 bytes. Copy it unchanged when writing: files that keep it load and sound the same.
+Holds the sequencer: two note tracks and a Macro track. Present on most patches saved by firmware 1.2.x (422 bytes by default) and on factory patches that carry sequences; some user patches are a bare 5120 bytes. Copy it unchanged when writing: files that keep it load and sound the same.
 
 ```
 u32   chunk length (= patch size − 5120)
@@ -413,7 +413,7 @@ The pieces follow each other in that order. ASM's factory part banks (`… M1-U.
 
 ### Multi header (256 bytes)
 
-0x00–0x45 copy the patch header's layout (§2): build stamp, location (Multi number across the five Multi banks, 0–639), name, author, category, colour at 0x41 and `"FM"`. Then the Multi Edit settings. Their placement comes from the manual's Multi Edit pages and the defaults across the 640 Multis in a backup; they're not yet checked on the synth.
+0x00–0x43 copy the patch header's layout (§2): build stamp, location (Multi number across the five Multi banks, 0–639), name, author, category, colour at 0x41 and `"FM"`. Then the Multi Edit settings. Their placement comes from the manual's Multi Edit pages and the defaults across the 640 Multis in a backup; they're not yet checked on the synth.
 
 | Offset | Field | |
 |---|---|---|

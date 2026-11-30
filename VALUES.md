@@ -45,13 +45,11 @@ The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydras
 
 The INIT patch stores 96 in every curve, which the screen shows as **Log 32** (attack) and **Exp 32** (decay, release). Nothing is linear by default.
 
-**Not shared:** the LFO rate table differs (the Leviasynth has Slow and Fast ranges; the Hydrasynth has one), and so do the Slow-mode envelope times below.
+**Not shared:** the LFO rates (the Leviasynth has Slow and Fast ranges; the Hydrasynth has one), the unsynced vibrato rate, and the Slow-mode envelope times below.
 
 ## Envelope times, Speed = Slow ✓ at these points
 
-Read on the oscillator envelopes (patch K2). ENV 1–5 have the same Speed Mode switch (w7) and are assumed to use the same lists.
-
-ENV 1–5 in Slow mode use the same lists as the oscillator envelopes (checked on Attack, Decay, Release, Delay and Hold). Slow mode has its own lists with round values. Attack and Hold share one list, and Decay and Release another, like Fast mode. They're read off the synth (test patch K2), indexed by step = raw >> 3. Between points the values are unknown: interpolating on a log scale gets close.
+Read on the oscillator envelopes (patch K2). ENV 1–5 in Slow mode (their Speed Mode word, w7) use the same lists, checked on Attack, Decay, Release, Delay and Hold (K7). Slow mode has its own lists with round values. Attack and Hold share one list, and Decay and Release another, like Fast mode. They're read off the synth (test patch K2), indexed by step = raw >> 3. Between points the values are unknown: interpolating on a log scale gets close.
 
 | Attack / Hold step | 1 | 10 | 35 | 45 | 55 | 72 | 84 | 90 | 113 | 121 | 128 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -106,7 +104,7 @@ Ratio fine (shown after the colon, `1.00:0.00`) is w14 / 100.
 | raw | 0–300 | 300–550 | 550–699 | 699–1024 |
 |---|---|---|---|---|
 | rule | `raw / 100` Hz | `3 + (raw − 300) · 0.02` | 8 → 12 Hz, shape unconfirmed | `12 + (raw − 699) · 0.04` |
-| status | ✓ (4 readings) | ✓ (2 readings) | ? | ✓ (2 readings) |
+| status | ✓ (4 readings) | ✓ (3 readings) | ? | ✓ (2 readings) |
 
 **Fast mode** (Speed Mode = 1): four straight stretches, exact at all 21 points read (0, 50, 100, 125, 150, 170, 190, 230, 250, 270, 295, 320, 370, 420, 440, 450, 474, 574, 674, 774, 1024):
 
