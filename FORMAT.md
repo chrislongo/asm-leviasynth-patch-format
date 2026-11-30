@@ -284,7 +284,7 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9DE | Entropy Shuffle: 0 Off, then V1.01–1.20 … V4.01–4.20 (1–80), V5.01–5.05 … V8.01–8.05 (81–100); V2.03 = 23 | ✓ |
 | 0x9E0 / 0x9E2 | Arp On / Latch | ✓ |
 | 0x9E4 | Arp Clock Lock 0/1 (INIT 1 = On) | ✓ |
-| 0x9E6–0x9EE | unknown (INIT 0, 0, 0, 15, 0) | ? |
+| 0x9E6–0x9EE | unknown (INIT 0, 0, 0, 15, 0). 0x9E8 is 2 in 68 patches (one user bank throughout), 0 elsewhere | ? |
 
 Some synths have a global tempo lock: the screen may then show the system tempo instead of the one stored in the patch.
 

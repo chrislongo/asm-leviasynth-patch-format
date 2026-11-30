@@ -94,7 +94,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 
 | Open | Test patch that would settle it |
 |---|---|
-| Unknown words: FX +14, 0x53E–0x56D, 0x9E6–0x9EE | Not targeted yet; the ribbon, MPE, CV or aftertouch pages are the likeliest owners |
+| Unknown words: FX +14, 0x53E–0x56D, 0x9E6–0x9EE | NRPN discovery on the pages not yet explored (ribbon, MPE, CV, aftertouch, arp/sequencer settings). Lead: 0x9E8 is 2 in every patch of one sound designer's bank (0 in INIT and almost everywhere else), so it's a setting they changed |
 | Sequencer step settings (§12.1 `?` fields), lanes, the 0x00 and Macro (0x1E) records | Single-step patches that each change one step setting (gate, probability, ratchet…), one with recorded aftertouch or pitch bend, one with a recorded macro |
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
 | Multi Edit settings (§13: ~ fields and the 0/1/2 routing words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |
