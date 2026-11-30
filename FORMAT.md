@@ -58,7 +58,7 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x58 | Osc Pan 0 Carrier Only, 1 Mod Only, 2 Both | ✓ |
 | 0x5A | Carrier Detune, 64 = 0 cents (±20) | ✓ |
 | 0x5C | Vibrato Amount ×10 (0–120 = 0.0–12.0) | ✓ |
-| 0x5E | Vibrato Rate, unsynced (Hydrasynth table t44, 0.30–10.00 Hz) | ~ |
+| 0x5E | Vibrato Rate, unsynced, 0–127 = 0.10–10.00 Hz ([VALUES](VALUES.md#vibrato-rate-unsynced-)) | ✓ |
 | 0x60 | Vibrato Rate, synced (1/4, 1/8, 1/16, …; Hydrasynth list) | ✓ |
 | 0x62 | Vibrato BPM 0/1 | ✓ |
 | 0x64 | Vibrato Wave 0 Sine, 1 Triangle, 2 Square, 3 S&H, 4 Noise | ✓ |

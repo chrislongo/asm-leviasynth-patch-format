@@ -67,6 +67,18 @@ ENV 1–5 in Slow mode use the same lists as the oscillator envelopes (checked o
 
 Fast-mode maxima, also checked in K2: Attack 36.0 s, Decay and Release 60.0 s, Delay 32.0 s, Hold 36.0 s, matching the Hydrasynth tables.
 
+## Vibrato rate, unsynced ✓
+
+0x5E, 0–127. Not the Hydrasynth's vibrato table (t44): five straight stretches, exact at all 13 points read (0, 10, 20, 30, 50, 63, 70, 75, 80, 90, 100, 102, 127). INIT's 102 is 5.00 Hz.
+
+| raw | Hz |
+|---|---|
+| 0–20 | 0.10 + 0.01 · raw |
+| 20–55 | 0.30 + 0.02 · (raw − 20) |
+| 55–75 | 1.00 + 0.05 · (raw − 55) |
+| 75–99 | 2.00 + 0.1 · (raw − 75) |
+| 99–127 | 4.40 + 0.2 · (raw − 99) |
+
 ## Algorithm morph position ✓
 
 0x432 runs 0–1024 for 1.00–8.00: `shown = 1 + raw / 1024 · 7` (2.50 = 220).

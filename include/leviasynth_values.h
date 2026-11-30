@@ -42,8 +42,8 @@ enum {
     LEVIA_TABLE_COMP_RATIO   = 37, /* index raw - 51 */
     LEVIA_TABLE_COMP_THRESH  = 38,
     LEVIA_TABLE_PRE_DELAY    = 39, /* reverb pre-delay, 0.5 - 250 ms */
-    LEVIA_TABLE_REVERB_TIME  = 40, /* 120 ms - 90 s, Freeze */
-    LEVIA_TABLE_VIBRATO_RATE = 44  /* voice vibrato rate, unsynced, 0.30 - 10.00 Hz */
+    LEVIA_TABLE_REVERB_TIME  = 40  /* 120 ms - 90 s, Freeze */
+    /* The unsynced vibrato rate is not t44: see levia_vibrato_rate(). */
 };
 
 /* 0-1024 -> 0.0-128.0 (levels, cutoff, sustain, feedback amounts...) */
@@ -122,6 +122,16 @@ static inline double levia_lfo_rate_slow_hz(int16_t raw)
     if (raw <= 550) return 3.0 + (raw - 300) * 0.02;
     if (raw <= 699) return 8.0 + (raw - 550) * (4.0 / 149.0);
     return 12.0 + (raw - 699) * 0.04;
+}
+
+/* Voice vibrato rate, unsynced (0x5E), Hz: five straight stretches, exact at 13 points read. */
+static inline double levia_vibrato_rate(int raw)
+{
+    if (raw <= 20) return 0.10 + 0.01 * raw;
+    if (raw <= 55) return 0.30 + 0.02 * (raw - 20);
+    if (raw <= 75) return 1.00 + 0.05 * (raw - 55);
+    if (raw <= 99) return 2.00 + 0.1 * (raw - 75);
+    return 4.40 + 0.2 * (raw - 99);
 }
 
 /* LFO rate in Fast mode, Hz: four straight stretches, exact at every point read. */

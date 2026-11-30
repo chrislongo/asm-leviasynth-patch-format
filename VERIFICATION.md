@@ -87,6 +87,7 @@ Every stored value below was paired with the value an ASM Leviasynth Desktop (fi
 | Panner, Panner Width | 10, 70 | Sides, 70 |
 | Pitch Bend, Bit Depth | 7, 5 | 7, 8 |
 | Vibrato Amount, BPM, Rate, Wave | 30, 1, 1, 1 | 3.0, On, 1/8, Triangle |
+| Vibrato Rate, BPM off (0x5E, K7 over NRPN) | 0, 10, 20, 30, 50, 63, 70, 75, 80, 90, 100, 102, 127 | 0.10, 0.20, 0.30, 0.50, 0.90, 1.40, 1.75, 2.00, 2.50, 3.50, 4.60, 5.00, 10.00 Hz |
 | Glide, Time, Curve, Legato | 3, 50, 84, 1 | Gliss(Time), 50, Log(20), On |
 | Osc Stereo, Osc Pan, Carrier Detune | 1, 1, 73 | On, Mod Only, 9 cent |
 | Key Lock, Scale, Sustain Pedal | 3, 7, 1 | D, Lydian, Sostenuto |
