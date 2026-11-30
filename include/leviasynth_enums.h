@@ -210,6 +210,15 @@ typedef enum {
     LEVIA_FX_DISTORT = 9,
 } levia_fx_type;
 
+/* levia_fx.sidechain (Compressor only) */
+typedef enum {
+    LEVIA_SIDECHAIN_OFF = 0,
+    LEVIA_SIDECHAIN_BPM_DUCK = 1,
+    LEVIA_SIDECHAIN_TAP = 2,
+    LEVIA_SIDECHAIN_MOD_IN_1 = 3,
+    LEVIA_SIDECHAIN_MOD_IN_2 = 4,
+} levia_fx_sidechain;
+
 /* levia_delay.type: Hydrasynth order, not the manual's */
 typedef enum {
     LEVIA_DELAY_BASIC_MONO = 0,
@@ -319,15 +328,6 @@ static const char *const levia_scale_names[] = {
     "Hungarian", "Ukranian", "Dim. Whole Tone", "Locrian", "Neapolitan Major", "Neapolitan Minor",
     "Phrygian", "Flamenco", "Persian", "Phrygian Dominant", "Enigmatic", "Tritone", "In", "Insen",
     "Augmented", "Blues", "Pentatonic Minor", "Hirajoshi",
-};
-
-/* levia_fx.sidechain (Compressor only) */
-enum {
-    LEVIA_SIDECHAIN_OFF = 0,
-    LEVIA_SIDECHAIN_BPM_DUCK = 1,
-    LEVIA_SIDECHAIN_TAP = 2,
-    LEVIA_SIDECHAIN_MOD_IN_1 = 3,
-    LEVIA_SIDECHAIN_MOD_IN_2 = 4,
 };
 
 /* Mod matrix sources (levia_patch.mod_source) */
