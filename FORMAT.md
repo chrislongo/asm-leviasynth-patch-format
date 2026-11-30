@@ -96,10 +96,10 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 | 7 | feedback, 512 = 0% | ✓ | 40 | envelope loop: 0 Off, *n* = *n*+1 loops, 50 Inf | ✓ |
 | 8 | ENV Level ±128 | ✓ | 41 | ENV Source 0 Self, 1–3 Env 1–3 | ✓ |
 | 9 | Initial Level 0–128: a constant level that adds to the envelope's (w8) | ✓ | 42 | Pan ±64 (only used with Osc Stereo on) | ✓ |
-| 10 | PolyAT ±64 | ✓ | 43 | velocity curve | ~ |
-| 11 | pitch mode 0 Semitone, 1 Ratio, 2 Frequency | ✓ | 44 | Velocity > ENV ±64 | ~ |
+| 10 | PolyAT ±64 | ✓ | 43 | velocity curve, 64 = Linear | ✓ |
+| 11 | pitch mode 0 Semitone, 1 Ratio, 2 Frequency | ✓ | 44 | Velocity > ENV ±64, 512 = 0 | ✓ |
 | 12 | Direct Out 0/1 | ✓ | 45 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ~ |
-| 13 | phase 0–360° | ✓ | 46–49 | trigger sources 1–4 ([ENUMS](ENUMS.md#envelope-trigger-sources)) | ~ |
+| 13 | phase 0–360° | ✓ | 46–49 | trigger sources 1–4 ([ENUMS](ENUMS.md#envelope-trigger-sources)) | ✓ |
 | 14 | ratio fine, ×100 (−5000…10000 = −50.00…+100.00), a **percentage** of the ratio: 2.00:50.00 plays at 3× | ✓ | 50 | always 0 | |
 | 15 | cents −50…+50 | ✓ | 51 | keyscale breakpoint, MIDI note (60 = C4) | ✓ |
 | 16 | keytrack, 200 = 0% (300 = 100%) | ✓ | 52 | keyscale Lower Scale 0–1024 = 0–100%. **100 % (INIT) = no scaling**, 0 % = the most | ✓ |
@@ -225,8 +225,8 @@ Envelope *k* starts at `0x56E + 58·(k−1)`: 29 words. ENV 1 is pre-wired to th
 | 2 | sustain 0–128 | ✓ | 16 | quantize 0–8 | ✓ |
 | 3 | release | ✓ | 17 | release curve | ✓ |
 | 4 | BPM Sync 0/1 | ✓ | 18 / 19 / 20 | legato / reset / freerun | ✓ |
-| 5 | delay 0–127 (Fast: table t13, as on the oscillator envelopes) | ~ | 21 | loop: 0 Off, *n* = *n*+1, 50 Inf | ✓ |
-| 6 | hold (Fast: table t9) | ~ | 22 | velocity curve, 64 = Linear | ✓ |
+| 5 | delay 0–127 (display table still open: raw 12 = 12 ms, 40 = 80 ms) | ~ | 21 | loop: 0 Off, *n* = *n*+1, 50 Inf | ✓ |
+| 6 | hold (display table still open) | ~ | 22 | velocity curve, 64 = Linear | ✓ |
 | 7 | Speed Mode 0 Fast, 1 Slow (Slow uses the lists in VALUES.md) | ✓ | 23 | Velocity > ENV ±64 | ✓ |
 | 8 | level 0–128 | ✓ | 24 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec | ✓ |
 | 9–13 | synced attack, decay, release, delay, hold (table t10), used when BPM Sync is on | ✓ | 25–28 | trigger sources 1–4 | ✓ |
@@ -283,7 +283,8 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9DC | Step Offset −64…+64 | ✓ |
 | 0x9DE | Entropy Shuffle: 0 Off, then V1.01–1.20 … V4.01–4.20 (1–80), V5.01–5.05 … V8.01–8.05 (81–100); V2.03 = 23 | ✓ |
 | 0x9E0 / 0x9E2 | Arp On / Latch | ✓ |
-| 0x9E4–0x9EE | unknown (INIT 1, 0, 0, 0, 15, 0) | ? |
+| 0x9E4 | Arp Clock Lock 0/1 (INIT 1 = On) | ✓ |
+| 0x9E6–0x9EE | unknown (INIT 0, 0, 0, 15, 0) | ? |
 
 Some synths have a global tempo lock: the screen may then show the system tempo instead of the one stored in the patch.
 
@@ -293,7 +294,7 @@ Some synths have a global tempo lock: the screen may then show the system tempo 
 |---|---|---|
 | 0x9F0 | Random Velocity 0–127 | ✓ |
 | 0x9F2 | Flam, ms (0–200) | ✓ |
-| 0x9F4 | 0/1: the Chord button or Arp Clock Lock (K6 set both; only this word changed) | ~ |
+| 0x9F4 | Chord button 0/1 (lit when saved) | ✓ |
 | 0x9F6 | number of notes in the chord (0 = none; up to 16) | ✓ |
 | 0x9F8 | 16 × interval in semitones from the root (root first, 0); C E G B = 0, 4, 7, 11 | ✓ |
 

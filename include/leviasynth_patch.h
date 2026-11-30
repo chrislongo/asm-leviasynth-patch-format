@@ -329,10 +329,11 @@ typedef struct {
     int16_t  arp_entropy;      /* 0x9DE 0 Off, 1-80 V1.01-V4.20 (20 each), 81-100 V5.01-V8.05 (5 each) */
     int16_t  arp_on;           /* 0x9E0 0/1 */
     int16_t  arp_latch;        /* 0x9E2 0/1 */
-    int16_t  unknown9e4[6];    /* 0x9E4 INIT 1, 0, 0, 0, 15, 0 */
+    int16_t  arp_clock_lock;   /* 0x9E4 0/1, INIT 1 */
+    int16_t  unknown9e6[5];    /* 0x9E6 INIT 0, 0, 0, 15, 0 */
     int16_t  chord_random_vel; /* 0x9F0 0-127 */
     int16_t  chord_flam_ms;    /* 0x9F2 0-200 */
-    int16_t  chord_flag;       /* 0x9F4 0/1: Chord button or Arp Clock Lock (inferred) */
+    int16_t  chord_button;     /* 0x9F4 0/1, Chord button lit when saved */
     int16_t  chord_count;      /* 0x9F6 notes in the chord, 0 = none */
     int16_t  chord_notes[16];  /* 0x9F8 semitones from the root, root first */
 
