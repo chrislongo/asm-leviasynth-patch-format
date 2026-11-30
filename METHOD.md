@@ -46,8 +46,6 @@ The file says what a knob is set to; recordings say what it does. To measure how
    - For envelope shapes, time the level's fall to −6, −12, −20, −30 and −40 dB.
 4. **Check the neutral settings first.** An early round here had keyscale at 0 % (believed to be "off"), which bent every reading by note. A value that changes with the note you play, when nothing in the patch should, points at keyscale.
 
-A reference renderer for the other synth (for DX7 voices, an offline render from an msfa-based engine) gives the target to compare against, partial by partial and over time.
-
 ## Test patches used so far
 
 | Patch | Setup | Settled |
@@ -68,7 +66,7 @@ A reference renderer for the other synth (for DX7 voices, an offline render from
 | L1 | LFO 1–5 Slow at 5, 8, 12, 18, 25 Hz | Slow rate curve |
 | L2 | LFO 1–5 Fast at 5, 10, 30, 80, 150 Hz | Speed Mode word, Fast rate points |
 | CAL 1–4 | Recorded two-oscillator tones: modulator level, Initial vs ENV level, feedback, ratio fine, loudness, sustain, decay curves, modulator ratio and note | the oscillator-behaviour section of VALUES.md |
-| CAL 5–7 | Feedback at levels 32/64/128, velocity series, keyscale at C2–C6, feedback modulators in a chain, Saw modulator | feedback vs level, velocity and keyscale response, modulator feedback |
+| CAL 5–7 | Feedback at levels 32/64/128, velocity series, keyscale at C2–C6, feedback modulators in a chain | feedback vs level, velocity and keyscale response, modulator feedback |
 | Vintage sets | CAL-style tones with Vintage Digital on + 12-bit | the Vintage Digital depth law and feedback |
 | SQ1–SQ4 | Step-recorded single note, three steps, Track 2 note, chord | the sequencer track layout (§12.1) |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |

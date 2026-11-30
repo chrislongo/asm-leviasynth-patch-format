@@ -27,17 +27,15 @@ A brief for an AI agent (or a person) building a tool from these docs: a viewer,
 - **Unknown values happen.** Factory patches contain values outside documented ranges. Show `?n`, never crash.
 - **Round-tripping:** to write files, copy the original bytes and change only the fields you understand. Keep unknown words, the extension chunk and the bytes after string terminators exactly as read. There's no checksum; keep the bank's byte 0x14 and rebuild the index (FORMAT.md §1).
 
-## Converting from other synths
+## Modelling the sound
 
-If you're converting voices from another FM synth (a DX7, say), match what you hear, not the numbers on the knobs:
+For tools that draw envelopes, meter depth or convert voices, match what the synth does, not the numbers on the knobs:
 
-- Use the measured curves in [VALUES.md](VALUES.md#oscillator-behaviour-measured-from-recordings): loudness linear in level, phase-mod depth ∝ level² with a roll-off above about 625 Hz, the feedback table, and the decay-curve shapes (Exp 48 is the closest to a straight-line fall in dB).
+- Use the measured behaviour in [VALUES.md](VALUES.md#oscillator-behaviour-measured-from-recordings): loudness linear in level, phase-mod depth ∝ level² with a roll-off above about 625 Hz, the feedback tables, velocity and keyscale response, and the decay-curve shapes (Exp 48 is the closest to a straight-line fall in dB).
+- **Check Vintage Digital (0x54):** it changes the depth law (≈ 23.7·(level/128)² with no roll-off, against 7.33 with roll-off when off).
+- Stored levels are the velocity-127 levels. Keyscale Lower/Upper Scale 1024 means no scaling.
+- Initial Level and ENV Level add, so Initial Level works as a floor under an envelope.
 - Start from an INIT patch, then turn off what INIT adds: Vibrato Amount (0x5C) to 0, analog pre-drive (0x4DE) to 0, Carrier Detune (0x5A) to 64.
-- **Decide on Vintage Digital first:** it changes the depth law (≈ 23.7·(level/128)², no roll-off, against 7.33 with roll-off when off). Vintage Digital with Bit Depth 12 sounds closest to a DX7; use ENV Level for the envelope, not Initial Level.
-- Stored levels are the velocity-127 levels. Osc Velocity +64 is the most the synth can do (−15.8 dB at velocity 20), so very velocity-sensitive DX7 operators come out flatter.
-- Keyscale Lower/Upper Scale 1024 means no scaling; 0 % gives only about 2 dB per octave, far less than steep DX7 key scaling.
-- Feedback on a modulator is weak in the chain (VALUES.md); for a strongly self-modulated DX7 modulator, a Saw wave at 0.84 × the sine's depth comes closer.
-- An envelope that ends above zero can be kept with Initial Level as a floor, since it adds to ENV Level.
 - Check results against a recording, not by ear alone (see [METHOD.md](METHOD.md#calibrating-from-recordings)).
 
 ## Test data

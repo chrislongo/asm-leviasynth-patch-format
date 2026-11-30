@@ -217,7 +217,6 @@ Recorded test tones (CAL 1–4): A3 unless noted, sine carrier (Osc 1, ratio 1) 
 | Vintage Digital + 12-bit, modulator level 16 / 32 / 48 / 64 / 96 / 128 | index 0.37 / 1.50 / 3.32 / 5.94 / 13.3 / 23.7 |
 | Vintage, level 64, modulator 55 Hz … 1980 Hz (A2, A3) | index 5.90–5.97 |
 | Vintage, modulator feedback 60 / 70 / 80 % (level 64), in the carrier | β 0.25 / 0.50 / 0.80 |
-| Saw modulator vs sine with feedback | matches β 1.8 at 0.84 × depth (0.4 dB rms) |
 
 Note: the first rounds had keyscale Lower/Upper at 0 %, which is the strongest scaling (100 % is none). It scales all those readings by the same factor at A3, so the shape of the curves stands, but the absolute constant (7.33) comes from the A2 readings at 100 %. With keyscale at 0 %, ratio 1 at level 64 read 1.01 / 1.63 / 1.18 / 0.54 on A2 / A3 / A4 / A5.
 
