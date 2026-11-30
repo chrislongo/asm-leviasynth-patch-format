@@ -113,13 +113,13 @@ The synth shows whole-bar values with a ' (8', 64', 272'). INIT's 20 is 1/1 in S
 
 ## Oscillator behaviour (measured from recordings)
 
-How the stored values *sound*, which matters for converters (from DX7 voices, say) and for editors that draw envelopes or meter depth. Measured on recordings of steady test notes: two sine oscillators at A3 (220 Hz) or A2, envelopes held open, vibrato, FX and pre-drive off. (Early rounds had keyscale at 0 % by mistake; the constant below comes from readings at 100 %.) Modulation depth was fitted from the harmonic levels (Bessel functions, under 0.6 dB rms). See [VERIFICATION.md](VERIFICATION.md#oscillator-behaviour) for the readings and [METHOD.md](METHOD.md#calibrating-from-recordings) for how.
+How the stored values *sound*, which matters for converters (from DX7 voices, say) and for editors that draw envelopes or meter depth. Measured on recordings of steady test notes: two sine oscillators at A3 (220 Hz) or A2, envelopes held open, vibrato, FX and pre-drive off, velocity 127 unless noted, Vintage Digital off unless noted. (Early rounds had keyscale at 0 % by mistake; the constant below comes from readings at 100 %.) Modulation depth was fitted from the harmonic levels (Bessel functions, under 0.6 dB rms). See [VERIFICATION.md](VERIFICATION.md#oscillator-behaviour) for the readings and [METHOD.md](METHOD.md#calibrating-from-recordings) for how.
 
 **Loudness is linear in level.** Halving ENV Level (or sustain) drops the output by 6 dB: 128 / 64 / 32 / 16 → 0 / −6.2 / −11.6 / −18.1 dB.
 
 **Initial Level and ENV Level add.** Initial Level 32 with ENV Level 0 gives exactly the same modulation as the reverse.
 
-**Phase-modulation depth goes with level squared, and rolls off with the modulator's frequency.** In Phase Mod mode, with the modulator's frequency `f` in Hz:
+**Phase-modulation depth goes with level squared, and rolls off with the modulator's frequency.** In Phase Mod mode with Vintage Digital off (see [Vintage Digital](#vintage-digital) for on), with the modulator's frequency `f` in Hz:
 
 ```
 index (radians) ≈ 7.33 · (level / 128)² / √(1 + (f / 625)²)
@@ -144,6 +144,36 @@ The fit is within about 7 % from level 16 to 128 and from 110 Hz to 2 kHz. At fu
 | Exp 64 (128) | 0.22 | 0.40 | 0.64 | 1.02 | 1.76 |
 
 Exp 48 is closest to a straight line in dB (a constant fall in dB per second, like a DX7 envelope). Exp 32, the INIT default, holds the level up for the first second or so; Exp 64 drops fast and then trails off.
+
+**Feedback scales with level.** Below about 80 %, β grows in proportion to the oscillator's own level: at 40 % it is 0.10 / 0.19 / 0.39 at level 32 / 64 / 128; at 60 %, 0.28 / 0.58 / 1.19.
+
+**A modulator's feedback barely reaches its carrier.** With a feedback oscillator modulating another, the carrier's spectrum shows a much smaller effective β than the oscillator has alone: at level 64, 60 % / 80 % give ≈ 0.10 / 0.30 in the chain against 0.58 / 2.9 alone. A Saw waveform on the modulator is a better stand-in for a strongly self-modulated sine: it matches β ≈ 1.8 at 0.84 × the sine's depth (0.4 dB rms).
+
+**Velocity.** An oscillator's Velocity +64 (the maximum) gives, relative to velocity 127:
+
+| Velocity | 20 | 40 | 60 | 80 | 100 |
+|---|---|---|---|---|---|
+| Level change | −15.8 dB | −10.0 | −5.9 | −3.9 | −1.9 |
+
++32 gives about a quarter of those dB figures ((32/64)²). The stored levels are therefore the velocity-127 levels.
+
+**Keyscale.** At 0 % (the strongest; 100 % is none) level falls about 2 dB per octave on each side of the breakpoint (−4.3 dB at C2 and −3.7 dB at C6 with the breakpoint at C4). 50 % gives about half that.
+
+### Vintage Digital
+
+With Vintage Digital on (measured with Bit Depth 12) the FM engine behaves differently:
+
+- **Depth is about three times greater and doesn't roll off with frequency:**
+
+  ```
+  index (radians) ≈ 23.7 · (level / 128)²
+  ```
+
+  Level 16 / 32 / 48 / 64 / 96 / 128 → 0.37 / 1.50 / 3.32 / 5.94 / 13.3 / 23.7 rad. At level 64 the index was 5.90–5.97 for modulators from 55 Hz to 1980 Hz.
+- **Carrier feedback is unchanged** (60 % → 0.575, 80 % → 2.89 at level 64).
+- **Modulator feedback** in a chain, level 64: 60 / 70 / 80 % → effective β 0.25 / 0.50 / 0.80 at unchanged depth. 90 % and 100 % turn noisy and change the depth.
+
+Vintage Digital with 12-bit is also, by ear, the closest setting for DX7-style voices. Combine it with ENV Level alone, not Initial Level.
 
 ## FX parameters
 

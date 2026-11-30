@@ -42,7 +42,7 @@ Almost all of the fixed 5120-byte patch body is decoded. Of the bytes that ever 
 | Voice pages: polyphony, unison, panner, vibrato, glide, bit depth, scale, key lock… | ✓ |
 | Arpeggiator (pages 1–2), tempo, chord mode, octave shift | ✓ |
 | Writing banks (no checksum; written files load on the synth) | ✓ |
-| Oscillator behaviour: loudness, FM depth, feedback, decay-curve shapes (measured from recordings) | ✓ |
+| Oscillator behaviour: loudness, FM depth (normal and Vintage Digital), feedback, velocity, keyscale, decay-curve shapes (measured from recordings) | ✓ |
 | Mod matrix (32 routes) and macros (8 × 8) | ✓ |
 | Sequencer tracks: steps, notes, velocities, chords (extension chunk after byte 5120) | ✓ structure (step settings, lanes, Macro track ?) |
 | `.Leviasynthmulti` Multi banks: container, Upper/Lower patches | ✓ (Multi Edit settings ~) |

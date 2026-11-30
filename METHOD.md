@@ -68,6 +68,9 @@ A reference renderer for the other synth (for DX7 voices, an offline render from
 | L1 | LFO 1–5 Slow at 5, 8, 12, 18, 25 Hz | Slow rate curve |
 | L2 | LFO 1–5 Fast at 5, 10, 30, 80, 150 Hz | Speed Mode word, Fast rate points |
 | CAL 1–4 | Recorded two-oscillator tones: modulator level, Initial vs ENV level, feedback, ratio fine, loudness, sustain, decay curves, modulator ratio and note | the oscillator-behaviour section of VALUES.md |
+| CAL 5–7 | Feedback at levels 32/64/128, velocity series, keyscale at C2–C6, feedback modulators in a chain, Saw modulator | feedback vs level, velocity and keyscale response, modulator feedback |
+| Vintage sets | CAL-style tones with Vintage Digital on + 12-bit | the Vintage Digital depth law and feedback |
+| SQ1–SQ4 | Step-recorded single note, three steps, Track 2 note, chord | the sequencer track layout (§12.1) |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
 
 ## Open items
@@ -78,10 +81,17 @@ A reference renderer for the other synth (for DX7 voices, an offline render from
 | ENV 1–5 Slow times (assumed to use the oscillator envelopes' Slow lists) | ENV 1–5 in Slow mode with distinct times, with readings |
 | 0x9F4: the Chord button or Arp Clock Lock | A patch with only one of the two set |
 | Unknown words: FX +14, 0x53E–0x56D, 0x9E4–0x9EE | Not targeted yet; the ribbon, MPE, CV or aftertouch pages are the likeliest owners |
-| Velocity response (osc Velocity) and keyscale shape (how fast level falls per octave at 0 %) | Recorded test tones at several velocities, and on several notes with keyscale at 0 % |
-| Feedback at levels other than 64 | The feedback series repeated at level 128 |
-| Sequencer extension chunk (§12) | Sequences of 1, 2, 3 notes on known steps, plus a diff of each |
+| Sequencer step settings (§12.1 `?` fields), lanes, the 0x00 and Macro (0x1E) records | Single-step patches that each change one step setting (gate, probability, ratchet…), one with recorded aftertouch or pitch bend, one with a recorded macro |
+| Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
 | Multi Edit settings (§13: ~ fields and the 0/1/2 routing words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |
 | Microtuning tables, arp phrases (§14) | A backup after making one custom tuning and one user phrase |
+
+## Lessons
+
+- **Check what a default means before calibrating.** Keyscale at 100 % is *no* scaling and 0 % is the most. Getting this backwards scaled the first rounds' readings; they still showed the right shapes, but the absolute constant had to be redone at 100 %.
+- **Measure a setting in context.** Feedback measured on an oscillator playing alone was 5–10× stronger than the same feedback heard through a carrier.
+- **Check the fit range before calling something a limit.** The apparent Vintage depth "saturation" at high levels was the fit's index range, not the synth.
+- **Identify test patches by content, not name.** One set of test patches came back with names and contents shuffled; decoding the contents and matching them to the recipes sorted it out.
+- **Mode switches can change whole laws**, not just add colour: Vintage Digital triples FM depth and removes the frequency roll-off.
 
 Please report results with the test setup, the stored values (or the exported bank) and what the screen showed.

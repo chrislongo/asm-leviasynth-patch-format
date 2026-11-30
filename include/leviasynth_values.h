@@ -135,13 +135,25 @@ static const double  levia_lfo_fast_hz[]  = { 5.0, 7.0, 10.0, 15.0, 20.0, 30.0, 
 /*
  * Measured from recordings (VALUES.md, "Oscillator behaviour"): phase-mod depth in radians
  * of a modulator at ENV/Initial level `level` (0-128, the two add) and frequency `hz`.
- * About 7 % accurate. Carrier loudness, by contrast, is linear in level.
+ * Vintage Digital off. About 7 % accurate. Carrier loudness, by contrast, is linear in level.
  */
 static inline double levia_pm_index(double level, double hz)
 {
     double l = level / 128.0;
     return 7.33 * l * l / sqrt(1.0 + (hz / 625.0) * (hz / 625.0));
 }
+
+/* The same with Vintage Digital on (measured with Bit Depth 12): no frequency roll-off. */
+static inline double levia_pm_index_vintage(double level)
+{
+    double l = level / 128.0;
+    return 23.7 * l * l;
+}
+
+/* Osc Velocity +64: level change in dB at velocity 20/40/60/80/100 (0 at 127).
+ * +32 gives about a quarter of these. */
+static const int    levia_velocity_points[]   = { 20, 40, 60, 80, 100, 127 };
+static const double levia_velocity_db_max[]   = { -15.8, -10.0, -5.9, -3.9, -1.9, 0.0 };
 
 /* Custom algorithm grid: does oscillator `mod` (1-8) modulate `car` (1-8)?
  * Only meaningful when algorithm_mode == LEVIA_ALGOMODE_CUSTOM. */

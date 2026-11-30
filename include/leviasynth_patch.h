@@ -353,7 +353,7 @@ typedef struct {
     uint8_t  reserved[LEVIA_PATCH_BODY_SIZE - 0xCD2]; /* 0xCD2 always zero */
 } levia_patch;
 
-/* 12. Extension chunk: from byte 5120 to the end of the patch (undecoded) */
+/* 12. Extension chunk: from byte 5120 to the end of the patch (FORMAT.md §12) */
 typedef struct {
     uint32_t length;          /* = patch size - 5120 */
     uint16_t header_size;     /* 12 */
@@ -361,6 +361,57 @@ typedef struct {
     char     magic[4];        /* "ASM\0" */
     /* then records: u16 length, u16 type, payload */
 } levia_ext_header;
+
+enum {
+    LEVIA_EXT_UNKNOWN0 = 0x00,  /* 20 bytes, undecoded */
+    LEVIA_EXT_TRACK    = 0x1A,  /* two of them: Track 1, then Track 2 */
+    LEVIA_EXT_MACRO    = 0x1E   /* Macro track, undecoded */
+};
+
+/* 12.1 Sequencer track: the payload of a 0x1A record. This header, then one step block
+   per stored step (up to the last step holding anything; an empty track stores one). */
+typedef struct {
+    uint16_t unknown0;        /* +0  10 (9 on a few) */
+    uint16_t stored_steps;    /* +2  number of step blocks that follow */
+    uint16_t recorded;        /* +4  0 = never recorded: ignore any note in its step 1 */
+    uint16_t unknown6;
+    uint16_t unknown8;        /* +8  50 */
+    uint16_t unknown10;
+    uint16_t stored_steps2;   /* +12 same as stored_steps */
+    uint8_t  unknown14[5];
+    uint8_t  unknown19;       /* +19 1 by default, 2 or 3 on some factory tracks */
+    uint16_t length;          /* +20 track length in steps, 16 by default */
+} levia_seq_track;
+
+/* Step block: this header, then `count` elements, each starting with its own u16 size.
+   Elements of 22-30 bytes are levia_seq_note; 42 bytes and up are controller lanes
+   (type byte at +15, bytes +4..+14 leftover memory; longer ones end in u8 0x30, u8 n,
+   then n u16 samples). */
+typedef struct {
+    uint16_t size;            /* +0  whole block, header included */
+    uint16_t unknown2;        /* +2  18 */
+    uint16_t unknown4;        /* +4  50 by default, 16-150 seen; likely gate */
+    uint16_t unknown6;        /* +6  0/1 */
+    uint16_t unknown8;
+    uint16_t unknown10;       /* +10 100 */
+    uint16_t unknown12;       /* +12 0 (28 seen) */
+    uint16_t unknown14;
+    uint16_t count;           /* +16 number of elements */
+} levia_seq_step;
+
+typedef struct {
+    uint16_t size;            /* +0  22, or 24-30 with a pressure curve */
+    uint16_t unknown2;        /* +2  16 */
+    uint16_t note;            /* +4  MIDI note number */
+    uint16_t unknown6;
+    uint16_t velocity;        /* +8  1-127 */
+    uint16_t unknown10;       /* +10 64 when step-recorded */
+    uint8_t  flags[3];        /* +12 step-recorded: 1, 2, 2 */
+    uint8_t  has_curve;       /* +15 1 when a pressure curve follows */
+    uint8_t  unknown16[4];
+    uint8_t  curve_rate;      /* +20 (?) */
+    uint8_t  curve_count;     /* +21 n; n 7-bit values follow at +22, padded to even */
+} levia_seq_note;
 
 #pragma pack(pop)
 
@@ -403,6 +454,9 @@ typedef struct {
     uint8_t  reserved[0x100 - 0x7C];
 } levia_multi_header;
 #pragma pack(pop)
+LEVIA_STATIC_ASSERT(sizeof(levia_seq_track) == 22, "seq track header size");
+LEVIA_STATIC_ASSERT(sizeof(levia_seq_step) == 18, "seq step header size");
+LEVIA_STATIC_ASSERT(sizeof(levia_seq_note) == 22, "seq note size");
 LEVIA_STATIC_ASSERT(sizeof(levia_multi_entry) == 28, "multi entry size");
 LEVIA_STATIC_ASSERT(sizeof(levia_multi_header) == 256, "multi header size");
 LEVIA_STATIC_ASSERT(offsetof(levia_multi_header, keysplit_mode) == 0x44, "multi mode offset");
