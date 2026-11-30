@@ -242,7 +242,7 @@ typedef struct {
     int16_t  osc_pan;          /* 0x058 0 Carrier Only, 1 Mod Only, 2 Both */
     int16_t  carrier_detune;   /* 0x05A cents + 64 */
     int16_t  vibrato_amount;   /* 0x05C x10 (0-120 = 0.0-12.0) */
-    int16_t  vibrato_rate;     /* 0x05E unsynced, table t44 (inferred) */
+    int16_t  vibrato_rate;     /* 0x05E unsynced, 0-127: levia_vibrato_rate() */
     int16_t  vibrato_rate_sync;/* 0x060 1/4, 1/8, 1/16 ... */
     int16_t  vibrato_bpm;      /* 0x062 0/1 */
     int16_t  vibrato_wave;     /* 0x064 0 Sine, 1 Triangle, 2 Square, 3 S&H, 4 Noise */
