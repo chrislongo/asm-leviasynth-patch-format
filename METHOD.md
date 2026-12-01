@@ -75,8 +75,8 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | T09 | Osc 1: Velocity +10, PolyAT +30, Pan −20 (Osc Stereo on). Osc 2: ENV Source Env 2 | page-5 words, Osc Stereo |
 | T10 | VCA page: all 8 knobs at distinct values | VCA block |
 | T12 | Voice pages 1–4: every knob at a distinct non-default value | Voice block 0x46–0x7C |
-| T12c | Random Phase alone, Panner Mode alone, Snap Off | the Voice switches |
 | T12b | Polyphony Poly Reassign (Voice Limit 7), Mono Hi, Unison Lo | Polyphony list, Voice Limit |
+| T12c | Random Phase alone, Panner Mode alone, Snap Off | the Voice switches |
 | K1 | One patch, ~60 settings at distinct values across filters, envelopes, LFOs, keyscale, algorithm, arp, macros | filter order, envelope/LFO options, arp, morph, macro values |
 | K2 | Osc 1–7 in Slow mode with distinct Attack, Decay, Release, Delay and Hold (5 group-page photos) | Slow time lists, Speed Mode word |
 | K3 | ENV 1–5 BPM on at 1/16 … 1/1; LFO 1–3 Slow and 4–5 Fast, BPM on, at distinct divisions | synced words for envelopes and LFOs, both LFO division lists |
@@ -102,6 +102,11 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
 | Multi Edit settings (§13: ~ fields and the 0/1/2 routing words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |
 | Microtuning tables, arp phrases (§14) | A backup after making one custom tuning and one user phrase |
+| Codes not yet read off the screen: Glide 2 and 4, Bit Depth 6–11, synced vibrato rates beyond 1, scales above 39 | A **written read-off bank**: one patch per code, made with a bank writer from INIT, loaded on the synth and read page by page (no settings to make by hand) |
+| Mod destinations 144 (VCA "?") and 269 up (Macros, Arp, Seq tracks, CV Mod Out, MIDI CC: ~ and ?) | The same read-off bank: mod-matrix routes set to those codes, read on the Mod Matrix page |
+| FX knob meanings for types other than Chorus (and the Phaser rate) | The read-off bank again: one patch per FX type with each knob at a distinct raw value, read on the FX pages |
+| Slow LFO rate from raw 550 to 699 | Over NRPN as in K7: step the rate through the range and read the screen |
+| Slow envelope times between the read points | Over NRPN as in K7: step Attack, Decay and Delay in Slow mode and read the screen |
 
 ## Lessons
 
