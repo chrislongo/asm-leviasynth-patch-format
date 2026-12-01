@@ -47,21 +47,26 @@ The INIT patch stores 96 in every curve, which the screen shows as **Log 32** (a
 
 **Not shared:** the LFO rates (the Leviasynth has Slow and Fast ranges; the Hydrasynth has one), the unsynced vibrato rate, and the Slow-mode envelope times below.
 
-## Envelope times, Speed = Slow ✓ at these points
+## Envelope times, Speed = Slow ✓
 
-Read on the oscillator envelopes (patch K2). ENV 1–5 in Slow mode (their Speed Mode word, w7) use the same lists, checked on Attack, Decay, Release, Delay and Hold (K7). Slow mode has its own lists with round values. Attack and Hold share one list, and Decay and Release another, like Fast mode. They're read off the synth (test patch K2), indexed by step = raw >> 3. Between points the values are unknown: interpolating on a log scale gets close.
+Slow mode has its own lists with round values, indexed by step = raw >> 3. ENV 1–5 in Slow mode (their Speed Mode word, w7) use the same lists as the oscillator envelopes. Attack and Hold share one list, and Decay and Release another, like Fast mode. Both lists are straight stretches with round step sizes, exact at every point read (K2 on the screen, K7 and later rounds over NRPN):
 
-| Attack / Hold step | 1 | 10 | 35 | 45 | 55 | 72 | 84 | 90 | 113 | 121 | 128 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| shown | 100 ms | 1.0 s | 5.0 s | 10 s | 20 s | 60 s | 120 s | 150 s | 300 s | 460 s | 600 s (manual max) |
+| Step | 0–20 | 20–35 | 35–45 | 45–55 | 55–70 | 70–76 | 76–98 | 98–106 | 106–113 | 113–128 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Attack / Hold, s per step | 0.1 | 0.2 | 0.5 | 1 | 2 | 5 | 5 | 5 | 10 | 20 |
+| Decay / Release, s per step | 0.1 | 0.2 | 0.5 | 1 | 2 | 5 | 10 | 20 | 20 | 20 |
 
-| Decay / Release step | 5 | 6 | 25 | 45 | 65 | 78 | 98 | 113 | 128 |
-|---|---|---|---|---|---|---|---|---|---|
-| shown | 500 ms | 600 ms | 3.0 s | 10 s | 40 s | 100 s | 300 s | 600 s | 900 s (manual max) |
+So both start at 0 and reach 2 s at step 20, 5 s at 35, 10 s at 45, 20 s at 55 and 50 s at 70. Attack/Hold then reaches 230 s at 106, 300 s at 113 and 600 s at 128; Decay/Release reaches 80 s at 76, 300 s at 98 and 900 s at 128.
 
-| Delay (0–127) | 33 | 66 | 90 | 100 | 108 | 113 | 121 | 127 |
-|---|---|---|---|---|---|---|---|---|
-| shown | 104 ms | 1.02 s | 5.12 s | 10.0 s | 20.0 s | 30.0 s | 46.0 s | 60 s (manual max) |
+Points read — Attack/Hold steps 1, 2, 5, 10, 20, 28, 35, 45, 55, 63, 70, 72, 78, 84, 90, 100, 106, 110, 113, 117, 121, 124, 128 (and Hold 28); Decay/Release steps 1, 3, 5, 6, 10, 15, 20, 25, 35, 45, 55, 65, 70, 75, 76, 77, 78, 85, 90, 98, 113, 128 (and Release 85).
+
+**Delay (0–127, not stepped)** is twice the Fast table up to raw 90: `2 × t13[raw]` (raw 1, 10, 25, 33, 50, 66, 90 → 2 ms, 20 ms, 60 ms, 104 ms, 320 ms, 1.02 s, 5.12 s). Above 90 the screen shows round values of its own:
+
+| Delay raw | 100 | 108 | 113 | 121 | 127 |
+|---|---|---|---|---|---|
+| shown | 10.0 s | 20.0 s | 30.0 s | 46.0 s | 60 s (max) |
+
+Values between those five are unread (MIDI can only set Delay up to raw 63).
 
 Fast-mode maxima, also checked in K2: Attack 36.0 s, Decay and Release 60.0 s, Delay 32.0 s, Hold 36.0 s, matching the Hydrasynth tables.
 
@@ -99,12 +104,13 @@ Ratio fine (shown after the colon, `1.00:0.00`) is w14 / 100.
 
 ## LFO rate
 
-**Slow mode** (Speed Mode = 0): straight stretches that get steeper.
+**Slow mode** (Speed Mode = 0): three straight stretches.
 
-| raw | 0–300 | 300–550 | 550–699 | 699–1024 |
-|---|---|---|---|---|
-| rule | `raw / 100` Hz | `3 + (raw − 300) · 0.02` | 8 → 12 Hz, shape unconfirmed | `12 + (raw − 699) · 0.04` |
-| status | ✓ (4 readings) | ✓ (3 readings) | ? | ✓ (2 readings) |
+| raw | 0–300 | 300–648 | 648–1024 |
+|---|---|---|---|
+| Hz | `raw / 100` | `3 + (raw − 300) · 0.02` | `9.96 + (raw − 648) · 0.04` |
+
+Exact at all 21 points read (72, 86, 100, 292, 400, 423, 512, 550, 560, 575, 590, 605, 620, 635, 650, 665, 680, 690, 699, 849, 1024).
 
 **Fast mode** (Speed Mode = 1): four straight stretches, exact at all 21 points read (0, 50, 100, 125, 150, 170, 190, 230, 250, 270, 295, 320, 370, 420, 440, 450, 474, 574, 674, 774, 1024):
 

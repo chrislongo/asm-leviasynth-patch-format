@@ -113,17 +113,13 @@ static inline int levia_lfo_sync_time_index(int16_t raw, int fast)
     return raw == 0 ? 0 : (fast ? raw : raw + 13);
 }
 
-/*
- * LFO rate in Slow mode (levia_lfo.speed_mode == 0), Hz. Checked on hardware
- * at 72, 86, 100, 292, 400, 423, 550, 699, 849 and 1024. The 550-699 stretch
- * (8 -> 12 Hz) is interpolated, so it may be slightly off.
- */
+/* LFO rate in Slow mode (levia_lfo.speed_mode == 0), Hz: three straight stretches,
+   exact at all 21 points read. */
 static inline double levia_lfo_rate_slow_hz(int16_t raw)
 {
     if (raw <= 300) return raw / 100.0;
-    if (raw <= 550) return 3.0 + (raw - 300) * 0.02;
-    if (raw <= 699) return 8.0 + (raw - 550) * (4.0 / 149.0);
-    return 12.0 + (raw - 699) * 0.04;
+    if (raw <= 648) return 3.0 + (raw - 300) * 0.02;
+    return 9.96 + (raw - 648) * 0.04;
 }
 
 /* Voice vibrato rate, unsynced (0x5E), Hz: five straight stretches, exact at 13 points read. */
@@ -171,17 +167,32 @@ static inline int levia_entropy(int16_t raw, int *version, int *variant)
 /* Multi part level (Multi header 0x4C / 0x4E), dB: -36.0 ... +12.0, 360 = 0 dB (inferred) */
 static inline double levia_multi_level_db(int16_t raw) { return (raw - 360) / 10.0; }
 
-/*
- * Envelope times in Slow mode (Speed Mode = Slow), read off the screen at these points only.
- * Index by step = raw >> 3 (Attack, Hold, Decay, Release) or by raw (Delay, 0-127).
- * Between points the values are unknown; interpolating on a log scale gets close.
- */
-static const int    levia_slow_attack_step[] = { 1, 10, 35, 45, 55, 72, 84, 90, 113, 121, 128 };
-static const double levia_slow_attack_s[]    = { 0.1, 1.0, 5.0, 10, 20, 60, 120, 150, 300, 460, 600 };
-static const int    levia_slow_decay_step[]  = { 5, 6, 25, 45, 65, 78, 98, 113, 128 };
-static const double levia_slow_decay_s[]     = { 0.5, 0.6, 3.0, 10, 40, 100, 300, 600, 900 };
-static const int    levia_slow_delay_raw[]   = { 33, 66, 90, 100, 108, 113, 121, 127 };
-static const double levia_slow_delay_s[]     = { 0.104, 1.02, 5.12, 10.0, 20.0, 30.0, 46.0, 60.0 };
+/* Envelope times in Slow mode (Speed Mode = Slow), seconds, from step = raw >> 3.
+   Straight stretches with round step sizes, exact at every point read (VALUES.md). */
+static inline double levia_slow_time_s(int step, const int *brk, const double *at, const double *per, int n)
+{
+    int i = n - 1;
+    while (i > 0 && step < brk[i]) i--;
+    return at[i] + per[i] * (step - brk[i]);
+}
+static inline double levia_slow_attack_s(int16_t raw) /* Attack and Hold */
+{
+    static const int    brk[] = { 0, 20, 35, 45, 55, 70, 106, 113 };
+    static const double at[]  = { 0, 2, 5, 10, 20, 50, 230, 300 };
+    static const double per[] = { 0.1, 0.2, 0.5, 1, 2, 5, 10, 20 };
+    return levia_slow_time_s(raw >> 3, brk, at, per, 8);
+}
+static inline double levia_slow_decay_s(int16_t raw) /* Decay and Release */
+{
+    static const int    brk[] = { 0, 20, 35, 45, 55, 70, 76, 98 };
+    static const double at[]  = { 0, 2, 5, 10, 20, 50, 80, 300 };
+    static const double per[] = { 0.1, 0.2, 0.5, 1, 2, 5, 10, 20 };
+    return levia_slow_time_s(raw >> 3, brk, at, per, 8);
+}
+/* Slow Delay (0-127, not stepped): 2 x display table t13 up to raw 90. Above 90 only these
+   points are known (the screen rounds to its own values). */
+static const int    levia_slow_delay_raw[]   = { 100, 108, 113, 121, 127 };
+static const double levia_slow_delay_s[]     = { 10.0, 20.0, 30.0, 46.0, 60.0 };
 
 /*
  * Measured from recordings (VALUES.md, "Oscillator behaviour"): phase-mod depth in radians

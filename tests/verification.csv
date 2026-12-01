@@ -28,17 +28,6 @@ lfo_sync_slow_bars,3,224,0,K4 Slow synced rates 272' ... 176'
 lfo_sync_slow_bars,4,208,0,K4 Slow synced rates 272' ... 176'
 lfo_sync_slow_bars,5,192,0,K4 Slow synced rates 272' ... 176'
 lfo_sync_slow_bars,6,176,0,K4 Slow synced rates 272' ... 176'
-lfo_rate_slow_hz,72,0.72,0.005,L1 and NRPN readings, Slow
-lfo_rate_slow_hz,86,0.86,0.005,L1 and NRPN readings, Slow
-lfo_rate_slow_hz,100,1.0,0.005,L1 and NRPN readings, Slow
-lfo_rate_slow_hz,292,2.92,0.005,L1 and NRPN readings, Slow
-lfo_rate_slow_hz,400,5.0,0.005,L1 and NRPN readings, Slow
-lfo_rate_slow_hz,423,5.46,0.005,L1 and NRPN readings, Slow
-lfo_rate_slow_hz,512,7.24,0.005,L1 and NRPN readings, Slow
-lfo_rate_slow_hz,550,8.0,0.005,L1 and NRPN readings, Slow
-lfo_rate_slow_hz,699,12.0,0.005,L1 and NRPN readings, Slow
-lfo_rate_slow_hz,849,18.0,0.005,L1 and NRPN readings, Slow
-lfo_rate_slow_hz,1024,25.0,0.005,L1 and NRPN readings, Slow
 lfo_rate_fast_hz,0,5,0.005,L2, K5, K7 Fast readings
 lfo_rate_fast_hz,50,6,0.005,L2, K5, K7 Fast readings
 lfo_rate_fast_hz,100,7,0.005,L2, K5, K7 Fast readings
@@ -77,3 +66,69 @@ entropy,23,203,0,K6 V2.03 = 23; version*100 + variant
 entropy,81,501,0,K6 V2.03 = 23; version*100 + variant
 entropy,100,805,0,K6 V2.03 = 23; version*100 + variant
 entropy,0,0,0,K6 V2.03 = 23; version*100 + variant
+lfo_rate_slow_hz,72,0.72,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,86,0.86,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,100,1.0,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,292,2.92,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,400,5.0,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,423,5.46,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,512,7.24,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,550,8.0,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,560,8.2,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,575,8.5,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,590,8.8,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,605,9.1,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,620,9.4,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,635,9.7,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,650,10.04,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,665,10.64,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,680,11.24,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,690,11.64,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,699,12.0,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,849,18.0,0.005,L1 and NRPN steps, Slow
+lfo_rate_slow_hz,1024,25.0,0.005,L1 and NRPN steps, Slow
+slow_attack_s,8,0.1,0.001,K2 and NRPN steps (step 1)
+slow_attack_s,16,0.2,0.001,K2 and NRPN steps (step 2)
+slow_attack_s,40,0.5,0.001,K2 and NRPN steps (step 5)
+slow_attack_s,80,1,0.001,K2 and NRPN steps (step 10)
+slow_attack_s,160,2,0.001,K2 and NRPN steps (step 20)
+slow_attack_s,224,3.6,0.001,K2 and NRPN steps (step 28)
+slow_attack_s,280,5,0.001,K2 and NRPN steps (step 35)
+slow_attack_s,360,10,0.001,K2 and NRPN steps (step 45)
+slow_attack_s,440,20,0.001,K2 and NRPN steps (step 55)
+slow_attack_s,504,36,0.001,K2 and NRPN steps (step 63)
+slow_attack_s,560,50,0.001,K2 and NRPN steps (step 70)
+slow_attack_s,576,60,0.001,K2 and NRPN steps (step 72)
+slow_attack_s,624,90,0.001,K2 and NRPN steps (step 78)
+slow_attack_s,672,120,0.001,K2 and NRPN steps (step 84)
+slow_attack_s,720,150,0.001,K2 and NRPN steps (step 90)
+slow_attack_s,800,200,0.001,K2 and NRPN steps (step 100)
+slow_attack_s,848,230,0.001,K2 and NRPN steps (step 106)
+slow_attack_s,880,270,0.001,K2 and NRPN steps (step 110)
+slow_attack_s,904,300,0.001,K2 and NRPN steps (step 113)
+slow_attack_s,936,380,0.001,K2 and NRPN steps (step 117)
+slow_attack_s,968,460,0.001,K2 and NRPN steps (step 121)
+slow_attack_s,992,520,0.001,K2 and NRPN steps (step 124)
+slow_attack_s,1024,600,0.001,K2 and NRPN steps (step 128)
+slow_decay_s,8,0.1,0.001,K2 and NRPN steps (step 1)
+slow_decay_s,24,0.3,0.001,K2 and NRPN steps (step 3)
+slow_decay_s,40,0.5,0.001,K2 and NRPN steps (step 5)
+slow_decay_s,48,0.6,0.001,K2 and NRPN steps (step 6)
+slow_decay_s,80,1,0.001,K2 and NRPN steps (step 10)
+slow_decay_s,120,1.5,0.001,K2 and NRPN steps (step 15)
+slow_decay_s,160,2,0.001,K2 and NRPN steps (step 20)
+slow_decay_s,200,3,0.001,K2 and NRPN steps (step 25)
+slow_decay_s,280,5,0.001,K2 and NRPN steps (step 35)
+slow_decay_s,360,10,0.001,K2 and NRPN steps (step 45)
+slow_decay_s,440,20,0.001,K2 and NRPN steps (step 55)
+slow_decay_s,520,40,0.001,K2 and NRPN steps (step 65)
+slow_decay_s,560,50,0.001,K2 and NRPN steps (step 70)
+slow_decay_s,600,75,0.001,K2 and NRPN steps (step 75)
+slow_decay_s,608,80,0.001,K2 and NRPN steps (step 76)
+slow_decay_s,616,90,0.001,K2 and NRPN steps (step 77)
+slow_decay_s,624,100,0.001,K2 and NRPN steps (step 78)
+slow_decay_s,680,170,0.001,K2 and NRPN steps (step 85)
+slow_decay_s,720,220,0.001,K2 and NRPN steps (step 90)
+slow_decay_s,784,300,0.001,K2 and NRPN steps (step 98)
+slow_decay_s,904,600,0.001,K2 and NRPN steps (step 113)
+slow_decay_s,1024,900,0.001,K2 and NRPN steps (step 128)

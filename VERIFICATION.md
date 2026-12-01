@@ -214,6 +214,18 @@ U1, from INIT over NRPN: Pre/Post-FX set to Compressor (type change resets +14 t
 |---|---|---|
 | Pre-FX +14 (0x50A), Post-FX +14 (0x53A) | 3, 2 | Sidechain Mod In 1, Tap |
 
+## Slow times over NRPN
+
+From INIT, values sent over NRPN with the LFOs or envelopes in Slow mode, read off the screen.
+
+| Setting | Stored | Screen |
+|---|---|---|
+| LFO rate, Slow | 560, 575, 590, 605, 620, 635, 650, 665, 680, 690 | 8.20, 8.50, 8.80, 9.10, 9.40, 9.70, 10.04, 10.64, 11.24, 11.64 Hz |
+| Slow Attack, step (raw >> 3) | 2, 5, 20, 28, 63, 70, 78, 100, 106, 110, 117, 124 | 200 ms, 500 ms, 2.0 s, 3.6 s, 36 s, 50 s, 90 s, 200 s, 230 s, 270 s, 380 s, 520 s |
+| Slow Decay, step | 1, 3, 10, 15, 20, 35, 55, 70, 75, 76, 77, 78, 85, 90 | 100 ms, 300 ms, 1.0 s, 1.5 s, 2.0 s, 5.0 s, 20 s, 50 s, 75 s, 80 s, 90 s, 100 s, 170 s, 220 s |
+| Slow Hold step 28, Slow Release step 85 | | 3.6 s, 170 s (the Attack and Decay lists) |
+| Slow Delay, raw | 1, 10, 25, 50 | 2, 20, 60, 320 ms (2 × t13) |
+
 ## Read-off bank (RO)
 
 A bank written from the factory INIT patch, loaded on the synth and read page by page (no settings made by hand).

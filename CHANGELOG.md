@@ -5,6 +5,8 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **Slow envelope lists and the Slow LFO rate are exact formulas now** (stepped over NRPN). Attack/Hold and Decay/Release are straight stretches with round step sizes; Slow Delay is 2 × t13 up to raw 90; the Slow LFO rate runs at 0.02 Hz per step up to raw 648, then 0.04. Header: new `levia_slow_attack_s()` and `levia_slow_decay_s()` replace the point arrays `levia_slow_attack_*` and `levia_slow_decay_*`; `levia_slow_delay_raw/_s` now hold only the five points above raw 90; `levia_lfo_rate_slow_hz()` changed for raw 550–699 (it used to interpolate 8 → 12 Hz straight).
+
 - **Bit Depth stops at 9 (4 bits).** The list previously ran to 11 (2 bits); codes 10 and 11 show 4 bits.
 - Read off the screen (read-off bank RO): Glide 2 = Glide(Distance), 4 = Gliss(Distance); all 16 synced vibrato rates; scales 38–70; mod destinations 143–145 (144 = VCA Initial Level) and 227–449; every FX type's knobs. These move from ~ or ? to ✓.
 
