@@ -19,7 +19,7 @@
 
 ## Display tables shared with the Hydrasynth ✓
 
-The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydrasynth** for times and FX values. Twelve envelope times read off a Leviasynth screen matched them exactly (see [VERIFICATION.md](VERIFICATION.md)). The tables are public in two places:
+The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydrasynth** for times and FX values. Every time and FX value read off a Leviasynth screen so far matched them exactly (see [VERIFICATION.md](VERIFICATION.md)). The tables are public in two places:
 
 - **hydrasynth-editor** ([privatepublic-de/hydrasynth-editor](https://github.com/privatepublic-de/hydrasynth-editor), MIT): `src/params/generated.ts`, array `DISPLAY_TABLES`, indexed by raw value. The `t`*n* numbers below are its indices (checked at commit `7b8df27`).
 - **Edisyn** ([eclab/edisyn](https://github.com/eclab/edisyn), Apache-2.0): `edisyn/synth/asmhydrasynth/ASMHydrasynth.java`, the same data as Java arrays.
@@ -29,7 +29,7 @@ The ASM Leviasynth uses the **same raw-value-to-display tables as the ASM Hydras
 | Envelope Attack, Hold (Speed = Fast) | t9 | 0–1024 | 0 ms … 36 s |
 | Envelope Decay, Release (Speed = Fast) | t11 | 0–1024 | 0 ms … 60 s |
 | Envelope Delay (Speed = Fast) | t13 | 0–127 | 0 ms … 32 s |
-| LFO Delay | t13 (five readings; raw 1 showed 2 ms where the table says 1 ms) | 0–127 | 0 ms … 32 s |
+| LFO Delay | t13 (five readings in Fast mode). One reading of raw 1 showed 2 ms, which fits 2 × t13 if that LFO was in Slow mode, as Slow envelope Delay is (not checked) | 0–127 | 0 ms … 32 s |
 | BPM-synced envelope segment (separate words: env w9–w13, osc w27–w31) | t10 | 0–27 | 0, 1/64 T … 64 |
 | BPM-synced LFO rate, Fast | t18 | 0–26 | 64, 32, 24, 16, 12, 8, 1/1 D … 1/64 T |
 | BPM-synced LFO rate, Slow | 0–12: `272 − 16·raw` bars; 13–26: t18[raw − 13] | 0–26 | 272', 256' … 80', 64' … 1/4 |

@@ -1,6 +1,6 @@
 # ASM Leviasynth hardware readings
 
-Every stored value below was paired with the value an ASM Leviasynth Desktop (firmware 1.2.x) showed on its screen. These are the ground truth for the ✓ marks. If your synth shows something different, please open an issue.
+Every stored value below was paired with the value an ASM Leviasynth Desktop (firmware 1.2.x) showed on its screen, except where a section says otherwise (recordings for oscillator behaviour, MIDI output for the sequencer, file structure for Multi banks and backups). These are the ground truth for the ✓ marks. If your synth shows something different, please open an issue.
 
 ## Envelope times (Speed = Fast)
 

@@ -288,7 +288,7 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9E4 | Arp Clock Lock 0/1 (INIT 1 = On) | ✓ |
 | 0x9E6–0x9EE | unknown (INIT 0, 0, 0, 15, 0). 0x9E8 is 2 in 68 patches (one user bank throughout), 0 elsewhere | ? |
 
-Some synths have a global tempo lock: the screen may then show the system tempo instead of the one stored in the patch.
+When the synth runs on its global tempo, the screen shows that tempo rather than the patch's, and saving stores the tempo the synth was running at (a test patch saved at a global 129.7 BPM stored 1297).
 
 ### Chord (0x9F0–0xA17) ✓
 

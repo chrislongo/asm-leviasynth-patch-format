@@ -32,7 +32,7 @@ If a finding can't be reached the in-bounds way, it stays open.
 
 Three more techniques did a lot of the work:
 
-- **Macro names as labels.** Factory macros are named after what they control ("Reverb", "Delay", "Waveform", "Detune"). Tallying macro name against destination code across the corpus decoded the whole mod-destination list without any hardware test.
+- **Macro names as labels.** Factory macros are named after what they control ("Reverb", "Delay", "Waveform", "Detune"). Tallying macro name against destination code across the corpus decoded the whole mod-destination list without any hardware test; a written test bank later confirmed it on screen.
 - **Distinct values.** Set every knob on a page to a different, recognisable number (10, 20, 30 …). One diff then maps every field on the page.
 - **Combined patches.** Take that further: change dozens of settings across the whole patch in one go (filters, envelopes, LFOs, arp, macros), each to a value nothing else uses. Test patch K1 mapped about 60 settings at once. It also caught a layout mistake: an unexpected change pointed at the real location of the oscillator Mode words.
 
@@ -47,7 +47,7 @@ With **Param TX** and **Param RX** set to NRPN, the synth sends a 14-bit NRPN me
 What the messages look like:
 
 - Most controls send the stored value × 8 (0–8192 for 0–1024; 8 = On for switches).
-- Some NRPNs (63/*x*) carry several settings: the value's high bits pick the setting and its low 7 bits hold a value of 0–63 at most. ENV *k* Delay is 63/(*k*−1) with 1024 + raw; values above 63 can't be sent that way.
+- Some NRPNs (63/*x*) carry several settings: the value's high bits pick the setting and its low bits hold a value of 0–63 at most. ENV *k* Delay is 63/(*k*−1) with 1024 + raw; values above 63 can't be sent that way.
 - Per-instance controls step through consecutive numbers: Osc *n* envelope Legato, Reset and Freerun are 95/(79+*n*), 95/(31+*n*), 95/(15+*n*).
 - A received switch doesn't redraw on the open page; leave the page and come back.
 - Not everything is received: Arp Clock Lock is sent (57/3) but a received Off didn't change it. The Chord button sends nothing.

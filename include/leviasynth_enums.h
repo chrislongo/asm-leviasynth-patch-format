@@ -1,9 +1,9 @@
 /*
  * leviasynth_enums.h: ASM Leviasynth lists (codes stored in a patch).
  *
- * Documentation in C form, mirroring ENUMS.md. WORK IN PROGRESS: lists marked
- * "inferred" follow the owner's manual order but haven't all been checked on
- * the synth. Out-of-range codes do occur in real patches; always bounds-check.
+ * Documentation in C form, mirroring ENUMS.md. WORK IN PROGRESS: check ENUMS.md for
+ * which codes were read off the synth. Out-of-range codes do occur in real patches;
+ * always bounds-check.
  *
  * Not affiliated with or endorsed by Ashun Sound Machines (ASM).
  * Part of https://github.com/chrislongo/asm-leviasynth-patch-format.
@@ -322,7 +322,8 @@ typedef enum {
 } levia_arp_mode;
 
 
-/* levia_patch.scale: 0 Custom, 1 Chromatic, then preset scales; 39 = Micro #1, then the other microtunings */
+/* levia_patch.scale: 0 Custom, 1 Chromatic, 2-38 preset scales (38 = Hirajoshi), 39-70 the 32 microtuning slots.
+   A slot shows its tuning's name, or "Micro #n" when unnamed. */
 static const char *const levia_scale_names[] = {
     "Custom", "Chromatic", "Major", "BeBop Maj", "BeBop", "Mixolydian", "Harmonic Major", "Lydian",
     "Lydian Aug", "Acoustic", "Pentatonic Maj", "Locrian Maj", "Prometheus", "Whole Tone",

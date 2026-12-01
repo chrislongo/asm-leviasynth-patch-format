@@ -12,7 +12,7 @@ This repository holds **documentation**: no tools, no patches, and nothing taken
 
 | File | Contents |
 |---|---|
-| [FORMAT.md](FORMAT.md) | Byte layout: bank container, patch header, oscillators, algorithm, filters, VCA, FX, envelopes, LFOs, arp, chord, mod matrix, macros, Multi banks, backups |
+| [FORMAT.md](FORMAT.md) | Byte layout: bank container, patch header, oscillators, algorithm, filters, VCA, FX, envelopes, LFOs, arp, chord, mod matrix, macros, sequencer, Multi banks, backups |
 | [VALUES.md](VALUES.md) | How stored numbers become what the screen shows: scalings, display tables, measured curves |
 | [ENUMS.md](ENUMS.md) | Lists: waveforms, oscillator modes, filter and FX types, mod sources and destinations, … |
 | [VERIFICATION.md](VERIFICATION.md) | Every hardware reading the docs rely on: stored value → what the synth showed |
@@ -20,9 +20,9 @@ This repository holds **documentation**: no tools, no patches, and nothing taken
 | [AGENTS.md](AGENTS.md) | A brief for coding agents building tools from these docs |
 | [include/leviasynth_patch.h](include/leviasynth_patch.h) | The layout as packed C structs (`levia_patch`, `levia_osc`, `levia_env`, `levia_lfo`…), with every block offset checked by `_Static_assert` |
 | [include/leviasynth_enums.h](include/leviasynth_enums.h) | The lists as C enums, plus waveform and scale name tables |
+| [include/leviasynth_values.h](include/leviasynth_values.h) | Scalings as small inline functions (levels, bipolar amounts, ratio, LFO and vibrato rates, Slow envelope times, FM depth…) and the display-table numbers |
 | [CHANGELOG.md](CHANGELOG.md) | What moved or changed meaning between releases |
 | [tests/](tests) | `verification.csv` (stored value → screen pairs as data), `check.c` (runs them through the headers), `check_links.py` (link checker). CI runs both with gcc, clang and MSVC |
-| [include/leviasynth_values.h](include/leviasynth_values.h) | Scalings as small inline functions (levels, bipolar amounts, ratio, LFO and vibrato rates, FM depth…) and the display-table numbers |
 
 ## Status
 
@@ -60,7 +60,7 @@ Findings that are easy to get wrong:
 - **Oscillator blocks start at 0x0AE**, with the Mode word first. The word after the last block (0x42E) is the **algorithm mode**. Use that word, not the routing grid, to tell a custom algorithm: the grid can hold leftover cells.
 - **Stored list orders don't always match the manual.** Delay types follow the Hydrasynth's order. Reverb types follow neither: 0 Room, 1 Hall, 2 Plate, 3 Cloud.
 - **BPM-synced values have their own words.** The Hydrasynth reuses the time and rate words when BPM Sync is on; the Leviasynth stores divisions separately (envelope w9–w13, oscillator w27–w31, LFO w11–w13), so read those, not the time words.
-- **Fast-mode times use the Hydrasynth tables. Slow mode doesn't**: it has its own round-number lists (100 ms … 600 s). LFO rates and the unsynced vibrato rate have their own curves too.
+- **Fast-mode times use the Hydrasynth tables. Slow mode doesn't**: Attack/Hold and Decay/Release climb in round steps (0.1 s per step at first, up to 600 s and 900 s), and Slow Delay is twice the Fast table. LFO rates and the unsynced vibrato rate have their own curves too.
 - **INIT isn't neutral.** The default curves are Log 32 / Exp 32 rather than linear, Carrier Detune is +10 cents, Vibrato Amount is 2.0, the analog filter's pre-drive is 16.0 (it adds audible intermodulation to rich FM tones), and the digital filter starts as an open high-pass (Morph 128, Cutoff 0).
 - **Speed Mode polarity is reversed for LFOs.** Envelopes store 0 = Fast, 1 = Slow; LFOs store 0 = Slow, 1 = Fast.
 - **Ranges in FORMAT.md are what the screen shows.** Levels shown 0–128 and amounts shown ±64 or ±128 are stored 0–1024 (512 = 0 for the bipolar ones).

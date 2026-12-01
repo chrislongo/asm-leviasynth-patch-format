@@ -86,9 +86,9 @@ typedef struct {
     int16_t decay;            /* w20 table t11 */
     int16_t sustain;          /* w21 0-1024 = 0.0-128.0 */
     int16_t release;          /* w22 table t11 */
-    int16_t delay;            /* w23 0-127, table t13 (Fast) */
+    int16_t delay;            /* w23 0-127, table t13 (Fast); Slow: 2 x t13 up to 90 */
     int16_t hold;             /* w24 table t9 (Fast) */
-    int16_t speed_mode;       /* w25 0 Fast, 1 Slow (Slow uses its own time lists) */
+    int16_t speed_mode;       /* w25 0 Fast, 1 Slow (Slow: levia_slow_attack_s/_decay_s) */
     int16_t bpm_sync;         /* w26 0/1 */
     int16_t sync_attack;      /* w27 synced divisions, table t10 (used when bpm_sync = 1) */
     int16_t sync_decay;       /* w28 */
@@ -130,7 +130,7 @@ typedef struct {
     int16_t sustain;          /* w2  0-1024 = 0.0-128.0 */
     int16_t release;          /* w3  table t11 */
     int16_t bpm_sync;         /* w4  0/1 */
-    int16_t delay;            /* w5  0-127, table t13 (Fast) */
+    int16_t delay;            /* w5  0-127, table t13 (Fast); Slow: 2 x t13 up to 90 */
     int16_t hold;             /* w6  table t9 (Fast) */
     int16_t speed_mode;       /* w7  0 Fast, 1 Slow */
     int16_t level;            /* w8  0-1024 = 0.0-128.0 */
@@ -249,20 +249,20 @@ typedef struct {
     int16_t  carrier_detune;   /* 0x05A cents + 64 */
     int16_t  vibrato_amount;   /* 0x05C x10 (0-120 = 0.0-12.0) */
     int16_t  vibrato_rate;     /* 0x05E unsynced, 0-127: levia_vibrato_rate_hz() */
-    int16_t  vibrato_rate_sync;/* 0x060 1/4, 1/8, 1/16 ... */
+    int16_t  vibrato_rate_sync;/* 0x060 0 1/4, 1 1/8, 2 1/16 ... 15 1/32 D (ENUMS.md) */
     int16_t  vibrato_bpm;      /* 0x062 0/1 */
     int16_t  vibrato_wave;     /* 0x064 0 Sine, 1 Triangle, 2 Square, 3 S&H, 4 Noise */
     int16_t  glide;            /* 0x066 0 Off, 1 Glide(Time), 2 Glide(Distance), 3 Gliss(Time), 4 Gliss(Distance) */
     int16_t  glide_time;       /* 0x068 0-127 */
     int16_t  glide_curve;      /* 0x06A 64 = Linear */
     int16_t  glide_legato;     /* 0x06C 0/1 */
-    int16_t  bit_depth;        /* 0x06E 0 Off, 1 16, 2 12, 3 10, 4 9, 5 8 ... 11 2 */
+    int16_t  bit_depth;        /* 0x06E 0 Off, 1 16, 2 12, 3 10, 4 9, 5 8 ... 9 4 (10, 11 also show 4) */
     int16_t  snap;             /* 0x070 0/1, on by default */
     int16_t  analog_feel;      /* 0x072 0-127 */
     int16_t  panner_mode;      /* 0x074 0 Sequential, 1 Reset */
     int16_t  random_phase;     /* 0x076 0/1 */
     int16_t  key_lock;         /* 0x078 1-12 = C..B */
-    int16_t  scale;            /* 0x07A 0 Custom, 1 Chromatic, ... */
+    int16_t  scale;            /* 0x07A 0 Custom, 1 Chromatic, 2-38 preset scales, 39-70 microtuning slots */
     int16_t  sustain_pedal;    /* 0x07C 0 Sustain, 1 Sostenuto, 2 Mod Only */
     int16_t  unknown7e[8];     /* 0x07E */
     int16_t  voice_mod[16];    /* 0x08E per-voice offsets, 128 = 0 */
@@ -328,8 +328,8 @@ typedef struct {
     int16_t  arp_mode;         /* 0x9D0 LEVIA_ARPMODE_* */
     int16_t  arp_length;       /* 0x9D2 0 Default, 1-32 */
     int16_t  arp_tap_rhythm;   /* 0x9D4 0/1 */
-    int16_t  arp_phrase;       /* 0x9D6 */
-    int16_t  arp_ratchet;      /* 0x9D8 */
+    int16_t  arp_phrase;       /* 0x9D6 1-128 (range inferred) */
+    int16_t  arp_ratchet;      /* 0x9D8 0-100 % (range inferred) */
     int16_t  arp_chance;       /* 0x9DA 0-100 % */
     int16_t  arp_step_offset;  /* 0x9DC -64..+64 */
     int16_t  arp_entropy;      /* 0x9DE 0 Off, 1-80 V1.01-V4.20 (20 each), 81-100 V5.01-V8.05 (5 each) */
