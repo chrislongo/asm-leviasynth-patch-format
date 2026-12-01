@@ -214,6 +214,28 @@ U1, from INIT over NRPN: Pre/Post-FX set to Compressor (type change resets +14 t
 |---|---|---|
 | Pre-FX +14 (0x50A), Post-FX +14 (0x53A) | 3, 2 | Sidechain Mod In 1, Tap |
 
+## Read-off bank (RO)
+
+A bank written from the factory INIT patch, loaded on the synth and read page by page (no settings made by hand).
+
+| Setting | Stored | Screen |
+|---|---|---|
+| Glide (0x66) | 2, 4 | Glide(Distance), Gliss(Distance) |
+| Bit Depth (0x6E) | 6, 7, 8, 9, 10, 11 | 7, 6, 5, 4, 4, 4 |
+| Vibrato rate, BPM on (0x60) | 0, 2, 3 … 15 | 1/4, 1/16, 1/32, 1/1T, 1/2T, 1/4T, 1/8T, 1/16T, 1/32T, 1/1D, 1/2D, 1/4D, 1/8D, 1/16D, 1/32D |
+| Scale (0x7A) | 38, 40, 45, 50, 55, 60, 65, 70 | Hirajoshi, Micro#2, Micro#7, Micro#12, Diaphonic 12 tone, Hexany 1 3 5 9, Just Major C, W.Carlos Harmonic |
+| Mod destinations | 143–145, 227–236, 269–321, CC 322, 323, 385, 449 | VCA Level, VCA Initial Level, LFO 3 Amt; the Voice, Macro, Algorithm, Arp, Seq Track 1/2, Seq Macro Track and CV lists exactly as in ENUMS.md; CC 000, 001, 063, 127 |
+| Flanger: Rate, Depth, Offset, Feedback, Mono/Stereo | 200, 400, 90, 40, 0 / 333, 600, 270, 100, 1 | 0.27 Hz, 50.0, −90°, −24, Mono / 0.44 Hz, 75.0, 90°, 36, Stereo |
+| Rotary: Woofer Rate, Horn Rate, Woofer Depth, Horn Depth, Low/High | 200, 400, 30, 50, 40 / 700, 900, 90, 110, 100 | 0.27 Hz, 0.62 Hz, 30, 60 (?), −24 / 2.40 Hz, 5.00 Hz, 90, 110, 36 |
+| Phaser: Rate, Feedback, Depth, Phase, Offset | 200, 300, 30, 50, 90 / 600, 800, 90, 110, 270 | 0.27 Hz, −26.5, 30, 50, −90° / 1.60 Hz, 36, 90, 110, 90° |
+| Lo-Fi: Cutoff, Resonance, Filter Type, Output, Sampling | 300, 200, 2, 70, 4 / 800, 700, 4, 90, 12 | 1450 Hz, 3.2, Radio, 6 dB, 11025 Hz / 8400 Hz, 8.5, Clean, 26 dB, 3675 Hz |
+| Tremolo: Rate, Depth, LFO Shape, Phase, Pitch Mod | 200, 400, 0, 90, 30 / 600, 800, 1, 270, 90 | 0.27 Hz, 50.0, Sine, −90°, 30 / 1.60 Hz, 100.0, Square, 90°, 90 |
+| EQ: Low Gain, High Gain, Mid Gain, Xover Mid/Low, Xover High/Mid | 300, 400, 200, 100, 200 / 800, 900, 500, 500, 800 | −18.4 dB, −12.5 dB, −16 dB, 200 Hz, 3200 Hz / 11.1 dB, 16.9 dB, 14.0 dB, 1000 Hz, 12800 Hz |
+| Compressor: Ratio, Threshold, Attack, Release, Output, Sidechain | 100, 300, 20, 50, 100, 1 / 600, 800, 200, 400, 400, 4 | 2.0:1, −45.2 dB, 20 ms, 50 ms, 100, BPM Duck / 11.8:1, −14.0 dB, 200 ms, 400 ms, 400, Mod In 2 |
+| Distort: Drive, Tone, Asym, Curve, Output | 300, 200, 30, 50, 200 / 800, 700, 90, 110, 500 | 37.5, −39.0, 30, 50, −16 dB / 100, 23.5, 90, 110, 14.0 dB |
+
+Pre-FX / Post-FX values are separated by "/". Every FX value matches the VALUES.md formula or hydrasynth-editor table for its knob; the one exception, Rotary Horn Depth 50 → 60, is likely a misreading and is being rechecked.
+
 ## Algorithm
 
 A patch built with the custom routing 2→1, 4→3, 5→4 and 6→5 and Direct Out on Osc 1 and 3 decodes to exactly that routing using the grid rule in FORMAT.md §4.

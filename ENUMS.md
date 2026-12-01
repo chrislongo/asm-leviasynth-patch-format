@@ -76,16 +76,16 @@ The order is the manual's waveform table read **down the left column, then down 
 0x4E, manual order ✓ (10 checked) · 0 Alter Loop · 1 Alter LoopMir · 2 Alter · 3 Alter Mir · 4 Alter Rev · 5 Alter RevMir · 6 Rotate Loop · 7 Rotate LoopMir · 8 Rotate · 9 Rotate Mir · 10 Sides · 11 Sides Mir · 12 Sides Rev · 13 Sides RevMir · 14 Random · 15 Mod Only
 
 ## Scales
-0x7A ✓ (1, 7 and 39 checked) · 0 Custom · 1 Chromatic · 2 Major · 3 BeBop Maj · 4 BeBop · 5 Mixolydian · 6 Harmonic Major · 7 Lydian · 8 Lydian Aug · 9 Acoustic · 10 Pentatonic Maj · 11 Locrian Maj · 12 Prometheus · 13 Whole Tone · 14 Melodic Minor · 15 Half Diminished · 16 Aeolian · 17 Dorian · 18 Harmonic Minor · 19 Algerian · 20 Gypsy · 21 Hungarian · 22 Ukranian · 23 Dim. Whole Tone · 24 Locrian · 25 Neapolitan Major · 26 Neapolitan Minor · 27 Phrygian · 28 Flamenco · 29 Persian · 30 Phrygian Dominant · 31 Enigmatic · 32 Tritone · 33 In · 34 Insen · 35 Augmented · 36 Blues · 37 Pentatonic Minor · 38 Hirajoshi · 39 Micro #1 … (the microtuning scales follow; 39 checked)
+0x7A ✓ (1, 7, 38, 39, 40, 45, 50, 55, 60, 65, 70 checked) · 0 Custom · 1 Chromatic · 2 Major · 3 BeBop Maj · 4 BeBop · 5 Mixolydian · 6 Harmonic Major · 7 Lydian · 8 Lydian Aug · 9 Acoustic · 10 Pentatonic Maj · 11 Locrian Maj · 12 Prometheus · 13 Whole Tone · 14 Melodic Minor · 15 Half Diminished · 16 Aeolian · 17 Dorian · 18 Harmonic Minor · 19 Algerian · 20 Gypsy · 21 Hungarian · 22 Ukranian · 23 Dim. Whole Tone · 24 Locrian · 25 Neapolitan Major · 26 Neapolitan Minor · 27 Phrygian · 28 Flamenco · 29 Persian · 30 Phrygian Dominant · 31 Enigmatic · 32 Tritone · 33 In · 34 Insen · 35 Augmented · 36 Blues · 37 Pentatonic Minor · 38 Hirajoshi · 39 Micro #1 … (the microtuning scales follow; 39 checked)
 
 ## Bit depth
-0x6E · 0 Off · 1 16 · 2 12 · 3 10 · 4 9 · 5 8 ✓ (5 checked) · 6 7 · 7 6 · 8 5 · 9 4 · 10 3 · 11 2 ~ (the screen's order; 6–11 not yet read)
+0x6E ✓ (5–11 read) · 0 Off · 1 16 · 2 12 · 3 10 · 4 9 · 5 8 · 6 7 · 7 6 · 8 5 · 9 4. 4 bits is the lowest: 10 and 11 also show 4, and no patch stores more than 9
 
 ## Vibrato sync
-0x60 ✓ (1 checked) · 0 1/4 · 1 1/8 · 2 1/16 (INIT) · 3 1/32 · 4 1/1 T · 5 1/2 T · 6 1/4 T · 7 1/8 T · 8 1/16 T · 9 1/32 T · 10 1/1 D · 11 1/2 D · 12 1/4 D · 13 1/8 D · 14 1/16 D · 15 1/32 D ~ (Hydrasynth list beyond 1)
+0x60 ✓ (all 16 read) · 0 1/4 · 1 1/8 · 2 1/16 (INIT) · 3 1/32 · 4 1/1 T · 5 1/2 T · 6 1/4 T · 7 1/8 T · 8 1/16 T · 9 1/32 T · 10 1/1 D · 11 1/2 D · 12 1/4 D · 13 1/8 D · 14 1/16 D · 15 1/32 D
 
 ## Glide
-0x66 · 0 Off · 1 Glide (Time) ✓ · 3 Gliss (Time) ✓ · 2 and 4 not yet read (probably Glide (Rate) and Gliss (Rate))
+0x66 ✓ (all five read) · 0 Off · 1 Glide (Time) · 2 Glide (Distance) · 3 Gliss (Time) · 4 Gliss (Distance)
 
 ## Oscillator modes
 Oscillator w0 ✓ · 0 Phase Mod · 1 Freq Mod · 2 PW Mod · 3 HTE Sync · 4 PD Square · 5 PD Saw · 6 PD Saw Pulse
@@ -115,7 +115,7 @@ Oscillator w41 ✓ · 0 Self · 1 Env 1 · 2 Env 2 · 3 Env 3
 Pre/Post-FX ✓ · 0 Bypass · 1 Chorus · 2 Flanger · 3 Rotary · 4 Phaser · 5 Lo-Fi · 6 Tremolo · 7 EQ · 8 Compressor · 9 Distort
 
 ## FX sidechain
-Pre/Post-FX +14 (Compressor only) ✓ (2 = Tap and 3 = Mod In 1 checked) · 0 Off · 1 BPM Duck · 2 Tap · 3 Mod In 1 · 4 Mod In 2 (Hydrasynth list)
+Pre/Post-FX +14 (Compressor only) ✓ (all but 0 checked) · 0 Off · 1 BPM Duck · 2 Tap · 3 Mod In 1 · 4 Mod In 2 (Hydrasynth list)
 
 ## Delay types
 ✓ **Hydrasynth order, not the manual's** · 0 Basic Mono · 1 Basic Stereo · 2 Pan Delay · 3 LRC Delay · 4 Reverse
@@ -188,7 +188,7 @@ Mod matrix sources, 0xA58 ✓ (the manual's order; it makes sense of every route
 ## Mod destinations
 Mod matrix (0xA98) and macro (0xB58) destinations. 0 = none.
 
-This list is the manual's destination table, flattened in order. It was worked out from macro names across about a thousand patches: every macro named "Reverb" points at 158, "Delay" at 153, "Waveform" at 9 / 23 / 37 / … (Osc *n* Wave), and so on.
+This list is the manual's destination table, flattened in order. It was worked out from macro names across about a thousand patches: every macro named "Reverb" points at 158, "Delay" at 153, "Waveform" at 9 / 23 / 37 / … (Osc *n* Wave), and so on. Codes 143–145 and 227–449 were then read off the Mod Matrix page from a written test bank (RO DEST).
 
 | Codes | Destinations, in order | Formula | |
 |---|---|---|---|
@@ -197,23 +197,23 @@ This list is the manual's destination table, flattened in order. It was worked o
 | 127–130 | Carriers Init / ENV Level, Modulators Init / ENV Level |  | ✓ |
 | 131–137 | Digital filter: Cutoff, Resonance, Morph, Drive, ENV 1 Amt, LFO 1 Amt, Level |  | ✓ |
 | 138–142 | Analog filter: Cutoff, Resonance, Pre-drive, ENV 2 Amt, LFO 2 Amt |  | ✓ |
-| 143–145 | VCA: Level, ?, LFO 3 Amt | The manual lists only two VCA destinations | ~ |
+| 143–145 | VCA: Level, Initial Level, LFO 3 Amt |  | ✓ |
 | 146–148 | Pre-FX: Param 1, Param 2, Dry/Wet |  | ✓ |
 | 149–153 | Delay: Time, Feedback, Wet Tone, Feedback Tone, Dry/Wet |  | ✓ |
 | 154–158 | Reverb: Time, Tone, High Damp, Low Damp, Dry/Wet |  | ✓ |
 | 159–161 | Post-FX: Param 1, Param 2, Dry/Wet |  | ✓ |
 | 162–206 | Env 1–5 × 9: Attack, Hold, Decay, Sustain, Release, Level, Attack/Decay/Release Curve | 162 + 9·(env−1) + param | ✓ |
 | 207–226 | LFO 1–5 × 4: Rate, Level, Smooth, Steps | 207 + 4·(lfo−1) + param | ✓ |
-| 227–236 | Voice: Unison Detune, Pan, Analog Feel, Pitch Bend, Vibrato Amt, Vibrato Rate, Glide On, Glide Time, Glide Curve, Panner Width |  | ✓ (first entry) |
+| 227–236 | Voice: Unison Detune, Pan, Analog Feel, Pitch Bend, Vibrato Amt, Vibrato Rate, Glide Toggle, Glide Time, Glide Curve, Panner Width |  | ✓ |
 | 237–268 | Mod matrix route depth 1–32 | 237 + route − 1 | ✓ |
-| 269–276 | Macro 1–8 |  | ~ |
-| 277–278 | Algorithm, Algorithm Morph |  | ✓ (Morph) |
-| 279–289 | Arp: Mode, Division, Swing, Gate, Octave, Octave Mode, Length, Phrase, Entropy Shuffle, Ratchet, Chance |  | ~ |
-| 290–300 | Seq Track 1: Gate, MultiTrig, Drift, Probability, Deviation, Rate, Length, Mode, Swing, Step Offset, Transpose |  | ? |
-| 301–311 | Seq Track 2: same 11 |  | ? |
-| 312–319 | Seq Macro Track: Rate, Length, Mode, Swing, Step Offset, Scale, S&H, Bit Redux |  | ? |
-| 320–321 | CV Mod Out 1, 2 |  | ? |
-| 322–449 | MIDI CC 0–127 |  | ? |
+| 269–276 | Macro 1–8 |  | ✓ |
+| 277–278 | Algorithm, Algorithm Morph |  | ✓ |
+| 279–289 | Arp: Mode, Division, Swing, Gate, Octave, Octave Mode, Length, Phrase, Entropy Shuffle, Ratchet, Chance |  | ✓ |
+| 290–300 | Seq Track 1: Gate, MultiTrig, Drift, Probability, Deviation (shown "E. Deviation"), Rate, Length, Mode, Swing, Step Offset, Transpose |  | ✓ |
+| 301–311 | Seq Track 2: same 11 |  | ✓ |
+| 312–319 | Seq Macro Track: Rate, Length, Mode, Swing, Step Offset, Scale, S&H, Bit Redux |  | ✓ |
+| 320–321 | CV Mod Out 1, 2 |  | ✓ |
+| 322–449 | MIDI CC 0–127 | CC 0, 1, 63, 127 read | ✓ |
 
 Oscillator parameter index (0–13): 0 Initial Level, 1 ENV Level, 2 Pitch, 3 Ratio, 4 Fine, 5 Feedback, 6 Phase, 7 Pan, 8 Wave, 9 Attack, 10 Hold, 11 Decay, 12 Sustain, 13 Release.
 

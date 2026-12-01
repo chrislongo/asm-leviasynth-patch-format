@@ -64,7 +64,7 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x60 | Vibrato Rate, synced ([ENUMS](ENUMS.md#vibrato-sync); 1 = 1/8) | ✓ |
 | 0x62 | Vibrato BPM 0/1 | ✓ |
 | 0x64 | Vibrato Wave 0 Sine, 1 Triangle, 2 Square, 3 S&H, 4 Noise | ✓ |
-| 0x66 | Glide: 0 Off, 1 Glide(Time), 3 Gliss(Time); others unconfirmed | ✓ |
+| 0x66 | Glide: 0 Off, 1 Glide(Time), 2 Glide(Distance), 3 Gliss(Time), 4 Gliss(Distance) | ✓ |
 | 0x68 | Glide Time 0–127 | ✓ |
 | 0x6A | Glide Curve, 64 = Linear (84 = Log 20) | ✓ |
 | 0x6C | Glide Legato 0/1 | ✓ |
@@ -74,7 +74,7 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x74 | Panner Mode 0 Sequential (default), 1 Reset | ✓ |
 | 0x76 | Random Phase 0/1 | ✓ |
 | 0x78 | Key Lock 1–12 = C … B | ✓ |
-| 0x7A | Scale: 0 Custom, 1 Chromatic, 2–38 the manual's preset scales (7 = Lydian), 39–70 the 32 microtunings Micro #1–#32 (39 checked; the rest follow the backup's 32 tables) | ✓ |
+| 0x7A | Scale: 0 Custom, 1 Chromatic, 2–38 the manual's preset scales (7 = Lydian), 39–70 the 32 microtuning slots. The screen shows the slot's tuning name: "Micro #n" for an unnamed slot (39 = Micro #1, 50 = Micro #12), or the tuning's own name (on one synth 55 = Diaphonic 12 tone, 70 = W.Carlos Harmonic) | ✓ |
 | 0x7C | Sustain Pedal 0 Sustain, 1 Sostenuto, 2 Mod Only | ✓ |
 | 0x7E–0x8D | always zero | |
 | 0x8E | 16 × VoiceMod offsets, one per voice (128 = 0) | ✓ |

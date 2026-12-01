@@ -3,6 +3,11 @@
 Changes that matter to tool authors: moved or renamed fields, reversed meanings, and header API changes.
 New decodings are listed briefly. Dates are when the change was published.
 
+## Unreleased
+
+- **Bit Depth stops at 9 (4 bits).** The list previously ran to 11 (2 bits); codes 10 and 11 show 4 bits.
+- Read off the screen (read-off bank RO): Glide 2 = Glide(Distance), 4 = Gliss(Distance); all 16 synced vibrato rates; scales 38–70; mod destinations 143–145 (144 = VCA Initial Level) and 227–449; every FX type's knobs. These move from ~ or ? to ✓.
+
 ## v0.1.0 (2026-11-30)
 
 First tagged release. Everything below was published before tagging.

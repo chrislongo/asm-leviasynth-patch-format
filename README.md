@@ -26,7 +26,7 @@ This repository holds **documentation**: no tools, no patches, and nothing taken
 
 ## Status
 
-The fixed 5120-byte patch body is decoded except for a few words that stay at their defaults in nearly every patch: 0x53E–0x56D and 0x9E6–0x9EE. Nearly every other body field is confirmed on the hardware. The exceptions are marked ~ or ? where they appear: the build stamp and the `"FM"` tag (inferred), Glide codes 2 and 4 (not yet read), the Slow LFO rate between raw 550 and 699, the FX knob meanings for types other than Chorus, and a few mod destinations. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
+The fixed 5120-byte patch body is decoded except for a few words that stay at their defaults in nearly every patch: 0x53E–0x56D and 0x9E6–0x9EE. Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag (inferred) and the Slow LFO rate between raw 550 and 699 (interpolated). The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)
@@ -39,7 +39,7 @@ The fixed 5120-byte patch body is decoded except for a few words that stay at th
 | Algorithm: mode (Single/Morph/Custom), number, morph list and position, custom routing grid | ✓ |
 | Digital and analog filters, VCA | ✓ |
 | Effects: Pre-FX, Delay, Reverb, Post-FX layout, types, Compressor sidechain | ✓ |
-| FX knob meanings per type | ✓ Chorus and Phaser rate; ~ the rest (Hydrasynth layout) |
+| FX knob meanings per type | ✓ (every type, two values per knob) |
 | Envelopes 1–5 and the oscillator envelopes, Fast and Slow time lists, BPM-synced segments | ✓ |
 | LFOs 1–5, step values, Slow and Fast rates, delay, BPM-synced rates | ✓ |
 | Voice pages: polyphony, unison, panner, vibrato, glide, bit depth, scale, key lock… | ✓ |

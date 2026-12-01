@@ -373,7 +373,7 @@ typedef enum {
     LEVIA_DST_MODULATORS_ENV = 130,
     LEVIA_DST_DFILTER = 131,      /* Cutoff, Resonance, Morph, Drive, ENV1 Amt, LFO1 Amt, Level */
     LEVIA_DST_AFILTER = 138,      /* Cutoff, Resonance, Pre-drive, ENV2 Amt, LFO2 Amt */
-    LEVIA_DST_VCA = 143,          /* Level, ?, LFO3 Amt (inferred) */
+    LEVIA_DST_VCA = 143,          /* Level, Initial Level, LFO3 Amt */
     LEVIA_DST_PRE_FX = 146,       /* Param 1, Param 2, Dry/Wet */
     LEVIA_DST_DELAY = 149,        /* Time, Feedback, Wet Tone, Feedback Tone, Dry/Wet */
     LEVIA_DST_REVERB = 154,       /* Time, Tone, High Damp, Low Damp, Dry/Wet */
@@ -381,12 +381,13 @@ typedef enum {
     LEVIA_DST_ENV1 = 162,         /* Env n param p: 162 + 9*(n-1) + p */
     LEVIA_DST_LFO1 = 207,         /* LFO n param p: 207 + 4*(n-1) + p (Rate, Level, Smooth, Steps) */
     LEVIA_DST_VOICE = 227,        /* Unison Detune, Pan, Analog Feel, Pitch Bend, Vibrato Amt, Vibrato Rate,
-                                     Glide On, Glide Time, Glide Curve, Panner Width */
+                                     Glide Toggle, Glide Time, Glide Curve, Panner Width */
     LEVIA_DST_MOD_DEPTH1 = 237,   /* Mod route r depth: 237 + r - 1 */
-    LEVIA_DST_MACRO1 = 269,       /* Macro 1-8 (inferred) */
+    LEVIA_DST_MACRO1 = 269,       /* Macro 1-8 */
     LEVIA_DST_ALGORITHM = 277,
     LEVIA_DST_ALGO_MORPH = 278,
-    LEVIA_DST_ARP = 279,          /* inferred from here on */
+    LEVIA_DST_ARP = 279,          /* Mode, Division, Swing, Gate, Octave, Octave Mode, Length, Phrase,
+                                     Entropy Shuffle, Ratchet, Chance */
     LEVIA_DST_SEQ1 = 290,
     LEVIA_DST_SEQ2 = 301,
     LEVIA_DST_SEQ_MACRO = 312,

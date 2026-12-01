@@ -201,4 +201,4 @@ The five parameter words (Pre-FX at 0x500, Post-FX at 0x530) depend on the FX ty
 | 8 Compressor | Ratio t37[raw−51] | Threshold t38 dB | Attack raw ms | Release raw ms | Output raw |
 | 9 Distort | Drive `raw/8` | Tone ±64 | Asym raw | Curve raw | Output t34 dB |
 
-Verified on hardware: Chorus (all five knobs) and the Phaser rate. The rest follow the Hydrasynth layout, which matched in every case checked.
+Verified on hardware: every type and knob, at two values each (Chorus from screen readings; the others from a written test bank, RO FX). Every table lookup and formula above matched exactly. One reading, Rotary Hi-depth stored 50, showed 60 where every other depth reads as stored; it's being rechecked.
