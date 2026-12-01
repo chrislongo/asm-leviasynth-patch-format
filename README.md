@@ -60,6 +60,8 @@ Findings that are easy to get wrong:
 - **BPM-synced values have their own words.** The Hydrasynth reuses the time and rate words when BPM Sync is on; the Leviasynth stores divisions separately (envelope w9–w13, oscillator w27–w31, LFO w11–w13), so read those, not the time words.
 - **Fast-mode times use the Hydrasynth tables. Slow mode doesn't**: it has its own round-number lists (100 ms … 600 s). LFO rates and the unsynced vibrato rate have their own curves too.
 - **INIT isn't neutral.** The default curves are Log 32 / Exp 32 rather than linear, Carrier Detune is +10 cents, Vibrato Amount is 2.0, the analog filter's pre-drive is 16.0 (it adds audible intermodulation to rich FM tones), and the digital filter starts as an open high-pass (Morph 128, Cutoff 0).
+- **Speed Mode polarity is reversed for LFOs.** Envelopes store 0 = Fast, 1 = Slow; LFOs store 0 = Slow, 1 = Fast.
+- **Ranges in FORMAT.md are what the screen shows.** Levels shown 0–128 and amounts shown ±64 or ±128 are stored 0–1024 (512 = 0 for the bipolar ones).
 - **Keyscale 100 % means no scaling.** It's the INIT value; 0 % is the strongest scaling, not none.
 - **Levels sound linear, but FM depth is squared.** Loudness follows the level knob linearly, while phase-modulation depth goes with level² and falls off above about 625 Hz of modulator frequency. Measured curves are in [VALUES.md](VALUES.md#oscillator-behaviour-measured-from-recordings).
 - **There's no checksum.** Copy a patch's bytes, change the words you understand, and the synth loads it.

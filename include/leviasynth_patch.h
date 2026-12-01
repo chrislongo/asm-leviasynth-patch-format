@@ -10,6 +10,8 @@
  *   words. On a big-endian host, swap each field after reading.
  * - Structs are packed (no padding) and map the bytes 1:1.
  * - Value scalings live in leviasynth_values.h, lists in leviasynth_enums.h.
+ * - Comments give the stored value, or "0-128", "+-64", "+-128" for displayed ranges:
+ *   0-128 is stored 0-1024 (/8); +-64 and +-128 are stored 0-1024 with 512 = 0 (/8, /4).
  *
  * Not affiliated with or endorsed by Ashun Sound Machines (ASM).
  * Part of https://github.com/chrislongo/asm-leviasynth-patch-format (CC BY 4.0).

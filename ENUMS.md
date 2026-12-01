@@ -78,6 +78,12 @@ The order is the manual's waveform table read **down the left column, then down 
 ## Scales
 0x7A ✓ (1, 7 and 39 checked) · 0 Custom · 1 Chromatic · 2 Major · 3 BeBop Maj · 4 BeBop · 5 Mixolydian · 6 Harmonic Major · 7 Lydian · 8 Lydian Aug · 9 Acoustic · 10 Pentatonic Maj · 11 Locrian Maj · 12 Prometheus · 13 Whole Tone · 14 Melodic Minor · 15 Half Diminished · 16 Aeolian · 17 Dorian · 18 Harmonic Minor · 19 Algerian · 20 Gypsy · 21 Hungarian · 22 Ukranian · 23 Dim. Whole Tone · 24 Locrian · 25 Neapolitan Major · 26 Neapolitan Minor · 27 Phrygian · 28 Flamenco · 29 Persian · 30 Phrygian Dominant · 31 Enigmatic · 32 Tritone · 33 In · 34 Insen · 35 Augmented · 36 Blues · 37 Pentatonic Minor · 38 Hirajoshi · 39 Micro #1 … (the microtuning scales follow; 39 checked)
 
+## Bit depth
+0x6E · 0 Off · 1 16 · 2 12 · 3 10 · 4 9 · 5 8 ✓ (5 checked) · 6 7 · 7 6 · 8 5 · 9 4 · 10 3 · 11 2 ~ (the screen's order; 6–11 not yet read)
+
+## Vibrato sync
+0x60 ✓ (1 checked) · 0 1/4 · 1 1/8 · 2 1/16 (INIT) · 3 1/32 · 4 1/1 T · 5 1/2 T · 6 1/4 T · 7 1/8 T · 8 1/16 T · 9 1/32 T · 10 1/1 D · 11 1/2 D · 12 1/4 D · 13 1/8 D · 14 1/16 D · 15 1/32 D ~ (Hydrasynth list beyond 1)
+
 ## Glide
 0x66 · 0 Off · 1 Glide (Time) ✓ · 3 Gliss (Time) ✓ · 2 and 4 not yet read (probably Glide (Rate) and Gliss (Rate))
 

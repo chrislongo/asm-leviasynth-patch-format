@@ -8,7 +8,9 @@ Covers ASM Leviasynth single-bank files (`.Leviasynth`), Multi banks (`.Leviasyn
 - All multi-byte values are **little-endian**. Patch fields are **signed 16-bit words** unless noted.
 - Offsets are from the start of the patch (§2 onwards) or the file (§1), in hex.
 - "w*n*" is word *n* of a block, at byte offset 2·*n* in that block.
-- Confidence: **✓** confirmed on hardware or by several independent checks · **~** strong inference · **?** guess.
+- Confidence: **✓** confirmed on hardware or by several independent checks · **~** strong inference · **?** guess. No mark: constant in every patch seen (not a setting).
+- **Ranges are what the screen shows.** Three scalings cover almost every field that differs in storage: **0–128** is stored 0–1024 (÷ 8), **±64** is stored 0–1024 with 512 = 0 (÷ 8), and **±128** is stored 0–1024 with 512 = 0 (÷ 4). Everything else (0–127, 1–16, 0–24, list codes) is stored as shown, and fields with their own rule say so (`64 = 0`, `×10`, a table). [VALUES.md](VALUES.md) has the details.
+- **Speed Mode polarity differs:** envelopes store 0 = Fast, 1 = Slow; LFOs store 0 = Slow, 1 = Fast.
 - [VALUES.md](VALUES.md) covers how raw numbers turn into what the screen shows, and [ENUMS.md](ENUMS.md) has the lists.
 
 ---
@@ -59,20 +61,20 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x5A | Carrier Detune, 64 = 0 cents (±20) | ✓ |
 | 0x5C | Vibrato Amount ×10 (0–120 = 0.0–12.0) | ✓ |
 | 0x5E | Vibrato Rate, unsynced, 0–127 = 0.10–10.00 Hz ([VALUES](VALUES.md#vibrato-rate-unsynced-)) | ✓ |
-| 0x60 | Vibrato Rate, synced (1/4, 1/8, 1/16, …; Hydrasynth list) | ✓ |
+| 0x60 | Vibrato Rate, synced ([ENUMS](ENUMS.md#vibrato-sync); 1 = 1/8) | ✓ |
 | 0x62 | Vibrato BPM 0/1 | ✓ |
 | 0x64 | Vibrato Wave 0 Sine, 1 Triangle, 2 Square, 3 S&H, 4 Noise | ✓ |
 | 0x66 | Glide: 0 Off, 1 Glide(Time), 3 Gliss(Time); others unconfirmed | ✓ |
 | 0x68 | Glide Time 0–127 | ✓ |
 | 0x6A | Glide Curve, 64 = Linear (84 = Log 20) | ✓ |
 | 0x6C | Glide Legato 0/1 | ✓ |
-| 0x6E | Bit Depth (0 Off, 1 16, 2 12, 3 10, 4 9, 5 8 … 11 2) | ✓ |
+| 0x6E | Bit Depth ([ENUMS](ENUMS.md#bit-depth)) | ✓ |
 | 0x70 | Snap 0/1, on by default | ✓ |
 | 0x72 | Analog Feel 0–127 | ✓ |
 | 0x74 | Panner Mode 0 Sequential (default), 1 Reset | ✓ |
 | 0x76 | Random Phase 0/1 | ✓ |
 | 0x78 | Key Lock 1–12 = C … B | ✓ |
-| 0x7A | Scale: 0 Custom, 1 Chromatic, then the manual's preset scales (7 = Lydian), then the microtunings (39 = Micro #1) | ✓ |
+| 0x7A | Scale: 0 Custom, 1 Chromatic, 2–38 the manual's preset scales (7 = Lydian), 39–70 the 32 microtunings Micro #1–#32 (39 checked; the rest follow the backup's 32 tables) | ✓ |
 | 0x7C | Sustain Pedal 0 Sustain, 1 Sostenuto, 2 Mod Only | ✓ |
 | 0x7E–0x8D | always zero | |
 | 0x8E | 16 × VoiceMod offsets, one per voice (128 = 0) | ✓ |
@@ -272,14 +274,14 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9C6 | division ([ENUMS](ENUMS.md#arp-divisions)) | ✓ |
 | 0x9C8 | swing 50–75 % | ✓ |
 | 0x9CA | gate 5–150 % | ✓ |
-| 0x9CC | octave mode | ✓ |
+| 0x9CC | octave mode ([ENUMS](ENUMS.md#arp-octave-modes)) | ✓ |
 | 0x9CE | octave range 1–6 | ✓ |
 | 0x9D0 | mode ([ENUMS](ENUMS.md#arp-modes)) | ✓ |
 | 0x9D2 | length (0 Default, 1–32) | ✓ |
 | 0x9D4 | Tap Rhythm 0/1 | ✓ |
-| 0x9D6 | phrase | ✓ |
-| 0x9D8 | ratchet | ✓ |
-| 0x9DA | chance % | ✓ |
+| 0x9D6 | phrase 1–128 (1 = first phrase; range from the corpus maximum) | ✓ (range ~) |
+| 0x9D8 | ratchet 0–100 % (0–96 seen) | ✓ (range ~) |
+| 0x9DA | chance 0–100 % (0–73 seen) | ✓ (range ~) |
 | 0x9DC | Step Offset −64…+64 | ✓ |
 | 0x9DE | Entropy Shuffle: 0 Off, then V1.01–1.20 … V4.01–4.20 (1–80), V5.01–5.05 … V8.01–8.05 (81–100); V2.03 = 23 | ✓ |
 | 0x9E0 / 0x9E2 | Arp On / Latch | ✓ |

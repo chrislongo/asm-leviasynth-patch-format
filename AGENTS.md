@@ -20,7 +20,8 @@ A brief for an AI agent (or a person) building a tool from these docs: a viewer,
 - **Use the published display tables** for times and FX values (hydrasynth-editor `DISPLAY_TABLES`, MIT, or Edisyn, Apache-2.0). Keep their licence notice with any copy, and don't retype them by hand.
 - **Lists that differ from the manual:** delay types and reverb types are stored in a different order from the manual's (see ENUMS.md).
 - **Oscillator blocks start at 0x0AE with Mode first**, and the algorithm mode sits at 0x42E. Older copies of these notes had the blocks at 0x0B0.
-- **Check Speed Mode before converting times:** Fast uses the Hydrasynth tables, Slow uses the lists in VALUES.md.
+- **Check Speed Mode before converting times:** Fast uses the Hydrasynth tables, Slow uses the lists in VALUES.md. The polarity differs: envelopes store 0 = Fast, LFOs store 0 = Slow.
+- **Ranges in FORMAT.md are displayed values.** A field shown 0–128 is stored 0–1024 (÷ 8); ±64 and ±128 are stored 0–1024 with 512 = 0 (÷ 8 and ÷ 4). See FORMAT.md, Conventions.
 - **BPM-synced values have their own words** (envelope w9–w13, oscillator w27–w31, LFO w11–w13). When BPM Sync is on, read those; the time and rate words keep their unsynced values.
 - **Sequencer tracks** (FORMAT.md §12.1): skip a track whose +4 flag is 0 even if its step 1 holds a note; walk step blocks and elements by their own size words, and treat elements of 42 bytes and up as lanes, not notes.
 - **Multi banks use 28-byte index entries**, not 12, and backups are ZIPs with every entry stored: read the local headers and you have the banks (FORMAT.md §13–§14).
