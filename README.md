@@ -53,6 +53,20 @@ The fixed 5120-byte patch body is decoded except for a few words that stay at th
 
 [METHOD.md](METHOD.md#open-items) lists the test patch that would settle each open item.
 
+## Help wanted
+
+Everything here was worked out on one **Leviasynth Desktop**, so some parts of the format can't be checked on it, and a few need more test patches than one person has made. If you can help with any of these, open an issue with the findings template: the test patch recipe, the stored values (or the exported bank) and what the screen showed. [METHOD.md](METHOD.md) describes how.
+
+| Area | What's missing | Who can help | What would settle it |
+|---|---|---|---|
+| **Ribbon** (keyboard Leviasynth) | The Desktop has no ribbon, so nothing about its settings has been seen in a file. The ribbon appears as mod sources (Ribbon Abs, Abs+, Rel), envelope triggers (Ribbon On, Release) and a Multi routing option, but its own page (mode, range, hold, glide …) has no known home. The unknown words 0x53E–0x56D and 0x9E6–0x9EE are candidates. | Owners of the keyboard Leviasynth | A patch from INIT with each ribbon setting at a distinct value, plus the screen values. Over MIDI, the NRPN numbers the ribbon settings send |
+| **Sequencer** (§12.1) | The track settings (Gate, MultiTrig, Drift, Probability, Deviation, Rate, Length, Mode, Swing, Step Offset, Transpose), the per-step settings, the lanes that hold recorded aftertouch or pitch bend, the Macro track record (0x1E) and the 0x00 record. None of these send NRPN, so they need saved patches. | Anyone | Small patches from INIT, each with one recorded note and one setting changed to a distinct value; one with recorded aftertouch or pitch bend; one with macro motion |
+| **Multi Edit** (§13) | The Multi settings are placed from the manual and need checking on the synth; the 13 routing words at 0x5E–0x76 aren't decoded. | Anyone | Two Multis from INIT with every Multi Edit setting at a distinct value: one in KeySplit mode, one in Dual mode with Velocity Split |
+| **Backups** (§14) | The microtuning tables and the user arp phrase file. | Anyone | A backup made after creating one custom tuning (distinct cent offsets) and one user phrase (a recognisable note pattern) |
+| **Unknown words** | 0x53E–0x56D and 0x9E6–0x9EE stay at their defaults in nearly every patch. 0x9E8 is 2 in every patch of one sound designer's bank, so some setting writes it. | Anyone, keyboard owners especially | A patch where any of these words differs from INIT, with what was changed |
+| **Other firmware and models** | Everything was checked on firmware 1.2.x. The build stamp (0x00) varies on older factory patches. | Owners of other firmware versions or the keyboard model | INIT saved on your firmware; any field that reads differently from these docs |
+| **Slow envelope Delay above raw 90** | Five points are known (VALUES.md); the steps between them aren't. MIDI can only set Delay up to 63. | Anyone | Delay set by hand at raw values between 91 and 126 in Slow mode, with the screen values |
+
 ## Things worth knowing
 
 Findings that are easy to get wrong:
