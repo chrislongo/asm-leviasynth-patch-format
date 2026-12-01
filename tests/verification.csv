@@ -1,0 +1,79 @@
+function,raw,expected,tolerance,source
+level,560,70.0,0.001,K5 drive 70.0
+bipolar64,592,10.0,0.001,T09 Velocity +10; VCA Vel>ENV 60.0
+bipolar64,992,60.0,0.001,T09 Velocity +10; VCA Vel>ENV 60.0
+feedback_pct,939,83.4,0.05,Osc 2 feedback 83.4 %
+ratio,0,0.25,0.001,T07 ratios
+ratio,13,0.5,0.001,T07 ratios
+ratio,17,1.0,0.001,T07 ratios
+ratio,27,1.5,0.001,T07 ratios
+ratio,33,2.0,0.001,T07 ratios
+ratio,48,3.0,0.001,T07 ratios
+ratio,118,7.0,0.001,T07 ratios
+ratio,1024,64.0,0.001,T07 ratios
+keyscale_pct,614,60.0,0.1,K1 keyscale 60 %, 40 %
+keyscale_pct,410,40.0,0.1,K1 keyscale 60 %, 40 %
+curve,44,-20,0,K1 keyscale curves; env velocity curve +20
+curve,94,30,0,K1 keyscale curves; env velocity curve +20
+curve,84,20,0,K1 keyscale curves; env velocity curve +20
+carrier_detune,73,9,0,T12 Carrier Detune 9 cent
+filter_keytrack_pct,768,100.0,0.001,filter keytrack default 100 %
+filter_keytrack_pct,512,0.0,0.001,filter keytrack default 100 %
+tempo,1200,120.0,0.001,INIT tempo
+morph_position,220,2.5,0.005,K1 morph position 2.50
+lfo_sync_slow_bars,0,272,0,K4 Slow synced rates 272' ... 176'
+lfo_sync_slow_bars,1,256,0,K4 Slow synced rates 272' ... 176'
+lfo_sync_slow_bars,2,240,0,K4 Slow synced rates 272' ... 176'
+lfo_sync_slow_bars,3,224,0,K4 Slow synced rates 272' ... 176'
+lfo_sync_slow_bars,4,208,0,K4 Slow synced rates 272' ... 176'
+lfo_sync_slow_bars,5,192,0,K4 Slow synced rates 272' ... 176'
+lfo_sync_slow_bars,6,176,0,K4 Slow synced rates 272' ... 176'
+lfo_rate_slow_hz,72,0.72,0.005,L1 and NRPN readings, Slow
+lfo_rate_slow_hz,86,0.86,0.005,L1 and NRPN readings, Slow
+lfo_rate_slow_hz,100,1.0,0.005,L1 and NRPN readings, Slow
+lfo_rate_slow_hz,292,2.92,0.005,L1 and NRPN readings, Slow
+lfo_rate_slow_hz,400,5.0,0.005,L1 and NRPN readings, Slow
+lfo_rate_slow_hz,423,5.46,0.005,L1 and NRPN readings, Slow
+lfo_rate_slow_hz,512,7.24,0.005,L1 and NRPN readings, Slow
+lfo_rate_slow_hz,550,8.0,0.005,L1 and NRPN readings, Slow
+lfo_rate_slow_hz,699,12.0,0.005,L1 and NRPN readings, Slow
+lfo_rate_slow_hz,849,18.0,0.005,L1 and NRPN readings, Slow
+lfo_rate_slow_hz,1024,25.0,0.005,L1 and NRPN readings, Slow
+lfo_rate_fast_hz,0,5,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,50,6,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,100,7,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,125,7.5,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,150,8,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,170,9,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,190,10,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,230,12,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,250,13,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,270,15,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,295,17.5,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,320,20,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,370,25,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,420,30,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,440,33.2,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,450,35.2,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,474,40,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,574,60,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,674,80,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,774,100,0.005,L2, K5, K7 Fast readings
+lfo_rate_fast_hz,1024,150,0.005,L2, K5, K7 Fast readings
+vibrato_rate_hz,0,0.1,0.005,K7 vibrato readings
+vibrato_rate_hz,10,0.2,0.005,K7 vibrato readings
+vibrato_rate_hz,20,0.3,0.005,K7 vibrato readings
+vibrato_rate_hz,30,0.5,0.005,K7 vibrato readings
+vibrato_rate_hz,50,0.9,0.005,K7 vibrato readings
+vibrato_rate_hz,63,1.4,0.005,K7 vibrato readings
+vibrato_rate_hz,70,1.75,0.005,K7 vibrato readings
+vibrato_rate_hz,75,2,0.005,K7 vibrato readings
+vibrato_rate_hz,80,2.5,0.005,K7 vibrato readings
+vibrato_rate_hz,90,3.5,0.005,K7 vibrato readings
+vibrato_rate_hz,100,4.6,0.005,K7 vibrato readings
+vibrato_rate_hz,102,5,0.005,K7 vibrato readings
+vibrato_rate_hz,127,10,0.005,K7 vibrato readings
+entropy,23,203,0,K6 V2.03 = 23; version*100 + variant
+entropy,81,501,0,K6 V2.03 = 23; version*100 + variant
+entropy,100,805,0,K6 V2.03 = 23; version*100 + variant
+entropy,0,0,0,K6 V2.03 = 23; version*100 + variant

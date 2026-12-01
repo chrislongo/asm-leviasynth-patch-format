@@ -1,0 +1,47 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: C99, C11
+        run: |
+          for std in c99 c11; do
+            ${{ matrix.cc }} -std=$std -Wall -Wextra -Werror -Iinclude tests/check.c -o check -lm
+            ./check tests/verification.csv
+          done
+      - name: C++11, C++17
+        run: |
+          CXX=${{ matrix.cc == 'gcc' && 'g++' || 'clang++' }}
+          for std in c++11 c++17; do
+            $CXX -std=$std -Wall -Wextra -Werror -Iinclude -x c++ tests/check.c -o check -lm
+            ./check tests/verification.csv
+          done
+
+  msvc:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: C11 and C++
+        shell: cmd
+        run: |
+          cl /nologo /std:c11 /W3 /WX /D_CRT_SECURE_NO_WARNINGS /Iinclude /TC tests\check.c /Fe:check_c.exe || exit /b 1
+          check_c.exe tests\verification.csv || exit /b 1
+          cl /nologo /std:c++17 /W3 /WX /D_CRT_SECURE_NO_WARNINGS /EHsc /Iinclude /TP tests\check.c /Fe:check_cpp.exe || exit /b 1
+          check_cpp.exe tests\verification.csv || exit /b 1
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/check_links.py

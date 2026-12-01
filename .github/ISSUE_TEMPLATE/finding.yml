@@ -1,0 +1,42 @@
+name: Finding or correction
+description: Report a decoded field, a correction, or a screen reading that contradicts the docs.
+labels: [finding]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please describe how you know, so anyone can check it the same way (see METHOD.md).
+        Don't attach factory banks or other people's patches; a patch you made from INIT is fine.
+        Nothing taken from ASM Manager, the firmware or other ASM software, please.
+  - type: input
+    id: field
+    attributes:
+      label: Field or offset
+      placeholder: "e.g. 0x9E8, osc w45, FX +14"
+    validations:
+      required: true
+  - type: textarea
+    id: recipe
+    attributes:
+      label: Test patch recipe
+      description: Start from INIT. What did you change, to which values?
+    validations:
+      required: true
+  - type: textarea
+    id: stored
+    attributes:
+      label: Stored value(s)
+      description: The word(s) in the saved file, raw, and how you read them (diff against INIT, a tool...).
+    validations:
+      required: true
+  - type: textarea
+    id: screen
+    attributes:
+      label: What the synth's screen showed
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware and model
+      placeholder: "e.g. Leviasynth Desktop, 1.2.1"

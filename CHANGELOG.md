@@ -1,0 +1,38 @@
+# Changelog
+
+Changes that matter to tool authors: moved or renamed fields, reversed meanings, and header API changes.
+New decodings are listed briefly. Dates are when the change was published.
+
+## v0.1.0 (2026-11-30)
+
+First tagged release. Everything below was published before tagging.
+
+### Breaking: if you used an earlier copy
+
+- **Oscillator blocks start at 0x0AE, not 0x0B0** (2026-11-28). Each block begins with its Mode word, and 0x42E is the algorithm mode. Older copies put each Mode at the end of the previous block.
+- **Keyscale Scale: 1024 (100 %) means no scaling, 0 % is the strongest** (2026-11-28). Earlier copies gave only the range, which reads naturally the wrong way round.
+- **Sequencer chunk (§12):** the "record types 0x10, 0x12, 0x16, 0x1A, 0x2A, 0x30" in early notes were sizes and tags of elements inside a track, not record types. The records are 0x00, 0x1A (×2 tracks) and 0x1E (2026-11-29).
+- **0x9F4 is the Chord button, and Clock Lock is 0x9E4** (2026-11-29). 0x9F4 was earlier "Chord button or Clock Lock".
+- **Unsynced vibrato rate (0x5E) is not Hydrasynth table t44.** It has its own curve, 0.10–10.00 Hz (2026-11-29).
+- **LFO fade-in is 100 ms per step, not table t16.** `LEVIA_TABLE_LFO_FADE` was removed (2026-11-30).
+- **FX +14 is the Compressor Sidechain**, no longer "unknown"; the header field `unknown` became `sidechain` (2026-11-30).
+
+### Header API (2026-11-30)
+
+- Renamed: `levia_lfo_rate_fast()` → `levia_lfo_rate_fast_hz()`, `levia_vibrato_rate()` → `levia_vibrato_rate_hz()`; both take `int16_t`.
+- Renamed: `levia_osc.unknown49` → `unknown50` (it is word 50); `levia_patch.chord_flag` → `chord_button`; `unknown9e4[6]` → `arp_clock_lock` + `unknown9e6[5]`.
+- Added: sequencer structs (`levia_seq_track`, `levia_seq_step`, `levia_seq_note`), `levia_fx_sidechain`, `levia_read_u32le()` / `levia_read_i16le()`, `levia_morph_position()`, `levia_delay_sync_index()`, `levia_entropy()`, `levia_multi_level_db()`, `levia_pm_index_vintage()`, the Slow envelope time lists, and more compile-time offset checks.
+- The headers are MIT-licensed (include/LICENSE); the Markdown docs stay CC BY 4.0.
+
+### Decoded
+
+- Voice pages, effects, envelopes, LFOs, BPM-synced words, arp and chord, macros and mod matrix (K1–K6, T-series).
+- Multi banks (§13) and backups (§14).
+- Sequencer tracks: steps, notes, velocities, chords (§12.1).
+- Oscillator envelope switches, velocity curve, Vel>ENV, stage loop, trigger sources; ENV Delay/Hold tables; shared Slow lists; exact Fast LFO and vibrato rate curves (K7, over NRPN).
+- Measured oscillator behaviour: loudness, FM depth (normal and Vintage Digital), feedback, velocity, keyscale, decay curves.
+
+### Added
+
+- `tests/verification.csv`: stored value → screen pairs for the value helpers, run by `tests/check.c`.
+- CI: the headers compile with gcc, clang and MSVC in C and C++, the vectors pass, and every Markdown link and anchor resolves.
