@@ -226,7 +226,7 @@ A bank written from the factory INIT patch, loaded on the synth and read page by
 | Scale (0x7A) | 38, 40, 45, 50, 55, 60, 65, 70 | Hirajoshi, Micro#2, Micro#7, Micro#12, Diaphonic 12 tone, Hexany 1 3 5 9, Just Major C, W.Carlos Harmonic |
 | Mod destinations | 143–145, 227–236, 269–321, CC 322, 323, 385, 449 | VCA Level, VCA Initial Level, LFO 3 Amt; the Voice, Macro, Algorithm, Arp, Seq Track 1/2, Seq Macro Track and CV lists exactly as in ENUMS.md; CC 000, 001, 063, 127 |
 | Flanger: Rate, Depth, Offset, Feedback, Mono/Stereo | 200, 400, 90, 40, 0 / 333, 600, 270, 100, 1 | 0.27 Hz, 50.0, −90°, −24, Mono / 0.44 Hz, 75.0, 90°, 36, Stereo |
-| Rotary: Woofer Rate, Horn Rate, Woofer Depth, Horn Depth, Low/High | 200, 400, 30, 50, 40 / 700, 900, 90, 110, 100 | 0.27 Hz, 0.62 Hz, 30, 60 (?), −24 / 2.40 Hz, 5.00 Hz, 90, 110, 36 |
+| Rotary: Woofer Rate, Horn Rate, Woofer Depth, Horn Depth, Low/High | 200, 400, 30, 50, 40 / 700, 900, 90, 110, 100 | 0.27 Hz, 0.62 Hz, 30, 50, −24 / 2.40 Hz, 5.00 Hz, 90, 110, 36 |
 | Phaser: Rate, Feedback, Depth, Phase, Offset | 200, 300, 30, 50, 90 / 600, 800, 90, 110, 270 | 0.27 Hz, −26.5, 30, 50, −90° / 1.60 Hz, 36, 90, 110, 90° |
 | Lo-Fi: Cutoff, Resonance, Filter Type, Output, Sampling | 300, 200, 2, 70, 4 / 800, 700, 4, 90, 12 | 1450 Hz, 3.2, Radio, 6 dB, 11025 Hz / 8400 Hz, 8.5, Clean, 26 dB, 3675 Hz |
 | Tremolo: Rate, Depth, LFO Shape, Phase, Pitch Mod | 200, 400, 0, 90, 30 / 600, 800, 1, 270, 90 | 0.27 Hz, 50.0, Sine, −90°, 30 / 1.60 Hz, 100.0, Square, 90°, 90 |
@@ -234,7 +234,7 @@ A bank written from the factory INIT patch, loaded on the synth and read page by
 | Compressor: Ratio, Threshold, Attack, Release, Output, Sidechain | 100, 300, 20, 50, 100, 1 / 600, 800, 200, 400, 400, 4 | 2.0:1, −45.2 dB, 20 ms, 50 ms, 100, BPM Duck / 11.8:1, −14.0 dB, 200 ms, 400 ms, 400, Mod In 2 |
 | Distort: Drive, Tone, Asym, Curve, Output | 300, 200, 30, 50, 200 / 800, 700, 90, 110, 500 | 37.5, −39.0, 30, 50, −16 dB / 100, 23.5, 90, 110, 14.0 dB |
 
-Pre-FX / Post-FX values are separated by "/". Every FX value matches the VALUES.md formula or hydrasynth-editor table for its knob; the one exception, Rotary Horn Depth 50 → 60, is likely a misreading and is being rechecked.
+Pre-FX / Post-FX values are separated by "/". Every FX value matches the VALUES.md formula or hydrasynth-editor table for its knob.
 
 ## Algorithm
 
