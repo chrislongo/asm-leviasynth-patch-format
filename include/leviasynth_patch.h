@@ -44,6 +44,8 @@ typedef struct {
     uint32_t data_offset;    /* 0x19 = 0x1D + 12 * n */
     /* 0x1D: levia_bank_entry entries[n], then patch data */
 } levia_bank_header;
+/* patch_count and data_offset sit at odd offsets (0x15, 0x19). On strict-alignment targets
+   don't take pointers to them; read them with levia_read_u32le() instead. */
 
 typedef struct {
     uint32_t slot;           /* position in this file (single exports: 0); the patch keeps its own location */
@@ -106,7 +108,7 @@ typedef struct {
     int16_t velocity_to_env;  /* w44 +-64, 512 = 0 */
     int16_t stage_loop;       /* w45 LEVIA_STAGELOOP_*, INIT 3 */
     int16_t trigger[4];       /* w46-w49 LEVIA_TRIG_* */
-    int16_t unknown49;        /* w50 always 0 */
+    int16_t unknown50;        /* w50 always 0 */
     int16_t keyscale_break;   /* w51 MIDI note, 60 = C4 */
     int16_t keyscale_lower;   /* w52 0-1024 = 0-100%; 1024 (INIT) = no scaling, 0 = most */
     int16_t keyscale_lcurve;  /* w53 64 = Linear */
@@ -157,7 +159,7 @@ LEVIA_STATIC_ASSERT(sizeof(levia_env) == 58, "envelope block size");
 
 typedef struct {
     int16_t wave;             /* w0  LEVIA_LFOWAVE_* */
-    int16_t rate;             /* w1  Slow: levia_lfo_rate_slow_hz(), Fast: levia_lfo_rate_fast() */
+    int16_t rate;             /* w1  Slow: levia_lfo_rate_slow_hz(), Fast: levia_lfo_rate_fast_hz() */
     int16_t bpm_sync;         /* w2  0/1 */
     int16_t trig_sync;        /* w3  0 Poly, 1 Single, 2 Off */
     int16_t speed_mode;       /* w4  0 Slow, 1 Fast */
@@ -229,7 +231,7 @@ typedef struct {
     char     category[20];     /* 0x02C text, e.g. "Pad" */
     uint8_t  unknown40;        /* 0x040 */
     uint8_t  colour;           /* 0x041 1-32 (INIT 16) */
-    char     tag[4];           /* 0x042 "FM" */
+    char     tag[4];           /* 0x042 "FM\0\0" (the Multi header keeps only 2 bytes: its settings start at 0x44) */
 
     /* Voice pages */
     int16_t  polyphony;        /* 0x046 LEVIA_POLY_* */
@@ -244,7 +246,7 @@ typedef struct {
     int16_t  osc_pan;          /* 0x058 0 Carrier Only, 1 Mod Only, 2 Both */
     int16_t  carrier_detune;   /* 0x05A cents + 64 */
     int16_t  vibrato_amount;   /* 0x05C x10 (0-120 = 0.0-12.0) */
-    int16_t  vibrato_rate;     /* 0x05E unsynced, 0-127: levia_vibrato_rate() */
+    int16_t  vibrato_rate;     /* 0x05E unsynced, 0-127: levia_vibrato_rate_hz() */
     int16_t  vibrato_rate_sync;/* 0x060 1/4, 1/8, 1/16 ... */
     int16_t  vibrato_bpm;      /* 0x062 0/1 */
     int16_t  vibrato_wave;     /* 0x064 0 Sine, 1 Triangle, 2 Square, 3 S&H, 4 Noise */
@@ -437,7 +439,7 @@ typedef struct {
     char     category[20];     /* 0x2C */
     uint8_t  unknown40;        /* 0x40 */
     uint8_t  colour;           /* 0x41 */
-    char     tag[2];           /* 0x42 "FM" */
+    char     tag[2];           /* 0x42 "FM" (the patch header has 4 bytes here; Multi settings start at 0x44) */
     int16_t  keysplit_mode;    /* 0x44 0 Dual, 1 KeySplit (inferred from the manual) */
     int16_t  velocity_split;   /* 0x46 0/1 (inferred) */
     int16_t  lower_max_vel;    /* 0x48 (inferred) */
@@ -498,6 +500,14 @@ LEVIA_CHECK(macro_dest, 0xB58);
 LEVIA_CHECK(macro_button, 0xBD8);
 LEVIA_CHECK(macro_knob, 0xC58);
 LEVIA_CHECK(macro_name, 0xC78);
+LEVIA_CHECK(vintage_digital, 0x054);
+LEVIA_CHECK(af_pre_drive, 0x4DE);
+LEVIA_CHECK(unknown53e, 0x53E);
+LEVIA_CHECK(arp_clock_lock, 0x9E4);
+LEVIA_CHECK(unknown9e6, 0x9E6);
+LEVIA_CHECK(chord_button, 0x9F4);
+LEVIA_CHECK(macro_button_on, 0xC68);
+LEVIA_CHECK(constantcca, 0xCCA);
 LEVIA_CHECK(reserved, 0xCD2);
 LEVIA_STATIC_ASSERT(sizeof(levia_patch) == LEVIA_PATCH_BODY_SIZE, "patch body size");
 #undef LEVIA_CHECK

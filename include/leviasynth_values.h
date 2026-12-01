@@ -43,7 +43,7 @@ enum {
     LEVIA_TABLE_COMP_THRESH  = 38,
     LEVIA_TABLE_PRE_DELAY    = 39, /* reverb pre-delay, 0.5 - 250 ms */
     LEVIA_TABLE_REVERB_TIME  = 40  /* 120 ms - 90 s, Freeze */
-    /* The unsynced vibrato rate is not t44: see levia_vibrato_rate(). */
+    /* The unsynced vibrato rate is not t44: see levia_vibrato_rate_hz(). */
 };
 
 /* 0-1024 -> 0.0-128.0 (levels, cutoff, sustain, feedback amounts...) */
@@ -125,7 +125,7 @@ static inline double levia_lfo_rate_slow_hz(int16_t raw)
 }
 
 /* Voice vibrato rate, unsynced (0x5E), Hz: five straight stretches, exact at 13 points read. */
-static inline double levia_vibrato_rate(int raw)
+static inline double levia_vibrato_rate_hz(int16_t raw)
 {
     if (raw <= 20) return 0.10 + 0.01 * raw;
     if (raw <= 55) return 0.30 + 0.02 * (raw - 20);
@@ -135,13 +135,51 @@ static inline double levia_vibrato_rate(int raw)
 }
 
 /* LFO rate in Fast mode, Hz: four straight stretches, exact at every point read. */
-static inline double levia_lfo_rate_fast(int raw)
+static inline double levia_lfo_rate_fast_hz(int16_t raw)
 {
     if (raw <= 150) return 5.0 + 0.02 * raw;
     if (raw <= 250) return 8.0 + 0.05 * (raw - 150);
     if (raw <= 428) return 13.0 + 0.1 * (raw - 250);
     return 30.8 + 0.2 * (raw - 428);
 }
+
+/* Little-endian reads for the unaligned u32s of the bank header (0x15, 0x19) and any
+   field read straight from a byte buffer. */
+static inline uint32_t levia_read_u32le(const uint8_t *p)
+{
+    return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
+}
+static inline int16_t levia_read_i16le(const uint8_t *p) { return (int16_t)(p[0] | p[1] << 8); }
+
+/* Algorithm morph position (0x432): 0-1024 -> 1.00-8.00 */
+static inline double levia_morph_position(int16_t raw) { return 1.0 + raw / 1024.0 * 7.0; }
+
+/* Delay synced division (0x51A, 0-20): index into display table t10 */
+static inline int levia_delay_sync_index(int16_t raw) { return raw + 1; }
+
+/* Arp Entropy Shuffle (0x9DE): 0 Off; 1-80 = V1.01-V4.20 (20 per version);
+   81-100 = V5.01-V8.05 (5 per version). Returns 0 for Off, else sets *version and *variant. */
+static inline int levia_entropy(int16_t raw, int *version, int *variant)
+{
+    if (raw <= 0) return 0;
+    if (raw <= 80) { *version = 1 + (raw - 1) / 20; *variant = 1 + (raw - 1) % 20; return 1; }
+    *version = 5 + (raw - 81) / 5; *variant = 1 + (raw - 81) % 5; return 1;
+}
+
+/* Multi part level (Multi header 0x4C / 0x4E), dB: -36.0 ... +12.0, 360 = 0 dB (inferred) */
+static inline double levia_multi_level_db(int16_t raw) { return (raw - 360) / 10.0; }
+
+/*
+ * Envelope times in Slow mode (Speed Mode = Slow), read off the screen at these points only.
+ * Index by step = raw >> 3 (Attack, Hold, Decay, Release) or by raw (Delay, 0-127).
+ * Between points the values are unknown; interpolating on a log scale gets close.
+ */
+static const int    levia_slow_attack_step[] = { 1, 10, 35, 45, 55, 72, 84, 90, 113, 121, 128 };
+static const double levia_slow_attack_s[]    = { 0.1, 1.0, 5.0, 10, 20, 60, 120, 150, 300, 460, 600 };
+static const int    levia_slow_decay_step[]  = { 5, 6, 25, 45, 65, 78, 98, 113, 128 };
+static const double levia_slow_decay_s[]     = { 0.5, 0.6, 3.0, 10, 40, 100, 300, 600, 900 };
+static const int    levia_slow_delay_raw[]   = { 33, 66, 90, 100, 108, 113, 121, 127 };
+static const double levia_slow_delay_s[]     = { 0.104, 1.02, 5.12, 10.0, 20.0, 30.0, 46.0, 60.0 };
 
 /*
  * Measured from recordings (VALUES.md, "Oscillator behaviour"): phase-mod depth in radians

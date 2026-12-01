@@ -129,7 +129,6 @@ typedef enum {
     LEVIA_OSCMODE_PD_SAW_PULSE = 6,
 } levia_osc_mode;
 
-/* levia_osc.pitch_mode */
 /* levia_patch.algorithm_mode */
 typedef enum {
     LEVIA_ALGOMODE_SINGLE = 0,
@@ -137,6 +136,7 @@ typedef enum {
     LEVIA_ALGOMODE_CUSTOM = 2,
 } levia_algorithm_mode;
 
+/* levia_osc.pitch_mode */
 typedef enum {
     LEVIA_PITCH_SEMITONE = 0,
     LEVIA_PITCH_RATIO = 1,
