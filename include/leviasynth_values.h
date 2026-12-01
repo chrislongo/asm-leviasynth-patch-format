@@ -28,7 +28,7 @@ enum {
     LEVIA_TABLE_DECAY        = 11, /* env decay and release, Fast: 0 ms - 60 s */
     LEVIA_TABLE_CURVE        = 12, /* decay/release curve, Log -64 .. Exp 64 */
     LEVIA_TABLE_ENV_DELAY    = 13, /* env and LFO delay, 0-127 -> 0 ms - 32 s */
-    LEVIA_TABLE_LFO_FADE     = 16, /* LFO fade-in, 0-127 */
+    /* LFO fade-in is NOT t16: it is 100 ms per step (raw * 100 ms). */
     LEVIA_TABLE_LFO_SYNC     = 18, /* BPM-synced LFO rate: 64, 32 ... 1/64 T (0-26) */
     LEVIA_TABLE_FX_RATE      = 28, /* chorus/flanger/phaser/tremolo/rotary rate, Hz */
     LEVIA_TABLE_LOFI_CUTOFF  = 29,

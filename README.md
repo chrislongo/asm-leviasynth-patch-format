@@ -24,7 +24,7 @@ This repository holds **documentation only**: no tools, no patches, and nothing 
 
 ## Status
 
-The fixed 5120-byte patch body is decoded except for a few words that stay at their defaults in nearly every patch: 0x53E–0x56D and 0x9E6–0x9EE. Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, which are inferred. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
+The fixed 5120-byte patch body is decoded except for a few words that stay at their defaults in nearly every patch: 0x53E–0x56D and 0x9E6–0x9EE. Nearly every other body field is confirmed on the hardware. The exceptions are marked ~ or ? where they appear: the build stamp and the `"FM"` tag (inferred), Glide codes 2 and 4 (not yet read), the Slow LFO rate between raw 550 and 699, the FX knob meanings for types other than Chorus, and a few mod destinations. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)
@@ -36,7 +36,8 @@ The fixed 5120-byte patch body is decoded except for a few words that stay at th
 | Oscillators (mode, wave, pitch, levels, envelope, keyscale, solo/mute) | ✓ |
 | Algorithm: mode (Single/Morph/Custom), number, morph list and position, custom routing grid | ✓ |
 | Digital and analog filters, VCA | ✓ |
-| Effects: Pre-FX, Delay, Reverb, Post-FX, all parameters | ✓ |
+| Effects: Pre-FX, Delay, Reverb, Post-FX layout, types, Compressor sidechain | ✓ |
+| FX knob meanings per type | ✓ Chorus and Phaser rate; ~ the rest (Hydrasynth layout) |
 | Envelopes 1–5 and the oscillator envelopes, Fast and Slow time lists, BPM-synced segments | ✓ |
 | LFOs 1–5, step values, Slow and Fast rates, delay, BPM-synced rates | ✓ |
 | Voice pages: polyphony, unison, panner, vibrato, glide, bit depth, scale, key lock… | ✓ |
@@ -56,7 +57,7 @@ Findings that are easy to get wrong:
 
 - **Oscillator blocks start at 0x0AE**, with the Mode word first. The word after the last block (0x42E) is the **algorithm mode**. Use that word, not the routing grid, to tell a custom algorithm: the grid can hold leftover cells.
 - **Stored list orders don't always match the manual.** Delay types follow the Hydrasynth's order. Reverb types follow neither: 0 Room, 1 Hall, 2 Plate, 3 Cloud.
-- **BPM-synced values have their own words.** The Hydrasynth reuses the time and rate words when BPM Sync is on; the Leviasynth stores divisions separately (envelope w9–w13, LFO w11), so read those, not the time words.
+- **BPM-synced values have their own words.** The Hydrasynth reuses the time and rate words when BPM Sync is on; the Leviasynth stores divisions separately (envelope w9–w13, oscillator w27–w31, LFO w11–w13), so read those, not the time words.
 - **Fast-mode times use the Hydrasynth tables. Slow mode doesn't**: it has its own round-number lists (100 ms … 600 s). LFO rates and the unsynced vibrato rate have their own curves too.
 - **INIT isn't neutral.** The default curves are Log 32 / Exp 32 rather than linear, Carrier Detune is +10 cents, Vibrato Amount is 2.0, the analog filter's pre-drive is 16.0 (it adds audible intermodulation to rich FM tones), and the digital filter starts as an open high-pass (Morph 128, Cutoff 0).
 - **Keyscale 100 % means no scaling.** It's the INIT value; 0 % is the strongest scaling, not none.

@@ -155,7 +155,7 @@ LEVIA_STATIC_ASSERT(sizeof(levia_env) == 58, "envelope block size");
 
 typedef struct {
     int16_t wave;             /* w0  LEVIA_LFOWAVE_* */
-    int16_t rate;             /* w1  see levia_lfo_rate_slow_hz(); Fast: VALUES.md */
+    int16_t rate;             /* w1  Slow: levia_lfo_rate_slow_hz(), Fast: levia_lfo_rate_fast() */
     int16_t bpm_sync;         /* w2  0/1 */
     int16_t trig_sync;        /* w3  0 Poly, 1 Single, 2 Off */
     int16_t speed_mode;       /* w4  0 Slow, 1 Fast */
@@ -246,7 +246,7 @@ typedef struct {
     int16_t  vibrato_rate_sync;/* 0x060 1/4, 1/8, 1/16 ... */
     int16_t  vibrato_bpm;      /* 0x062 0/1 */
     int16_t  vibrato_wave;     /* 0x064 0 Sine, 1 Triangle, 2 Square, 3 S&H, 4 Noise */
-    int16_t  glide;            /* 0x066 0 Off, 3 Gliss(Time); others unconfirmed */
+    int16_t  glide;            /* 0x066 0 Off, 1 Glide(Time), 3 Gliss(Time); 2 and 4 not yet read */
     int16_t  glide_time;       /* 0x068 0-127 */
     int16_t  glide_curve;      /* 0x06A 64 = Linear */
     int16_t  glide_legato;     /* 0x06C 0/1 */
