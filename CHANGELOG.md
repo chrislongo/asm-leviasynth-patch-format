@@ -5,7 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
-- **Pad page decoded:** 0x9E8 Play Mode, 0x9EA Key, 0x9EC Scale, 0x9EE Offset (a written probe read on the synth). Header: `unknown9e6[5]` became `unknown9e6` plus `pad_play_mode`, `pad_key`, `pad_scale`, `pad_offset`; new `levia_pad_play_mode`.
+- **Pad page decoded:** 0x9E8 Play Mode, 0x9EA Key, 0x9EC Scale, 0x9EE Offset (a written probe read on the synth). Header: `unknown9e6[5]` became `reserved9e6` (0x9E6, always 0) plus `pad_play_mode`, `pad_key`, `pad_scale`, `pad_offset`; new `levia_pad_play_mode`.
 - **0x53E–0x56D placed (inferred):** eight macro name presets, then the ribbon settings, following the Hydrasynth layout. Header: `unknown53e[24]` became `macro_name_preset[8]` and the ribbon fields; new `levia_ribbon_mode`.
 - **Slow envelope lists and the Slow LFO rate are exact formulas now** (stepped over NRPN). Attack/Hold and Decay/Release are straight stretches with round step sizes; Slow Delay is 2 × t13 up to raw 90; the Slow LFO rate runs at 0.02 Hz per step up to raw 648, then 0.04. Header: new `levia_slow_attack_s()` and `levia_slow_decay_s()` replace the point arrays `levia_slow_attack_*` and `levia_slow_decay_*`; `levia_slow_delay_raw/_s` now hold only the five points above raw 90; `levia_lfo_rate_slow_hz()` changed for raw 550–699 (it used to interpolate 8 → 12 Hz straight).
 - **Bit Depth stops at 9 (4 bits).** The list previously ran to 11 (2 bits); codes 10 and 11 show 4 bits.

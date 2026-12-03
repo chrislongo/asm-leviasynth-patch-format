@@ -346,7 +346,7 @@ typedef struct {
     int16_t  arp_on;           /* 0x9E0 0/1 */
     int16_t  arp_latch;        /* 0x9E2 0/1 */
     int16_t  arp_clock_lock;   /* 0x9E4 0/1, INIT 1 */
-    int16_t  unknown9e6;       /* 0x9E6 always 0 */
+    int16_t  reserved9e6;      /* 0x9E6 always 0; copy as read */
     int16_t  pad_play_mode;    /* 0x9E8 LEVIA_PADMODE_* */
     int16_t  pad_key;          /* 0x9EA 0 = C .. 11 = B */
     int16_t  pad_scale;        /* 0x9EC scale code - 2 (no Custom, Chromatic); INIT 15 = Dorian */
@@ -522,7 +522,7 @@ LEVIA_CHECK(macro_name_preset, 0x53E);
 LEVIA_CHECK(ribbon_mode, 0x54E);
 LEVIA_CHECK(ribbon_scale_note, 0x560);
 LEVIA_CHECK(arp_clock_lock, 0x9E4);
-LEVIA_CHECK(unknown9e6, 0x9E6);
+LEVIA_CHECK(reserved9e6, 0x9E6);
 LEVIA_CHECK(pad_play_mode, 0x9E8);
 LEVIA_CHECK(pad_offset, 0x9EE);
 LEVIA_CHECK(chord_button, 0x9F4);

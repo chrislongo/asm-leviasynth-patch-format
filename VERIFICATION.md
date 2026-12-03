@@ -236,7 +236,7 @@ A bank written from the factory INIT patch with only 0x9E6–0x9EE changed, read
 | Probe A | 3, 5, 7, 11, −9 | Scale Only, G, WholeTn, −9 |
 | Probe B | 1, 4, 9, 13, −3 | Scale Only, A, HalfDim, −3 |
 
-The Play Mode list on screen is Chromatic Piano, Chromatic Scale, Scale Only, so Probe B's 0x9E6 = 1 would have shown Chromatic Scale if 0x9E6 were Play Mode; 0x9E8's 4 and 5 are past the end of the list and show its last entry. There is one Pad page.
+The Play Mode list on screen is Chromatic Piano, Chromatic Scale, Scale Only, so Probe B's 0x9E6 = 1 would have shown Chromatic Scale if 0x9E6 were Play Mode; 0x9E8's 4 and 5 are past the end of the list and show its last entry. There is one Pad page. A patch saved with the pads switched to Step Seq Track 1 is identical to INIT apart from the tempo, extension chunk included: the pad mode isn't saved, and 0x9E6 stays 0.
 
 ## Read-off bank (RO)
 

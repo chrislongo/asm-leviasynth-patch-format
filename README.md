@@ -26,7 +26,7 @@ It's a clean-room effort: everything comes from patches saved on the synth, read
 
 ## Status
 
-The fixed 5120-byte patch body is decoded except for one word, 0x9E6, which is 0 in every patch seen. Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, the full ranges of three arp settings, and the macro name presets and ribbon settings at 0x53E–0x56D, which are inferred from the Hydrasynth layout. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
+The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 in every patch seen). Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, the full ranges of three arp settings, and the macro name presets and ribbon settings at 0x53E–0x56D, which are inferred from the Hydrasynth layout. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)
@@ -64,7 +64,7 @@ Everything here was worked out on one **Leviasynth Desktop**, so some parts of t
 | **Sequencer** (§12.1) | The track settings (Gate, MultiTrig, Drift, Probability, Deviation, Rate, Length, Mode, Swing, Step Offset, Transpose), the per-step settings, the lanes that hold recorded aftertouch or pitch bend, the Macro track record (0x1E) and the 0x00 record. None of these send NRPN, so they need saved patches. | Anyone | Small patches from INIT, each with one recorded note and one setting changed to a distinct value; one with recorded aftertouch or pitch bend; one with macro motion |
 | **Multi Edit** (§13) | The Multi settings are placed from the manual and need checking on the synth; the 13 routing words at 0x5E–0x76 aren't decoded. | Anyone | Two Multis from INIT with every Multi Edit setting at a distinct value: one in KeySplit mode, one in Dual mode with Velocity Split |
 | **Backups** (§14) | The microtuning tables and the user arp phrase file. | Anyone | A backup made after creating one custom tuning (distinct cent offsets) and one user phrase (a recognisable note pattern) |
-| **Unknown word** | 0x9E6 is 0 in every patch seen; a probe set to 1 and 3 changed nothing on the Pad page next to it. | Anyone, keyboard owners especially | A patch where 0x9E6 isn't 0, with what was changed |
+| **Reserved word** | 0x9E6 is 0 in every patch seen and nothing found writes it. A keyboard Leviasynth may use it. | Keyboard owners especially | A patch where 0x9E6 isn't 0, with what was changed |
 | **Other firmware and models** | Everything was checked on firmware 1.2.x. The build stamp (0x00) varies on older factory patches. | Owners of other firmware versions or the keyboard model | INIT saved on your firmware; any field that reads differently from these docs |
 | **Slow envelope Delay above raw 90** | Five points are known (VALUES.md); the steps between them aren't. MIDI can only set Delay up to 63. | Anyone | Delay set by hand at raw values between 91 and 126 in Slow mode, with the screen values |
 

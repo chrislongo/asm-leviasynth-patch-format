@@ -96,7 +96,7 @@ The README's [Help wanted](README.md#help-wanted) section lists these for contri
 
 | Open | Test patch that would settle it |
 |---|---|
-| Unknown word: 0x9E6 | Always 0; a written probe at 1 and 3 showed nothing on the Pad page. Next: the same probe, checked on the other pages (sequencer, MIDI, keyboard-model pages) |
+| 0x9E6, now marked reserved | Always 0; a written probe at 1 and 3 showed nothing, and the pad Play / Step Seq button isn't saved. Only a patch where it isn't 0 would reopen it |
 | Sequencer step settings (§12.1 `?` fields), lanes, the 0x00 and Macro (0x1E) records | Single-step patches that each change one step setting (gate, probability, ratchet…), one with recorded aftertouch or pitch bend, one with a recorded macro |
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
 | Multi Edit settings (§13: ~ fields and the 0/1/2 routing words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |
