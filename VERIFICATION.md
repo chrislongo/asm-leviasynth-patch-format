@@ -226,6 +226,18 @@ From INIT, values sent over NRPN with the LFOs or envelopes in Slow mode, read o
 | Slow Hold step 28, Slow Release step 85 | | 3.6 s, 170 s (the Attack and Decay lists) |
 | Slow Delay, raw | 1, 10, 25, 50 | 2, 20, 60, 320 ms (2 × t13) |
 
+## Pad page (probe bank)
+
+A bank written from the factory INIT patch with only 0x9E6–0x9EE changed, read on the Pad page.
+
+| Patch | 0x9E6, 0x9E8, 0x9EA, 0x9EC, 0x9EE | Play Mode, Pad Key, Pad Scale, Pad Offset |
+|---|---|---|
+| INIT | 0, 0, 0, 15, 0 | Chromatic Piano, C, Dorian, 0 |
+| Probe A | 3, 5, 7, 11, −9 | Scale Only, G, WholeTn, −9 |
+| Probe B | 1, 4, 9, 13, −3 | Scale Only, A, HalfDim, −3 |
+
+The Play Mode list on screen is Chromatic Piano, Chromatic Scale, Scale Only, so Probe B's 0x9E6 = 1 would have shown Chromatic Scale if 0x9E6 were Play Mode; 0x9E8's 4 and 5 are past the end of the list and show its last entry. There is one Pad page.
+
 ## Read-off bank (RO)
 
 A bank written from the factory INIT patch, loaded on the synth and read page by page (no settings made by hand).

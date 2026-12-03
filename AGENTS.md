@@ -43,7 +43,7 @@ For tools that draw envelopes, meter depth or convert voices, match what the syn
 
 - **Keep factory banks and other people's patch packs out of your repository**: they're other people's sound content.
 - Ask the user for their own banks, or have them save a few patches from INIT. Each pair in VERIFICATION.md gives the stored value and the expected screen value, so tests can build a patch body in memory: start from zeros, set the word, check the decoded output.
-- **To create patches, start from an INIT patch** the user saved on their synth, not from zeros. Several words have non-zero defaults that are easy to miss (the ribbon block at 0x550–0x55E, 0x9EC, 0xCCA), and INIT isn't neutral (curves 96, Carrier Detune +10 cents, Vibrato 2.0, pre-drive 16.0, the digital filter an open high-pass).
+- **To create patches, start from an INIT patch** the user saved on their synth, not from zeros. Several words have non-zero defaults that are easy to miss (the ribbon block at 0x550–0x55E, Pad Scale at 0x9EC = 15, 0xCCA), and INIT isn't neutral (curves 96, Carrier Detune +10 cents, Vibrato 2.0, pre-drive 16.0, the digital filter an open high-pass).
 
 ## Working method
 

@@ -117,6 +117,9 @@ Pre/Post-FX ✓ · 0 Bypass · 1 Chorus · 2 Flanger · 3 Rotary · 4 Phaser · 
 ## FX sidechain
 Pre/Post-FX +14 (Compressor only) ✓ (all but 0 checked) · 0 Off · 1 BPM Duck · 2 Tap · 3 Mod In 1 · 4 Mod In 2 (Hydrasynth list)
 
+## Pad play mode
+0x9E8 ✓ (all three read) · 0 Chromatic Piano · 1 Chromatic Scale · 2 Scale Only. Higher codes show Scale Only
+
 ## Ribbon mode
 0x54E ~ (Hydrasynth list; keyboard model only) · 0 Pitch Bend · 1 Theremin · 2 Mod Only
 

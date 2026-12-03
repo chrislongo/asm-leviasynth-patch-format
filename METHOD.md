@@ -86,6 +86,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | U1 | From INIT over NRPN: Pre/Post-FX Sidechain, unused arp settings | FX +14 = Compressor Sidechain |
 | NRPN steps | Over NRPN from INIT: LFO 1–5 Slow rates stepped through raw 560–690; ENV 1–4 Slow Attack, Decay, Hold, Release and Delay at unread steps | the Slow LFO curve, both Slow time lists, Slow Delay = 2 × t13 |
 | RO | A written read-off bank: 26 patches from INIT with unread codes, 70 mod destinations and every FX type at two values each, read off the screen | Glide, Bit Depth and synced vibrato lists, scales 38–70, mod destinations 143–145 and 227–449, all FX knob meanings |
+| Probe 9E6 | Two INIT patches written with only 0x9E6–0x9EE changed, read on the Pad page | Pad Play Mode, Key, Scale and Offset at 0x9E8–0x9EE |
 | SQ1–SQ4 | Step-recorded single note, three steps, Track 2 note, chord | the sequencer track layout (§12.1) |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
 
@@ -95,7 +96,7 @@ The README's [Help wanted](README.md#help-wanted) section lists these for contri
 
 | Open | Test patch that would settle it |
 |---|---|
-| Unknown words: 0x9E6–0x9EE | Not reachable over NRPN: the aftertouch, MPE and control-input pages are global (they send nothing), the arp's settings all map to known words, and the sequencer track settings send nothing. Next: saved test patches that change sequencer track settings, in case these words belong to them. Lead: 0x9E8 is 2 in every patch of one sound designer's bank (0 in INIT and almost everywhere else), so it's a setting they changed |
+| Unknown word: 0x9E6 | Always 0; a written probe at 1 and 3 showed nothing on the Pad page. Next: the same probe, checked on the other pages (sequencer, MIDI, keyboard-model pages) |
 | Sequencer step settings (§12.1 `?` fields), lanes, the 0x00 and Macro (0x1E) records | Single-step patches that each change one step setting (gate, probability, ratchet…), one with recorded aftertouch or pitch bend, one with a recorded macro |
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
 | Multi Edit settings (§13: ~ fields and the 0/1/2 routing words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |

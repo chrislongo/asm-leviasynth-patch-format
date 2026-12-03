@@ -284,7 +284,7 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 
 ---
 
-## 9. Arpeggiator and tempo (0x9C4–0x9EF)
+## 9. Arpeggiator, tempo and pads (0x9C4–0x9EF)
 
 | Offset | Field | |
 |---|---|---|
@@ -304,7 +304,11 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9DE | Entropy Shuffle: 0 Off, then V1.01–1.20 … V4.01–4.20 (1–80), V5.01–5.05 … V8.01–8.05 (81–100); V2.03 = 23 | ✓ |
 | 0x9E0 / 0x9E2 | Arp On / Latch | ✓ |
 | 0x9E4 | Arp Clock Lock 0/1 (INIT 1 = On) | ✓ |
-| 0x9E6–0x9EE | unknown (INIT 0, 0, 0, 15, 0). 0x9E8 is 2 in 68 patches (one user bank throughout), 0 elsewhere | ? |
+| 0x9E6 | unknown: 0 in every patch seen, and nothing on the Pad page changes with it | ? |
+| 0x9E8 | Pad Play Mode 0 Chromatic Piano, 1 Chromatic Scale, 2 Scale Only ([ENUMS](ENUMS.md#pad-play-mode)) | ✓ |
+| 0x9EA | Pad Key 0 = C … 11 = B | ✓ |
+| 0x9EC | Pad Scale: the Scale list (0x7A) without Custom and Chromatic, so code + 2 is the 0x7A code (INIT 15 = Dorian, 11 = Whole Tone, 13 = Half Diminished) | ✓ |
+| 0x9EE | Pad Offset, shown as stored (INIT 0; −10 and −5 in two factory drum kits) | ✓ |
 
 When the synth runs on its global tempo, the screen shows that tempo rather than the patch's, and saving stores the tempo the synth was running at (a test patch saved at a global 129.7 BPM stored 1297).
 
