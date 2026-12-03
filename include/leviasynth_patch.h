@@ -311,7 +311,18 @@ typedef struct {
     levia_delay  delay;        /* 0x50E */
     levia_reverb reverb;       /* 0x51E */
     levia_fx     post_fx;      /* 0x52C */
-    int16_t  unknown53e[24];   /* 0x53E */
+    /* Macro name presets and ribbon (inferred from the Hydrasynth layout and the corpus) */
+    int16_t  macro_name_preset[8]; /* 0x53E index into the preset macro name list, 0 = typed name */
+    int16_t  ribbon_mode;      /* 0x54E LEVIA_RIBBON_* (keyboard model) */
+    int16_t  theremin_keyspan; /* 0x550 INIT 1 */
+    int16_t  theremin_octave;  /* 0x552 INIT 4 (likely +4 offset) */
+    int16_t  ribbon_mod_hold;  /* 0x554 0/1 */
+    int16_t  theremin_quantize;/* 0x556 */
+    int16_t  theremin_glide;   /* 0x558 */
+    int16_t  theremin_wheel_volume; /* 0x55A INIT 1 */
+    int16_t  ribbon_scale_key; /* 0x55C 1-12 = C..B */
+    int16_t  ribbon_scale;     /* 0x55E as scale, INIT 1 = Chromatic */
+    int16_t  ribbon_scale_note[7]; /* 0x560 notes 2-8, 0 = Off */
 
     /* 7-8. Envelopes and LFOs */
     levia_env env[5];          /* 0x56E ENV 1 -> D.Filter, 2 -> A.Filter, 3 -> VCA */
@@ -503,7 +514,9 @@ LEVIA_CHECK(macro_knob, 0xC58);
 LEVIA_CHECK(macro_name, 0xC78);
 LEVIA_CHECK(vintage_digital, 0x054);
 LEVIA_CHECK(af_pre_drive, 0x4DE);
-LEVIA_CHECK(unknown53e, 0x53E);
+LEVIA_CHECK(macro_name_preset, 0x53E);
+LEVIA_CHECK(ribbon_mode, 0x54E);
+LEVIA_CHECK(ribbon_scale_note, 0x560);
 LEVIA_CHECK(arp_clock_lock, 0x9E4);
 LEVIA_CHECK(unknown9e6, 0x9E6);
 LEVIA_CHECK(chord_button, 0x9F4);

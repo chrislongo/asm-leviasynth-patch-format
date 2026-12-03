@@ -212,7 +212,25 @@ The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14;
 
 The delay and reverb field orders match the Hydrasynth's, not the knob order in the manual.
 
-0x53E–0x56D is unknown. 0x53E–0x54C hold 8 words of 0–124 (zero in 96–98 % of patches) and 0x54E a 0/2 flag; 0x550–0x56D are near-constant (`1 4 0 0 0 1 1 1 0 …`) with 0x554 0/1 and 0x558 0/28 the only words that vary. Copy them as read.
+### Macro name presets and ribbon (0x53E–0x56D) ~
+
+Not read off a screen yet. The placement follows the Hydrasynth's patch layout, which has the same two blocks right after Post-FX, and the values across about 4,700 patches fit it. The Desktop has no ribbon, so the ribbon words stay at their defaults in patches made on one; see the README's [Help wanted](README.md#help-wanted).
+
+| Offset | Field | |
+|---|---|---|
+| 0x53E | 8 × macro name preset: index into the synth's list of preset macro names, 0 = a typed name. The values sort the names alphabetically (3 = 4th, 10 = Attack, 23 = Chorus, 32 = Delay, 94 = Reverb, 124 = Wow; [ENUMS](ENUMS.md#macro-name-presets)) | ~ |
+| 0x54E | Ribbon Mode 0 Pitch Bend, 1 Theremin, 2 Mod Only ([ENUMS](ENUMS.md#ribbon-mode)). 2 in 39 patches, and 27 of those use Ribbon Abs as a mod source, against 6 of the other 4,691 | ~ |
+| 0x550 | Theremin Keyspan (INIT 1) | ~ |
+| 0x552 | Theremin Octave Shift (INIT 4, likely 0 with a +4 offset) | ~ |
+| 0x554 | Ribbon Mod Hold 0/1 (1 in most Mod Only patches) | ~ |
+| 0x556 | Theremin Quantize (INIT 0) | ~ |
+| 0x558 | Theremin Glide (INIT 0; 28 in a patch named "Fake Theremin") | ~ |
+| 0x55A | Theremin Wheel Volume (INIT 1) | ~ |
+| 0x55C | Ribbon Scale Key Lock 1–12 = C … B (INIT 1) | ~ |
+| 0x55E | Ribbon Scale, as 0x7A (INIT 1 = Chromatic) | ~ |
+| 0x560 | 7 × Ribbon Scale Note 2–8 (0 = Off) | ~ |
+
+Copy these as read unless you know what a keyboard Leviasynth stores.
 
 ---
 

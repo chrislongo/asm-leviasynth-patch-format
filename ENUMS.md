@@ -117,6 +117,12 @@ Pre/Post-FX ✓ · 0 Bypass · 1 Chorus · 2 Flanger · 3 Rotary · 4 Phaser · 
 ## FX sidechain
 Pre/Post-FX +14 (Compressor only) ✓ (all but 0 checked) · 0 Off · 1 BPM Duck · 2 Tap · 3 Mod In 1 · 4 Mod In 2 (Hydrasynth list)
 
+## Ribbon mode
+0x54E ~ (Hydrasynth list; keyboard model only) · 0 Pitch Bend · 1 Theremin · 2 Mod Only
+
+## Macro name presets
+0x53E + 2·*m* ~ · 0 = typed name; otherwise an index into the synth's preset name list, which runs alphabetically. Pairs seen in patches (the stored name can be edited after picking, so a few values carry two names): 3 4th · 10 Attack · 19 Brighten · 21 Chance · 23 Chorus · 24 Compress · 26 Crystal · 27 Cutoff · 30 Darken · 31 Decay · 32 Delay · 34 Distort · 35 Drive · 36 Dry/Wet · 37 ENV Amt · 40 EQ - Mid · 42 Feedback · 43 Filter · 44 Flanger · 48 GateTime · 49 Glide · 58 LFO Amt · 70 Noise · 75 Overdriv · 76 Pan · 77 Phase · 81 Pitch · 89 Ratchet · 91 Release · 93 Reso · 94 Reverb · 95 Rotary · 108 Sub · 111 Thicken · 113 Time · 124 Wow
+
 ## Delay types
 ✓ **Hydrasynth order, not the manual's** · 0 Basic Mono · 1 Basic Stereo · 2 Pan Delay · 3 LRC Delay · 4 Reverse
 

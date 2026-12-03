@@ -220,6 +220,13 @@ typedef enum {
     LEVIA_SIDECHAIN_MOD_IN_2 = 4,
 } levia_fx_sidechain;
 
+/* levia_patch.ribbon_mode (inferred: Hydrasynth list; keyboard model only) */
+typedef enum {
+    LEVIA_RIBBON_PITCH_BEND = 0,
+    LEVIA_RIBBON_THEREMIN = 1,
+    LEVIA_RIBBON_MOD_ONLY = 2,
+} levia_ribbon_mode;
+
 /* levia_delay.type: Hydrasynth order, not the manual's */
 typedef enum {
     LEVIA_DELAY_BASIC_MONO = 0,
