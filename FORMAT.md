@@ -279,8 +279,8 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9D0 | mode ([ENUMS](ENUMS.md#arp-modes)) | ✓ |
 | 0x9D2 | length (0 Default, 1–32) | ✓ |
 | 0x9D4 | Tap Rhythm 0/1 | ✓ |
-| 0x9D6 | phrase 1–128 (1 = first phrase; range from the corpus maximum) | ✓ (range ~) |
-| 0x9D8 | ratchet 0–100 % (0–96 seen) | ✓ (range ~) |
+| 0x9D6 | phrase, shown as stored (1–128; range from the corpus maximum) | ✓ (range ~) |
+| 0x9D8 | ratchet, shown as stored (0–96 seen) | ✓ (range ~) |
 | 0x9DA | chance 0–100 % (0–73 seen) | ✓ (range ~) |
 | 0x9DC | Step Offset −64…+64 | ✓ |
 | 0x9DE | Entropy Shuffle: 0 Off, then V1.01–1.20 … V4.01–4.20 (1–80), V5.01–5.05 … V8.01–8.05 (81–100); V2.03 = 23 | ✓ |

@@ -5,7 +5,6 @@
  * which codes were read off the synth. Out-of-range codes do occur in real patches;
  * always bounds-check.
  *
- * Not affiliated with or endorsed by Ashun Sound Machines (ASM).
  * Part of https://github.com/chrislongo/asm-leviasynth-patch-format.
  * Licence: MIT (include/LICENSE). The Markdown documentation is CC BY 4.0.
  * SPDX-License-Identifier: MIT

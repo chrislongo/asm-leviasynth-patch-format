@@ -9,7 +9,6 @@
  * Edisyn (Apache-2.0, ASMHydrasynth.java), and keep their licence notice.
  * The LEVIA_TABLE_* numbers are hydrasynth-editor's DISPLAY_TABLES indices.
  *
- * Not affiliated with or endorsed by Ashun Sound Machines (ASM).
  * Part of https://github.com/chrislongo/asm-leviasynth-patch-format.
  * Licence: MIT (include/LICENSE). The Markdown documentation is CC BY 4.0.
  * SPDX-License-Identifier: MIT
@@ -29,7 +28,7 @@ enum {
     LEVIA_TABLE_SYNC         = 10, /* BPM-synced env segment, 0-27 */
     LEVIA_TABLE_DECAY        = 11, /* env decay and release, Fast: 0 ms - 60 s */
     LEVIA_TABLE_CURVE        = 12, /* decay/release curve, Log -64 .. Exp 64 */
-    LEVIA_TABLE_ENV_DELAY    = 13, /* env and LFO delay, 0-127 -> 0 ms - 32 s */
+    LEVIA_TABLE_ENV_DELAY    = 13, /* env and LFO delay (Fast), 0-127 -> 0 ms - 32 s; Slow env delay is 2x */
     /* LFO fade-in is NOT t16: it is 100 ms per step (raw * 100 ms). */
     LEVIA_TABLE_LFO_SYNC     = 18, /* BPM-synced LFO rate: 64, 32 ... 1/64 T (0-26) */
     LEVIA_TABLE_FX_RATE      = 28, /* chorus/flanger/phaser/tremolo/rotary rate, Hz */

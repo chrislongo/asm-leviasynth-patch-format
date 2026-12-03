@@ -2,24 +2,18 @@
 
 How this documentation was made, and how to extend it the same way.
 
-## Ground rules
+## Clean room
 
-The ASM Leviasynth's software licence (owner's manual, page 2) forbids reverse engineering, disassembling or decompiling **ASM's software**, and it names the Leviasynth firmware as part of that software. Everything here comes from sources outside it.
+Everything here comes from the synth itself and from public sources:
 
-**In bounds**
-- Patch files you saved yourself, with the synth or with ASM Manager's normal save/export.
-- Comparing those files: which bytes change when one knob changes.
-- Reading values off the synth's own screen.
-- The synth's own MIDI parameter messages (NRPN), sent and received over its normal MIDI port.
-- The published owner's manual (for parameter names, ranges and lists).
-- Openly licensed work on the Hydrasynth (Edisyn, hydrasynth-editor), which shares many tables.
+- patch files saved on the synth and exported the normal way, and the differences between them;
+- values read off the synth's screen;
+- the synth's MIDI parameter messages (NRPN), sent and received over its MIDI port;
+- recordings of its audio output;
+- the owner's manual, for parameter names, ranges and list orders;
+- the openly licensed Hydrasynth projects (Edisyn, hydrasynth-editor), which share many tables.
 
-**Out of bounds**
-- Disassembling, decompiling, debugging or monitoring ASM Manager, the firmware, or anything else ASM ships.
-- Decrypting the firmware. The firmware pack is encrypted; leave it that way.
-- Publishing ASM's factory banks, or other people's patch packs, in this repository.
-
-If a finding can't be reached the in-bounds way, it stays open.
+ASM's own software and firmware weren't examined, and factory banks aren't published here. A field that can't be settled this way stays open.
 
 ## The loop
 

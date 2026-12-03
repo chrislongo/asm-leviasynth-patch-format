@@ -4,9 +4,9 @@
 
 Documentation of the **ASM Leviasynth** (Ashun Sound Machines) patch files: single banks (`.Leviasynth`), Multi banks (`.Leviasynthmulti`) and backups (`.Leviasynthbackup`), written so that people, and coding agents, can build their own ASM Leviasynth viewers, librarians, editors and converters.
 
-This repository holds **documentation**: no tools, no patches, and nothing taken from ASM's software or firmware. The C headers in [`include/`](include) are documentation too, the same layout in a form a compiler can check. The only code is a small check in [`tests/`](tests) that runs the documented screen readings through the headers. The documentation came from saving patches on the synth, comparing the files, reading values off the synth's own screen, and the synth's own MIDI parameter messages (NRPN). [METHOD.md](METHOD.md) describes the process, so anyone can check a claim or extend it the same way.
+It's a clean-room effort: everything comes from patches saved on the synth, readings off its screen and its MIDI parameter messages (NRPN), with the owner's manual and the open Hydrasynth projects for names and tables. [METHOD.md](METHOD.md) describes how, so anyone can check a claim or extend it the same way. The C headers in [`include/`](include) are the same layout in a form a compiler can check, and [`tests/`](tests) runs the documented screen readings through them.
 
-> Not affiliated with or endorsed by Ashun Sound Machines (ASM). ASM, Leviasynth and Hydrasynth are ASM's trademarks.
+> ASM, Leviasynth and Hydrasynth are trademarks of Ashun Sound Machines. This is an independent project.
 
 ## What's here
 
@@ -16,7 +16,7 @@ This repository holds **documentation**: no tools, no patches, and nothing taken
 | [VALUES.md](VALUES.md) | How stored numbers become what the screen shows: scalings, display tables, measured curves |
 | [ENUMS.md](ENUMS.md) | Lists: waveforms, oscillator modes, filter and FX types, mod sources and destinations, … |
 | [VERIFICATION.md](VERIFICATION.md) | Every hardware reading the docs rely on: stored value → what the synth showed |
-| [METHOD.md](METHOD.md) | The method, the sources that are in and out of bounds, test-patch recipes |
+| [METHOD.md](METHOD.md) | How the format was worked out, the test patches used, and what's still open |
 | [AGENTS.md](AGENTS.md) | A brief for coding agents building tools from these docs |
 | [include/leviasynth_patch.h](include/leviasynth_patch.h) | The layout as packed C structs (`levia_patch`, `levia_osc`, `levia_env`, `levia_lfo`…), with every block offset checked by `_Static_assert` |
 | [include/leviasynth_enums.h](include/leviasynth_enums.h) | The lists as C enums, plus waveform and scale name tables |
@@ -26,7 +26,7 @@ This repository holds **documentation**: no tools, no patches, and nothing taken
 
 ## Status
 
-The fixed 5120-byte patch body is decoded except for a few words that stay at their defaults in nearly every patch: 0x53E–0x56D and 0x9E6–0x9EE. Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag (inferred). The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
+The fixed 5120-byte patch body is decoded except for a few words that stay at their defaults in nearly every patch: 0x53E–0x56D and 0x9E6–0x9EE. Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag (inferred) and the full ranges of three arp settings. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)
@@ -85,7 +85,7 @@ Findings that are easy to get wrong:
 
 ## The Hydrasynth connection
 
-The ASM Leviasynth shares a lot with its sibling, the ASM Hydrasynth: the same 16-bit little-endian fields, much of the same field order, and the **same value-to-display tables**. Twelve envelope times read off an ASM Leviasynth screen matched the Hydrasynth tables exactly. Those tables are already public:
+The ASM Leviasynth shares a lot with its sibling, the ASM Hydrasynth: the same 16-bit little-endian fields, much of the same field order, and the **same value-to-display tables**. Every time and FX value read off an ASM Leviasynth screen so far matched the Hydrasynth tables exactly. Those tables are already public:
 
 - **Edisyn** ([eclab/edisyn](https://github.com/eclab/edisyn), Apache-2.0) has a Hydrasynth driver and a field-by-field write-up of its patch format (`edisyn/synth/asmhydrasynth/info/SysexPatchFormat.txt`).
 - **hydrasynth-editor** ([privatepublic-de/hydrasynth-editor](https://github.com/privatepublic-de/hydrasynth-editor), MIT) ships the same display tables as data (`src/params/generated.ts`, `DISPLAY_TABLES`).
@@ -105,15 +105,12 @@ Data in these docs comes from:
 | [privatepublic-de/hydrasynth-editor](https://github.com/privatepublic-de/hydrasynth-editor), `src/params/generated.ts` (`DISPLAY_TABLES`, `CHOICE_TABLES`), commit `7b8df27` | Display tables for times and FX values, the Hydrasynth field order (envelopes, LFOs, delay, reverb), and the per-type FX parameter layout | MIT |
 | [eclab/edisyn](https://github.com/eclab/edisyn), `edisyn/synth/asmhydrasynth/` (`ASMHydrasynth.java`, `info/SysexPatchFormat.txt`) | Hydrasynth lists and patch layout, used for cross-checks (delay type order, quantize labels). It's also the original source of hydrasynth-editor's tables | Apache-2.0 |
 
-No data came from ASM Manager, the firmware, or any other ASM software (see [METHOD.md](METHOD.md#ground-rules)). The firmware update file is encrypted, and it stays that way.
-
 ## Contributing
 
 Corrections and new findings are welcome as issues (there's a template for findings) or pull requests. Please:
 
-1. Say how you know: the test patch you made (from INIT, what you changed), the stored value, and what the synth's screen showed.
-2. Don't attach factory banks or other people's patches. Describe the patch instead, or attach one you made from INIT.
-3. Don't contribute anything taken from ASM Manager, the firmware, or other ASM software (see [METHOD.md](METHOD.md#ground-rules)).
+1. Say how you know: the test patch you made (from INIT, what you changed), the stored value, and what the synth's screen showed. Findings should come from the synth itself, as in [METHOD.md](METHOD.md).
+2. Attach patches you made yourself rather than factory banks or other people's packs.
 
 ## License
 

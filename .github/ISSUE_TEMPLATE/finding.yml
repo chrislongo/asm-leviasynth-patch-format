@@ -7,8 +7,7 @@ body:
       value: |
         Thanks! Please describe how you know, so anyone can check it the same way (see METHOD.md).
         The README's "Help wanted" section lists the open areas, such as the ribbon (keyboard model) and the sequencer.
-        Don't attach factory banks or other people's patches; a patch you made from INIT is fine.
-        Nothing taken from ASM Manager, the firmware or other ASM software, please.
+        Attach patches you made yourself (from INIT is ideal) rather than factory banks or other people's packs.
   - type: input
     id: field
     attributes:
