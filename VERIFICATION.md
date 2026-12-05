@@ -238,6 +238,12 @@ A bank written from the factory INIT patch with only 0x9E6–0x9EE changed, read
 
 The Play Mode list on screen is Chromatic Piano, Chromatic Scale, Scale Only, so Probe B's 0x9E6 = 1 would have shown Chromatic Scale if 0x9E6 were Play Mode; 0x9E8's 4 and 5 are past the end of the list and show its last entry. There is one Pad page. A patch saved with the pads switched to Step Seq Track 1 is identical to INIT apart from the tempo, extension chunk included: the pad mode isn't saved, and 0x9E6 stays 0.
 
+## Macro name presets
+
+| Setting | Stored | Screen |
+|---|---|---|
+| Macro 1 Name page: preset "Air"; Macro 2: Custom Name "Foo" | 0x53E = 7, 0x540 = 0; names "Air", "Foo" at 0xC78 | Air, Foo |
+
 ## Read-off bank (RO)
 
 A bank written from the factory INIT patch, loaded on the synth and read page by page (no settings made by hand).

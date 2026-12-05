@@ -88,6 +88,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | RO | A written read-off bank: 26 patches from INIT with unread codes, 70 mod destinations and every FX type at two values each, read off the screen | Glide, Bit Depth and synced vibrato lists, scales 38–70, mod destinations 143–145 and 227–449, all FX knob meanings |
 | Probe 9E6 | Two INIT patches written with only 0x9E6–0x9EE changed, read on the Pad page | Pad Play Mode, Key, Scale and Offset at 0x9E8–0x9EE |
 | SQ5, SQ6 | Track settings on both tracks; four steps with every step setting changed, photographed | the track header and the step block |
+| Macro1 | Macro 1 named from the preset list (Air), Macro 2 typed (Foo) | 0x53E macro name presets |
 | SQ1–SQ4 | Step-recorded single note, three steps, Track 2 note, chord | the sequencer track layout (§12.1) |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
 
@@ -103,7 +104,6 @@ The README's [Help wanted](README.md#help-wanted) section lists these for contri
 | Multi Edit settings (§13: ~ fields and the 0/1/2 routing words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |
 | Slow Delay between raw 91 and 126 (five points read; MIDI can't set it above 63) | A written bank with Delay at those raws in Slow mode, read off the screen |
 | Ribbon settings at 0x54E–0x56C (inferred; keyboard model only, the Desktop has no ribbon) | A keyboard Leviasynth patch from INIT with every ribbon setting at a distinct value |
-| Macro name presets at 0x53E–0x54C (inferred) | A patch with macro names picked from the preset list, saved and read back |
 | Microtuning tables, arp phrases (§14) | A backup after making one custom tuning and one user phrase |
 
 ## Lessons

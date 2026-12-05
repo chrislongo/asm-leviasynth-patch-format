@@ -311,8 +311,8 @@ typedef struct {
     levia_delay  delay;        /* 0x50E */
     levia_reverb reverb;       /* 0x51E */
     levia_fx     post_fx;      /* 0x52C */
-    /* Macro name presets and ribbon (inferred from the Hydrasynth layout and the corpus) */
-    int16_t  macro_name_preset[8]; /* 0x53E index into the preset macro name list, 0 = typed name */
+    /* Macro name presets (checked) and ribbon (inferred from the Hydrasynth layout and the corpus) */
+    int16_t  macro_name_preset[8]; /* 0x53E 0 = Custom Name, n = preset list entry n (7 = Air) */
     int16_t  ribbon_mode;      /* 0x54E LEVIA_RIBBON_* (keyboard model) */
     int16_t  theremin_keyspan; /* 0x550 INIT 1 */
     int16_t  theremin_octave;  /* 0x552 INIT 4 (likely +4 offset) */

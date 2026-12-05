@@ -212,13 +212,13 @@ The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14;
 
 The delay and reverb field orders match the Hydrasynth's, not the knob order in the manual.
 
-### Macro name presets and ribbon (0x53E–0x56D) ~
+### Macro name presets ✓ and ribbon ~ (0x53E–0x56D)
 
-Not read off a screen yet. The placement follows the Hydrasynth's patch layout, which has the same two blocks right after Post-FX, and the values across about 4,700 patches fit it. The Desktop has no ribbon, so the ribbon words stay at their defaults in patches made on one; see the README's [Help wanted](README.md#help-wanted).
+The macro name presets are checked on the synth (below). The ribbon block isn't: the placement follows the Hydrasynth's patch layout, which has the same two blocks right after Post-FX, and the values across about 4,700 patches fit it. The Desktop has no ribbon, so the ribbon words stay at their defaults in patches made on one; see the README's [Help wanted](README.md#help-wanted).
 
 | Offset | Field | |
 |---|---|---|
-| 0x53E | 8 × macro name preset: index into the synth's list of preset macro names, 0 = a typed name. The values sort the names alphabetically (3 = 4th, 10 = Attack, 23 = Chorus, 32 = Delay, 94 = Reverb, 124 = Wow; [ENUMS](ENUMS.md#macro-name-presets)) | ~ |
+| 0x53E | 8 × macro name preset: the macro's Name page: 0 = Custom Name (typed), otherwise the preset name picked from the list, numbered from 1 (1 = 2nd … 3 = 4th, 7 = Air, 10 = Attack, 94 = Reverb, 124 = Wow; [ENUMS](ENUMS.md#macro-name-presets)). The name text at 0xC78 is stored too | ✓ |
 | 0x54E | Ribbon Mode 0 Pitch Bend, 1 Theremin, 2 Mod Only ([ENUMS](ENUMS.md#ribbon-mode)). 2 in 39 patches, and 27 of those use Ribbon Abs as a mod source, against 6 of the other 4,691 | ~ |
 | 0x550 | Theremin Keyspan (INIT 1) | ~ |
 | 0x552 | Theremin Octave Shift (INIT 4, likely 0 with a +4 offset) | ~ |

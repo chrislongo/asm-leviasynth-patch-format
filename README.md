@@ -26,7 +26,7 @@ It's a clean-room effort: everything comes from patches saved on the synth, read
 
 ## Status
 
-The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 in every patch seen). Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, the full ranges of three arp settings, and the macro name presets and ribbon settings at 0x53E–0x56D, which are inferred from the Hydrasynth layout. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
+The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 in every patch seen). Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, the full ranges of three arp settings, and the ribbon settings at 0x54E–0x56C, which are inferred from the Hydrasynth layout. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)
@@ -46,7 +46,7 @@ The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 
 | Arpeggiator (pages 1–2), Clock Lock, tempo, chord mode and Chord button, octave shift, Pad page | ✓ |
 | Writing banks (no checksum; written files load on the synth) | ✓ |
 | Oscillator behaviour: loudness, FM depth (normal and Vintage Digital), feedback, velocity, keyscale, decay-curve shapes (measured from recordings) | ✓ |
-| Mod matrix (32 routes) and macros (8 × 8) | ✓ (macro name presets ~) |
+| Mod matrix (32 routes) and macros (8 × 8), including macro name presets | ✓ |
 | Ribbon controller (keyboard model) | ~ (from the Hydrasynth layout) |
 | Sequencer tracks: track settings, steps and step settings, notes, velocities, chords (extension chunk after byte 5120) | ✓ (track Mode, lanes, Macro track ?) |
 | `.Leviasynthmulti` Multi banks: container, Upper/Lower patches | ✓ (Multi Edit settings ~) |

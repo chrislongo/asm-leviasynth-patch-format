@@ -5,6 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **Macro name presets confirmed** on the synth (0 = Custom Name, 7 = Air); now ✓.
 - **Sequencer track and step settings decoded** (SQ5, SQ6). Correction: the track length is header +2 (and +12), not +20. Header: `levia_seq_track` fields renamed (`rate`, `length`, `transpose`, `swing`, `length2`, `step_offset`, `unknown20`; the old `length` at +20 is now `unknown20`), `levia_seq_step` fields named (`gate`, `multitrig`, `drift`, `probability`, `deviation`, `mute`).
 - **Pad page decoded:** 0x9E8 Play Mode, 0x9EA Key, 0x9EC Scale, 0x9EE Offset (a written probe read on the synth). Header: `unknown9e6[5]` became `reserved9e6` (0x9E6, always 0) plus `pad_play_mode`, `pad_key`, `pad_scale`, `pad_offset`; new `levia_pad_play_mode`.
 - **0x53E–0x56D placed (inferred):** eight macro name presets, then the ribbon settings, following the Hydrasynth layout. Header: `unknown53e[24]` became `macro_name_preset[8]` and the ribbon fields; new `levia_ribbon_mode`.
