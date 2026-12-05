@@ -120,6 +120,9 @@ Pre/Post-FX +14 (Compressor only) ✓ (all but 0 checked) · 0 Off · 1 BPM Duck
 ## Pad play mode
 0x9E8 ✓ (all three read) · 0 Chromatic Piano · 1 Chromatic Scale · 2 Scale Only. Higher codes show Scale Only
 
+## Sequencer track mode
+Track header +10 ✓ (0 and 4 read; the order is the screen's) · 0 Forward · 1 Backward · 2 FW & BW · 3 FW2 & BW2 · 4 ZigZag · 5 Random Once · 6 Random · 7 Random2
+
 ## Ribbon mode
 0x54E ~ (Hydrasynth list; keyboard model only) · 0 Pitch Bend · 1 Theremin · 2 Mod Only
 

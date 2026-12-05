@@ -5,6 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **Sequencer track Mode** decoded at track header +10 (Forward … Random2). Header: `levia_seq_track.unknown10` became `mode`.
 - **Arp ranges confirmed:** Phrase 1–128 (128 = U64), Ratchet 0–127 (a count, not %), Chance 0–100 %.
 - **Macro name presets confirmed** on the synth (0 = Custom Name, 7 = Air); now ✓.
 - **Sequencer track and step settings decoded** (SQ5, SQ6). Correction: the track length is header +2 (and +12), not +20. Header: `levia_seq_track` fields renamed (`rate`, `length`, `transpose`, `swing`, `length2`, `step_offset`, `unknown20`; the old `length` at +20 is now `unknown20`), `levia_seq_step` fields named (`gate`, `multitrig`, `drift`, `probability`, `deviation`, `mute`).

@@ -396,11 +396,11 @@ typedef struct {
     uint16_t recorded;        /* +4  0 = never recorded: ignore any note in its step 1 */
     int16_t  transpose;       /* +6  semitones */
     uint16_t swing;           /* +8  % (default 50) */
-    uint16_t unknown10;       /* +10 always 0 */
+    uint16_t mode;            /* +10 0 Forward, 1 Backward, 2 FW & BW, 3 FW2 & BW2, 4 ZigZag, 5 Random Once, 6 Random, 7 Random2 */
     uint16_t length2;         /* +12 same as length */
     int16_t  step_offset;     /* +14 */
     uint8_t  unknown16[3];    /* +16 always 0 */
-    uint8_t  unknown19;       /* +19 1 by default, 2 or 3 on some factory tracks (Mode?) */
+    uint8_t  unknown19;       /* +19 1 by default, 2 or 3 on some factory tracks */
     uint16_t unknown20;       /* +20 16 on nearly every track; not the length */
 } levia_seq_track;
 

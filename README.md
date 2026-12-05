@@ -48,7 +48,7 @@ The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 
 | Oscillator behaviour: loudness, FM depth (normal and Vintage Digital), feedback, velocity, keyscale, decay-curve shapes (measured from recordings) | ✓ |
 | Mod matrix (32 routes) and macros (8 × 8), including macro name presets | ✓ |
 | Ribbon controller (keyboard model) | ~ (from the Hydrasynth layout) |
-| Sequencer tracks: track settings, steps and step settings, notes, velocities, chords (extension chunk after byte 5120) | ✓ (track Mode, lanes, Macro track ?) |
+| Sequencer tracks: track settings, steps and step settings, notes, velocities, chords (extension chunk after byte 5120) | ✓ (lanes, Macro track ?) |
 | `.Leviasynthmulti` Multi banks: container, Upper/Lower patches | ✓ (Multi Edit settings ~) |
 | `.Leviasynthbackup`: archive layout, banks, Multis | ✓ (microtunings, arp phrases not decoded) |
 
@@ -61,7 +61,7 @@ Everything here was worked out on one **Leviasynth Desktop**, so some parts of t
 | Area | What's missing | Who can help | What would settle it |
 |---|---|---|---|
 | **Ribbon** (keyboard Leviasynth) | The Desktop has no ribbon, so nothing about its settings has been seen in a file. The ribbon settings are placed at 0x54E–0x56C from the Hydrasynth layout and the patches that use the ribbon (FORMAT.md §6), but none has been read off a screen. | Owners of the keyboard Leviasynth | A patch from INIT with each ribbon setting (mode, keyspan, octave, hold, quantize, glide, wheel volume, scale) at a distinct value, plus the screen values |
-| **Sequencer** (§12.1) | Track Rate, Length, Transpose, Swing and Step Offset and every step setting (Gate, MultiTrig, Drift, Probability, E. Deviation, Mute) are decoded. Still open: the track Mode, the lanes that hold recorded aftertouch, pitch bend or mod wheel, the Macro track record (0x1E) and the 0x00 record. | Anyone | One patch with recorded controller moves, one with Macro track settings and recorded macro moves, one with only the track Mode changed |
+| **Sequencer** (§12.1) | Track Rate, Length, Mode, Transpose, Swing and Step Offset and every step setting (Gate, MultiTrig, Drift, Probability, E. Deviation, Mute) are decoded. Still open: track header +19 and +20, the lanes that hold recorded aftertouch, pitch bend or mod wheel, the Macro track record (0x1E) and the 0x00 record. | Anyone | One patch with recorded controller moves, and one with Macro track settings and recorded macro moves |
 | **Multi Edit** (§13) | The Multi settings are placed from the manual and need checking on the synth; the 13 routing words at 0x5E–0x76 aren't decoded. | Anyone | Two Multis from INIT with every Multi Edit setting at a distinct value: one in KeySplit mode, one in Dual mode with Velocity Split |
 | **Backups** (§14) | The microtuning tables and the user arp phrase file. | Anyone | A backup made after creating one custom tuning (distinct cent offsets) and one user phrase (a recognisable note pattern) |
 | **Reserved word** | 0x9E6 is 0 in every patch seen and nothing found writes it. A keyboard Leviasynth may use it. | Keyboard owners especially | A patch where 0x9E6 isn't 0, with what was changed |

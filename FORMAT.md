@@ -385,11 +385,11 @@ Decoded from step-recorded test patches and checked against every factory sequen
 | +4 | 1 once the track has been recorded, 0 if not. An unrecorded track can still hold a stale note in step 1; ignore it | ✓ |
 | +6 | Transpose, signed semitones (default 0) | ✓ |
 | +8 | Swing % (default 50) | ✓ |
-| +10 | 0 in every track seen | |
+| +10 | Mode 0 Forward … 7 Random2 ([ENUMS](ENUMS.md#sequencer-track-mode); default 0) | ✓ |
 | +12 | Length again (same as +2) | ✓ |
 | +14 | Step Offset, signed (default 0) | ✓ |
 | +16–+18 | 0 in every track seen | |
-| +19 | u8: 1 by default, 2 or 3 on some factory tracks; possibly the track Mode | ? |
+| +19 | u8: 1 by default, 2 or 3 on some factory tracks; not the Mode | ? |
 | +20 | 16 on nearly every track (8 seen); not the length | ? |
 
 Then one **step block** per step of the Length.

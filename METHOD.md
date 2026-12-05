@@ -90,6 +90,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | SQ5, SQ6 | Track settings on both tracks; four steps with every step setting changed, photographed | the track header and the step block |
 | Macro1 | Macro 1 named from the preset list (Air), Macro 2 typed (Foo) | 0x53E macro name presets |
 | Arp1 | Phrase (in Phrase mode), Ratchet and Chance at their maximum | the three arp ranges |
+| Mode1 | Track 1 Mode set to ZigZag alone | track Mode at header +10 |
 | SQ1–SQ4 | Step-recorded single note, three steps, Track 2 note, chord | the sequencer track layout (§12.1) |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
 
@@ -100,7 +101,7 @@ The README's [Help wanted](README.md#help-wanted) section lists these for contri
 | Open | Test patch that would settle it |
 |---|---|
 | 0x9E6, now marked reserved | Always 0; a written probe at 1 and 3 showed nothing, and the pad Play / Step Seq button isn't saved. Only a patch where it isn't 0 would reopen it |
-| Sequencer leftovers (§12.1): the track Mode (+19?) and +20, the note element's +10 and flags, the recorded lanes, the 0x00 and Macro (0x1E) records | One patch with recorded pitch bend, aftertouch and mod wheel moves (SQ7), one with Macro track settings and recorded macro moves (SQ8), and one with only the track Mode changed |
+| Sequencer leftovers (§12.1): track header +19 and +20, the note element's +10 and flags, the recorded lanes, the 0x00 and Macro (0x1E) records | One patch with recorded pitch bend, aftertouch and mod wheel moves (SQ7), one with Macro track settings and recorded macro moves (SQ8) |
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
 | Multi Edit settings (§13: ~ fields and the 0/1/2 routing words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |
 | Slow Delay between raw 91 and 126 (five points read; MIDI can't set it above 63) | A written bank with Delay at those raws in Slow mode, read off the screen |
