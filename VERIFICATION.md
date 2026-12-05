@@ -309,6 +309,8 @@ Track and step settings (SQ5, SQ6), set from INIT and photographed:
 | Setting | Stored | Screen |
 |---|---|---|
 | Track 1 / Track 2: Rate, Length, Transpose, Swing, Step Offset (track header +0, +2, +6, +8, +14) | 9, 12, 5, 60, 3 / 10, 8, −4, 55, 0 | 1/8, 12, +5, 60 %, +3 / 1/16, 8, −4, 55 %, 0 |
+
+Length is stored as shown. Track 2 was set to 8 because the Length knob wouldn't select 7; step recording can still produce other lengths (SQ3 stored 9).
 | Steps 1–4 Gate (step +4) | 72, 57, 85, 101 | 72 %, 57 %, 85 %, 101 % |
 | Steps 1–4 MultiTrig (+6) | 5, 9, 3, 9 | 5, 9, 3, 9 |
 | Steps 1–4 Drift (+8) | 30, −45, 27, −40 | 30, −45, 27, −40 |
