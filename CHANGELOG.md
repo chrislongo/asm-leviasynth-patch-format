@@ -5,6 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **Arp ranges confirmed:** Phrase 1–128 (128 = U64), Ratchet 0–127 (a count, not %), Chance 0–100 %.
 - **Macro name presets confirmed** on the synth (0 = Custom Name, 7 = Air); now ✓.
 - **Sequencer track and step settings decoded** (SQ5, SQ6). Correction: the track length is header +2 (and +12), not +20. Header: `levia_seq_track` fields renamed (`rate`, `length`, `transpose`, `swing`, `length2`, `step_offset`, `unknown20`; the old `length` at +20 is now `unknown20`), `levia_seq_step` fields named (`gate`, `multitrig`, `drift`, `probability`, `deviation`, `mute`).
 - **Pad page decoded:** 0x9E8 Play Mode, 0x9EA Key, 0x9EC Scale, 0x9EE Offset (a written probe read on the synth). Header: `unknown9e6[5]` became `reserved9e6` (0x9E6, always 0) plus `pad_play_mode`, `pad_key`, `pad_scale`, `pad_offset`; new `levia_pad_play_mode`.

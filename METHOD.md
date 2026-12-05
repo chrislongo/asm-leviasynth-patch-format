@@ -89,6 +89,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | Probe 9E6 | Two INIT patches written with only 0x9E6–0x9EE changed, read on the Pad page | Pad Play Mode, Key, Scale and Offset at 0x9E8–0x9EE |
 | SQ5, SQ6 | Track settings on both tracks; four steps with every step setting changed, photographed | the track header and the step block |
 | Macro1 | Macro 1 named from the preset list (Air), Macro 2 typed (Foo) | 0x53E macro name presets |
+| Arp1 | Phrase (in Phrase mode), Ratchet and Chance at their maximum | the three arp ranges |
 | SQ1–SQ4 | Step-recorded single note, three steps, Track 2 note, chord | the sequencer track layout (§12.1) |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
 

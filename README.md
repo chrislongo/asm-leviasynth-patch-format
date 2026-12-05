@@ -26,7 +26,7 @@ It's a clean-room effort: everything comes from patches saved on the synth, read
 
 ## Status
 
-The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 in every patch seen). Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, the full ranges of three arp settings, and the ribbon settings at 0x54E–0x56C, which are inferred from the Hydrasynth layout. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
+The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 in every patch seen). Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, and the ribbon settings at 0x54E–0x56C, which are inferred from the Hydrasynth layout. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)

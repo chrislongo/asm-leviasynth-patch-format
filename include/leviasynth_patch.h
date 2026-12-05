@@ -338,9 +338,9 @@ typedef struct {
     int16_t  arp_mode;         /* 0x9D0 LEVIA_ARPMODE_* */
     int16_t  arp_length;       /* 0x9D2 0 Default, 1-32 */
     int16_t  arp_tap_rhythm;   /* 0x9D4 0/1 */
-    int16_t  arp_phrase;       /* 0x9D6 shown as stored, 1-128 (range inferred) */
-    int16_t  arp_ratchet;      /* 0x9D8 shown as stored (0-96 seen; range inferred) */
-    int16_t  arp_chance;       /* 0x9DA 0-100 % (range inferred) */
+    int16_t  arp_phrase;       /* 0x9D6 1-128: factory phrases, then user phrases (128 = U64) */
+    int16_t  arp_ratchet;      /* 0x9D8 0-127, shown as stored */
+    int16_t  arp_chance;       /* 0x9DA 0-100 % */
     int16_t  arp_step_offset;  /* 0x9DC -64..+64 */
     int16_t  arp_entropy;      /* 0x9DE 0 Off, 1-80 V1.01-V4.20 (20 each), 81-100 V5.01-V8.05 (5 each) */
     int16_t  arp_on;           /* 0x9E0 0/1 */

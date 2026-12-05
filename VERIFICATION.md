@@ -238,6 +238,12 @@ A bank written from the factory INIT patch with only 0x9E6–0x9EE changed, read
 
 The Play Mode list on screen is Chromatic Piano, Chromatic Scale, Scale Only, so Probe B's 0x9E6 = 1 would have shown Chromatic Scale if 0x9E6 were Play Mode; 0x9E8's 4 and 5 are past the end of the list and show its last entry. There is one Pad page. A patch saved with the pads switched to Step Seq Track 1 is identical to INIT apart from the tempo, extension chunk included: the pad mode isn't saved, and 0x9E6 stays 0.
 
+## Arp ranges
+
+| Setting | Stored | Screen |
+|---|---|---|
+| Phrase (Mode = Phrase), Ratchet, Chance at their maximum | 128, 127, 100 | U64, 127, 100 % |
+
 ## Macro name presets
 
 | Setting | Stored | Screen |
