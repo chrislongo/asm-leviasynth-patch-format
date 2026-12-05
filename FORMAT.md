@@ -380,25 +380,32 @@ Decoded from step-recorded test patches and checked against every factory sequen
 
 | Offset | Field | |
 |---|---|---|
-| +0 | 10 on nearly every track (9 on a few) | ? |
-| +2 | number of stored step blocks (also at +12) | ✓ |
+| +0 | Rate, the arp Division list ([ENUMS](ENUMS.md#arp-divisions)): 10 = 1/16 (default), 9 = 1/8 | ✓ |
+| +2 | Length in steps; this many step blocks follow (step recording sets it to the last recorded step) | ✓ |
 | +4 | 1 once the track has been recorded, 0 if not. An unrecorded track can still hold a stale note in step 1; ignore it | ✓ |
-| +8 | 50 (54 seen once) | ? |
-| +19 | u8: 1 by default, 2 or 3 on some factory tracks | ? |
-| +20 | track length in steps (16 by default; 8 seen) | ~ |
+| +6 | Transpose, signed semitones (default 0) | ✓ |
+| +8 | Swing % (default 50) | ✓ |
+| +10 | 0 in every track seen | |
+| +12 | Length again (same as +2) | ✓ |
+| +14 | Step Offset, signed (default 0) | ✓ |
+| +16–+18 | 0 in every track seen | |
+| +19 | u8: 1 by default, 2 or 3 on some factory tracks; possibly the track Mode | ? |
+| +20 | 16 on nearly every track (8 seen); not the length | ? |
 
-Then one **step block** per step, up to the last step that holds anything. An empty track stores one block.
+Then one **step block** per step of the Length.
 
-**Step block**
+**Step block**: the step page's values, each stored as shown
 
 | Offset | Field | |
 |---|---|---|
 | +0 | block size in bytes | ✓ |
 | +2 | 18 | |
-| +4 | 50 by default; 16–150 in factory sequences. Likely the step's gate | ? |
-| +6 | 0 or 1 | ? |
-| +10 | 100 | ? |
-| +12 | 0 (28 on some factory steps) | ? |
+| +4 | Gate % (default 50) | ✓ |
+| +6 | MultiTrig (default 0) | ✓ |
+| +8 | Drift, signed (default 0) | ✓ |
+| +10 | Probability % (default 100) | ✓ |
+| +12 | E. Deviation % (default 0) | ✓ |
+| +14 | Mute 0 Play, 1 Mute | ✓ |
 | +16 | element count | ✓ |
 | +18 | elements, each starting with its own u16 size | ✓ |
 

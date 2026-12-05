@@ -304,6 +304,18 @@ Four test patches, each step-recorded from INIT on firmware 1.2.x, then saved an
 | One note on step 1, Track 2 | 2.1: 72 / 83 (Track 1 unrecorded, +4 = 0) |
 | A three-note chord on step 1 | 2.1: 79 / 98, 76 / 100, 72 / 96 |
 
+Track and step settings (SQ5, SQ6), set from INIT and photographed:
+
+| Setting | Stored | Screen |
+|---|---|---|
+| Track 1 / Track 2: Rate, Length, Transpose, Swing, Step Offset (track header +0, +2, +6, +8, +14) | 9, 12, 5, 60, 3 / 10, 8, −4, 55, 0 | 1/8, 12, +5, 60 %, +3 / 1/16, 8, −4, 55 %, 0 |
+| Steps 1–4 Gate (step +4) | 72, 57, 85, 101 | 72 %, 57 %, 85 %, 101 % |
+| Steps 1–4 MultiTrig (+6) | 5, 9, 3, 9 | 5, 9, 3, 9 |
+| Steps 1–4 Drift (+8) | 30, −45, 27, −40 | 30, −45, 27, −40 |
+| Steps 1–4 Probability (+10) | 82, 100, 48, 87 | 82 %, 100 %, 48 %, 87 % |
+| Steps 1–4 E. Deviation (+12) | 18, 28, 46, 60 | 18 %, 28 %, 46 %, 60 % |
+| Steps 1–4 Mute (+14) | 0, 1, 0, 1 | PLAY, MUTE, PLAY, MUTE |
+
 - With the first patch playing, the synth's MIDI output sent note 72 at velocity 74 on its channel: the stored note and velocity are the MIDI values.
 - All 374 tracks in the factory banks and a full backup parse exactly to their ends with the §12.1 layout.
 

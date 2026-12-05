@@ -389,19 +389,19 @@ enum {
     LEVIA_EXT_MACRO    = 0x1E   /* Macro track, undecoded */
 };
 
-/* 12.1 Sequencer track: the payload of a 0x1A record. This header, then one step block
-   per stored step (up to the last step holding anything; an empty track stores one). */
+/* 12.1 Sequencer track: the payload of a 0x1A record. This header, then `length` step blocks. */
 typedef struct {
-    uint16_t unknown0;        /* +0  10 (9 on a few) */
-    uint16_t stored_steps;    /* +2  number of step blocks that follow */
+    uint16_t rate;            /* +0  arp Division list: 10 = 1/16 (default), 9 = 1/8 */
+    uint16_t length;          /* +2  steps; this many step blocks follow */
     uint16_t recorded;        /* +4  0 = never recorded: ignore any note in its step 1 */
-    uint16_t unknown6;
-    uint16_t unknown8;        /* +8  50 */
-    uint16_t unknown10;
-    uint16_t stored_steps2;   /* +12 same as stored_steps */
-    uint8_t  unknown14[5];
-    uint8_t  unknown19;       /* +19 1 by default, 2 or 3 on some factory tracks */
-    uint16_t length;          /* +20 track length in steps, 16 by default */
+    int16_t  transpose;       /* +6  semitones */
+    uint16_t swing;           /* +8  % (default 50) */
+    uint16_t unknown10;       /* +10 always 0 */
+    uint16_t length2;         /* +12 same as length */
+    int16_t  step_offset;     /* +14 */
+    uint8_t  unknown16[3];    /* +16 always 0 */
+    uint8_t  unknown19;       /* +19 1 by default, 2 or 3 on some factory tracks (Mode?) */
+    uint16_t unknown20;       /* +20 16 on nearly every track; not the length */
 } levia_seq_track;
 
 /* Step block: this header, then `count` elements, each starting with its own u16 size.
@@ -410,13 +410,13 @@ typedef struct {
    then n u16 samples). */
 typedef struct {
     uint16_t size;            /* +0  whole block, header included */
-    uint16_t unknown2;        /* +2  18 */
-    uint16_t unknown4;        /* +4  50 by default, 16-150 seen; likely gate */
-    uint16_t unknown6;        /* +6  0/1 */
-    uint16_t unknown8;
-    uint16_t unknown10;       /* +10 100 */
-    uint16_t unknown12;       /* +12 0 (28 seen) */
-    uint16_t unknown14;
+    uint16_t unknown2;        /* +2  always 18 */
+    uint16_t gate;            /* +4  % (default 50) */
+    uint16_t multitrig;       /* +6  (default 0) */
+    int16_t  drift;           /* +8  (default 0) */
+    uint16_t probability;     /* +10 % (default 100) */
+    uint16_t deviation;       /* +12 E. Deviation % (default 0) */
+    uint16_t mute;            /* +14 0 Play, 1 Mute */
     uint16_t count;           /* +16 number of elements */
 } levia_seq_step;
 
