@@ -453,6 +453,23 @@ typedef struct {
     uint8_t  curve_count;     /* +21 n; n poly aftertouch values 0-127 follow at +22, padded to even */
 } levia_seq_note;
 
+/* Macro track (record 0x1E): this header, then `length` step blocks. */
+typedef struct {
+    uint16_t rate;            /* arp Division list, 10 = 1/16 */
+    uint16_t unknown1;        /* 8 */
+    uint16_t length;
+    uint16_t recorded;        /* 1 once recorded */
+    uint16_t sample_hold;     /* 0 Off, 1..32 = 32..1 */
+    uint16_t bit_redux;       /* 0 Off, 1..5 = 24, 16, 8, 4, 2 */
+    uint16_t mode;            /* as the note tracks */
+    uint16_t length2;         /* length again */
+    int16_t  step_offset;
+    uint16_t swing;           /* % */
+    uint16_t scale;           /* %, 100 default */
+    uint8_t  midi_rx, midi_tx;/* 0 Default, else channel */
+    uint16_t local;           /* 0 Off, 1 Global, 2 Upper, 3 Lower */
+} levia_macro_track;
+
 /* Macro track (record 0x1E) step block: u16 size, u16 unknown[3] (8, 8, 8), then 16 lanes.
    An empty lane is 6 bytes (06 00 06 00 E8 03); a lane with data starts with this header
    and is followed by `count` u8 samples 0-200 (100 = no change), padded to an even size. */
@@ -520,6 +537,7 @@ LEVIA_STATIC_ASSERT(sizeof(levia_seq_track) == 22, "seq track header size");
 LEVIA_STATIC_ASSERT(sizeof(levia_seq_step) == 18, "seq step header size");
 LEVIA_STATIC_ASSERT(sizeof(levia_seq_note) == 22, "seq note size");
 LEVIA_STATIC_ASSERT(sizeof(levia_macro_lane) == 16, "macro lane size");
+LEVIA_STATIC_ASSERT(sizeof(levia_macro_track) == 26, "macro track header size");
 LEVIA_STATIC_ASSERT(sizeof(levia_multi_entry) == 28, "multi entry size");
 LEVIA_STATIC_ASSERT(sizeof(levia_multi_header) == 256, "multi header size");
 LEVIA_STATIC_ASSERT(offsetof(levia_multi_header, keysplit_mode) == 0x44, "multi mode offset");

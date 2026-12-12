@@ -100,6 +100,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | Mode1 | Track 1 Mode set to ZigZag alone | track Mode at header +10 |
 | Slow Delay 1–3 | Three patches written over USB, all 13 envelopes in Slow mode with Delay at raw 89–127 | the Slow Delay curve above raw 90 |
 | Seq controllers | Four held notes recorded in real time from the Mac over USB MIDI, each with one controller swept 0 → 127 → 0 in steps of 16: channel aftertouch, pitch bend, mod wheel, poly aftertouch | only poly aftertouch stored, in the note element |
+| Seq macro settings | The same patch with every Macro track setting changed on the synth | record 0x1E header words |
 | Seq macros | Macro 1 turned up, then Macro 2 turned down, recorded in real time on the Macro track | record 0x1E lane layout and samples |
 | Seq+10 | A written 8-step sequence with note +10 at 0, 16 … 108, its MIDI output captured | note +10 = release velocity |
 | SEQ Settings | The written 8-step patch with every SEQ Settings page 1 setting changed (Time Signature 7/8, Overdub, Play Reset LFO, ChordScale Pos, Play Mode, Gate Mode) and Track 2 muted, saved on the synth | record 0x00; mutes aren't saved |
@@ -115,7 +116,7 @@ The README's [Help wanted](README.md#help-wanted) section lists these for contri
 | Open | Test patch that would settle it |
 |---|---|
 | 0x9E6, now marked reserved | Always 0; a written probe at 1 and 3 showed nothing, and the pad Play / Step Seq button isn't saved. Only a patch where it isn't 0 would reopen it |
-| Sequencer leftovers (§12.1): note element +12…+15 and +20, the factory lane elements, the Macro track header (0x1E) | One patch with the Macro track settings at distinct values |
+| Sequencer leftovers (§12.1): note element +12…+15 and +20, the factory lane elements, Macro track w1 and the step block's three words | No test planned yet |
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
 | Ribbon value meanings at 0x54E–0x56C (layout confirmed by the SysEx spec; keyboard model only, the Desktop has no ribbon) | A keyboard Leviasynth patch from INIT with every ribbon setting at a distinct value |
 | Microtuning tables, arp phrases (§14) | A backup after making one custom tuning and one user phrase |

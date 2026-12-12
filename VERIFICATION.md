@@ -338,6 +338,23 @@ Length is stored as shown. Track 2 was set to 8 because the Length knob wouldn't
 - With the first patch playing, the synth's MIDI output sent note 72 at velocity 74 on its channel: the stored note and velocity are the MIDI values.
 - All 374 tracks in the factory banks and a full backup parse exactly to their ends with the §12.1 layout.
 
+## Macro track settings
+
+Read on the synth and compared with the 0x1E header:
+
+| Setting | Shown | Word |
+|---|---|---|
+| Rate | 1/1 | w0 6 |
+| Length | 26 | w2, w7 26 |
+| Mode | Backward | w6 1 |
+| Swing | 55 % | w9 55 |
+| Step Offset | 7 | w8 7 |
+| Scale | 90 % | w10 90 |
+| S&H | 25 | w4 8 |
+| Bit Redux | 24 | w5 1 |
+| MIDI RX / TX | 2 / 1 | w11 0x0102 |
+| Local | Upper | w12 2 (default Global = 1) |
+
 ## Recorded poly aftertouch
 
 A held C5 recorded in real time while poly aftertouch was sent over USB MIDI as 0, 16, 32 … 127 … 16, 0. The note's copy in each step carries the samples that fell in that step:
