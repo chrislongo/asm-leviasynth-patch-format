@@ -472,65 +472,6 @@ Header, 13 u16 words after the record's length and type, checked against the Mac
 | w11 | MIDI: low byte RX, high byte TX; 0 Default, else the channel (RX 2, TX 1 = 0x0102) | ✓ |
 | w12 | Local: 0 Off, 1 Global (default), 2 Upper, 3 Lower | ✓ |
 
-Then one **step block** per step of the Length.
-
-**Step block**: the step page's values, each stored as shown
-
-| Offset | Field | |
-|---|---|---|
-| +0 | block size in bytes | ✓ |
-| +2 | 18 | |
-| +4 | Gate % (default 50) | ✓ |
-| +6 | MultiTrig (default 0) | ✓ |
-| +8 | Drift, signed (default 0) | ✓ |
-| +10 | Probability % (default 100) | ✓ |
-| +12 | E. Deviation % (default 0) | ✓ |
-| +14 | Mute 0 Play, 1 Mute | ✓ |
-| +16 | element count | ✓ |
-| +18 | elements, each starting with its own u16 size | ✓ |
-
-**Note element, 22 bytes** plus a poly aftertouch curve of *n* bytes, padded to an even size
-
-| Offset | Field | |
-|---|---|---|
-| +0 | size | ✓ |
-| +2 | 16 | |
-| +4 | MIDI note number. A step-recorded note sent from the synth came out as this note and velocity | ✓ |
-| +8 | velocity 1–127 | ✓ |
-| +10 | release (note-off) velocity 0–127: the synth sends it with the note-off. 64 on step-recorded notes, 0–108 in factory sequences | ✓ |
-| +12–+14 | u8 flags (step-recorded: 1, 2, 2) | ? |
-| +15 | u8: 1 on most steps of a held note (not a curve flag: curves occur with 0, and 1 occurs without a curve) | ? |
-| +16 | u32 bit mask: which of 32 equal slices of the step hold a pressure sample. Its bit count is *n* | ✓ |
-| +20 | u8: 13 on most steps of a held note, 8–18 otherwise | ? |
-| +21 | u8 count *n* of pressure samples | ✓ |
-| +22 | *n* poly aftertouch values 0–127, as received | ✓ |
-
-A note held across several steps is stored again in every step it sounds; the curve for each step sits in that step's copy. Only **poly** aftertouch is recorded. Channel aftertouch, pitch bend and mod wheel sent to the synth while recording weren't stored anywhere in the patch.
-
-A chord stores one note element per note in the same step block, the last-played note first.
-
-**Lane elements, 42 bytes and up.** Every step block ends with two of them; their type byte at +15 is 2 and 4 (3, 5 and others occur in factory sequences). Bytes +4…+14 hold leftover memory (copies of nearby record bytes), not data. Longer lanes end with u8 0x30, u8 count *n* and *n* u16 samples near 2012. Only three factory patches have them (A60, D15, M1-U 3); recording pitch bend, mod wheel or channel aftertouch didn't produce them, so what fills them is unknown.
-
-### 12.2 Macro track (record 0x1E) ✓
-
-Decoded from one real-time recording of Macro 1 turned up and then Macro 2 turned down. The empty record is 134 bytes; that recording made it 4164.
-
-Header, 13 u16 words after the record's length and type:
-
-| Word | Value | |
-|---|---|---|
-| w0 | 10 (Rate, as the note tracks) | ? |
-| w1 | 8 | ? |
-| w2 | Length in steps (1 empty, 32 after recording) | ~ |
-| w3 | 1 once recorded, 0 empty | ~ |
-| w4–w6 | 0 | |
-| w7 | Length again (1 → 32) | ~ |
-| w8 | 0 | |
-| w9 | 50 (Swing?) | ? |
-| w10 | 100 | ? |
-| w11 | 0 | |
-| w12 | 1 | ? |
-
 Then one **step block** per step: u16 size, three u16 words (8, 8, 8 in every block seen), then **16 lane elements**. Lane 1 is Macro 1 and lane 2 is Macro 2; lanes 3–16 stayed empty.
 
 An empty lane is 6 bytes: `06 00 06 00 E8 03`. A lane with data:

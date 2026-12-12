@@ -48,7 +48,7 @@ The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 
 | Oscillator behaviour: loudness, FM depth (normal and Vintage Digital), feedback, velocity, keyscale, decay-curve shapes (measured from recordings) | ✓ |
 | Mod matrix (32 routes) and macros (8 × 8), including macro name presets | ✓ |
 | Ribbon controller (keyboard model) | layout ✓ (SysEx spec), values ~ |
-| Sequencer tracks: track settings, steps and step settings, notes, velocities, chords (extension chunk after byte 5120) | ✓ (lanes, Macro track ?) |
+| Sequencer: SEQ Settings, note tracks, steps, notes, chords, recorded poly aftertouch, Macro track settings and recorded moves (extension chunk after byte 5120) | ✓ (a few bytes and the factory lane elements ?) |
 | `.Leviasynthmulti` Multi banks: container, Upper/Lower patches, Multi Edit settings | ✓ |
 | `.Leviasynthbackup`: archive layout, banks, Multis | ✓ (microtunings, arp phrases not decoded) |
 
