@@ -374,7 +374,7 @@ char  "ASM\0"
 |---|---|---|
 | 0x00 | 20 | **SEQ Settings**, page 1 (per sequence): below |
 | 0x1A | 128 | sequencer **Track 1**, then a second 0x1A for **Track 2** (§12.1) |
-| 0x1E | 134 | Macro track: undecoded; grows to several kB when macro motion is recorded |
+| 0x1E | 134 | **Macro track** (§12.2) |
 
 **SEQ Settings record (0x00)** ✓: eight u16 words, in the order of the knobs on SEQ Settings page 1 (hold [SHIFT], press [SEQ PLAY], then hold [SHIFT] and press [TRK PARAMS]). Tempo (knob 8) is the patch word at 0x9C4.
 
@@ -449,6 +449,43 @@ A note held across several steps is stored again in every step it sounds; the cu
 A chord stores one note element per note in the same step block, the last-played note first.
 
 **Lane elements, 42 bytes and up.** Every step block ends with two of them; their type byte at +15 is 2 and 4 (3, 5 and others occur in factory sequences). Bytes +4…+14 hold leftover memory (copies of nearby record bytes), not data. Longer lanes end with u8 0x30, u8 count *n* and *n* u16 samples near 2012. Only three factory patches have them (A60, D15, M1-U 3); recording pitch bend, mod wheel or channel aftertouch didn't produce them, so what fills them is unknown.
+
+### 12.2 Macro track (record 0x1E) ~
+
+Decoded from one real-time recording of Macro 1 turned up and then Macro 2 turned down. The empty record is 134 bytes; that recording made it 4164.
+
+Header, 13 u16 words after the record's length and type:
+
+| Word | Value | |
+|---|---|---|
+| w0 | 10 (Rate, as the note tracks) | ? |
+| w1 | 8 | ? |
+| w2 | Length in steps (1 empty, 32 after recording) | ~ |
+| w3 | 1 once recorded, 0 empty | ~ |
+| w4–w6 | 0 | |
+| w7 | Length again (1 → 32) | ~ |
+| w8 | 0 | |
+| w9 | 50 (Swing?) | ? |
+| w10 | 100 | ? |
+| w11 | 0 | |
+| w12 | 1 | ? |
+
+Then one **step block** per step: u16 size, three u16 words (8, 8, 8 in every block seen), then **16 lane elements**. Lane 1 is Macro 1 and lane 2 is Macro 2; lanes 3–16 stayed empty.
+
+An empty lane is 6 bytes: `06 00 06 00 E8 03`. A lane with data:
+
+| Offset | Field | |
+|---|---|---|
+| +0 | u16 size, 16 + *n* padded to even | ✓ |
+| +2 | 6 | |
+| +4 | 0xFFFF | |
+| +6 | 48-bit mask: which of 48 equal slices of the step hold a sample. Its bit count is *n* | ✓ |
+| +12 | 0 | |
+| +14 | u8 48, the slice count | ~ |
+| +15 | u8 *n* | ✓ |
+| +16 | *n* samples, u8 0–200. 100 is no change: the Macro track stores offsets, not positions | ~ |
+
+Macro 1 rose from 100 to 198 over steps 1–8, then repeated 198 as one sample in every later step. Macro 2 fell from 100 to 0 over steps 11–18; its later lanes are empty.
 
 ---
 

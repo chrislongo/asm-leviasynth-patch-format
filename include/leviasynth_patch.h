@@ -405,7 +405,7 @@ typedef struct {
 enum {
     LEVIA_EXT_SETTINGS = 0x00,  /* SEQ Settings page 1: levia_seq_settings */
     LEVIA_EXT_TRACK    = 0x1A,  /* two of them: Track 1, then Track 2 */
-    LEVIA_EXT_MACRO    = 0x1E   /* Macro track, undecoded */
+    LEVIA_EXT_MACRO    = 0x1E   /* Macro track: 13 header words, then step blocks (§12.2) */
 };
 
 /* 12.1 Sequencer track: the payload of a 0x1A record. This header, then `length` step blocks. */
@@ -452,6 +452,19 @@ typedef struct {
     uint8_t  unknown20;       /* +20 13 on most steps of a held note */
     uint8_t  curve_count;     /* +21 n; n poly aftertouch values 0-127 follow at +22, padded to even */
 } levia_seq_note;
+
+/* Macro track (record 0x1E) step block: u16 size, u16 unknown[3] (8, 8, 8), then 16 lanes.
+   An empty lane is 6 bytes (06 00 06 00 E8 03); a lane with data starts with this header
+   and is followed by `count` u8 samples 0-200 (100 = no change), padded to an even size. */
+typedef struct {
+    uint16_t size;            /* +0  16 + count, padded to even */
+    uint16_t unknown2;        /* +2  6 */
+    uint16_t unknown4;        /* +4  0xFFFF */
+    uint8_t  mask[6];         /* +6  48-bit mask of the slices holding a sample; bit count = count */
+    uint16_t unknown12;       /* +12 0 */
+    uint8_t  slices;          /* +14 48 */
+    uint8_t  count;           /* +15 */
+} levia_macro_lane;
 
 #pragma pack(pop)
 
@@ -506,6 +519,7 @@ LEVIA_STATIC_ASSERT(sizeof(levia_seq_settings) == 16, "seq settings size");
 LEVIA_STATIC_ASSERT(sizeof(levia_seq_track) == 22, "seq track header size");
 LEVIA_STATIC_ASSERT(sizeof(levia_seq_step) == 18, "seq step header size");
 LEVIA_STATIC_ASSERT(sizeof(levia_seq_note) == 22, "seq note size");
+LEVIA_STATIC_ASSERT(sizeof(levia_macro_lane) == 16, "macro lane size");
 LEVIA_STATIC_ASSERT(sizeof(levia_multi_entry) == 28, "multi entry size");
 LEVIA_STATIC_ASSERT(sizeof(levia_multi_header) == 256, "multi header size");
 LEVIA_STATIC_ASSERT(offsetof(levia_multi_header, keysplit_mode) == 0x44, "multi mode offset");

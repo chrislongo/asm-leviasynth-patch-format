@@ -5,6 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **Macro track (record 0x1E)**: step blocks of 16 lanes; each lane a 48-slice mask, a count and 0–200 samples (100 = no change). New `levia_macro_lane`.
 - **Recorded poly aftertouch** decoded: note element +16 is a 32-slice mask, +21 the count, +22 the values. Channel aftertouch, pitch bend and mod wheel aren't recorded. Header: `has_curve`/`curve_rate` became `unknown15`, `curve_mask`, `unknown20`.
 - **Sequencer record 0x00 is SEQ Settings page 1**: Time Signature, Overdub, Play Reset LFO, Lock Global, ChordScale Pos, Play Mode, Gate Mode. Header: `LEVIA_EXT_UNKNOWN0` became `LEVIA_EXT_SETTINGS`; new `levia_seq_settings`.
 - **Sequencer note +10 is the release (note-off) velocity** (sent with the note-off; 64 when step-recorded). Header: `levia_seq_note.unknown10` became `release_velocity`.
