@@ -225,6 +225,9 @@ From INIT, values sent over NRPN with the LFOs or envelopes in Slow mode, read o
 | Slow Decay, step | 1, 3, 10, 15, 20, 35, 55, 70, 75, 76, 77, 78, 85, 90 | 100 ms, 300 ms, 1.0 s, 1.5 s, 2.0 s, 5.0 s, 20 s, 50 s, 75 s, 80 s, 90 s, 100 s, 170 s, 220 s |
 | Slow Hold step 28, Slow Release step 85 | | 3.6 s, 170 s (the Attack and Decay lists) |
 | Slow Delay, raw | 1, 10, 25, 50 | 2, 20, 60, 320 ms (2 × t13) |
+| Slow Delay, raw (written patches Slow Delay 1–3, ENV 1–5 and Osc 1–8) | 89, 90, 91 … 99 | 4.86, 5.12, 5.63, 6.14, 6.65, 7.16, 7.68, 8.19, 8.70, 9.21, 9.72 s |
+| | 100 … 106 | 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0 s |
+| | 107 … 127 | 18.0, 20.0 … 56.0 (every 2 s), 60.0 s |
 
 ## Pad page (probe bank)
 

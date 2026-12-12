@@ -188,10 +188,16 @@ static inline double levia_slow_decay_s(int16_t raw) /* Decay and Release */
     static const double per[] = { 0.1, 0.2, 0.5, 1, 2, 5, 10, 20 };
     return levia_slow_time_s(raw >> 3, brk, at, per, 8);
 }
-/* Slow Delay (0-127, not stepped): 2 x display table t13 up to raw 90. Above 90 only these
-   points are known (the screen rounds to its own values). */
-static const int    levia_slow_delay_raw[]   = { 100, 108, 113, 121, 127 };
-static const double levia_slow_delay_s[]     = { 10.0, 20.0, 30.0, 46.0, 60.0 };
+/* Slow Delay (0-127, not stepped): 2 x display table t13 up to raw 90. Above that, straight
+   steps: 0.512 s to 99, 1 s to 106, 2 s to 126, then 60 s. Returns -1 for raw <= 90 (use 2 x t13). */
+static inline double levia_slow_delay_high_s(int16_t raw)
+{
+    if (raw <= 90) return -1;
+    if (raw <= 99) return 5.12 + 0.512 * (raw - 90);
+    if (raw <= 106) return 10.0 + (raw - 100);
+    if (raw <= 126) return 18.0 + 2.0 * (raw - 107);
+    return 60.0;
+}
 
 /*
  * Measured from recordings (VALUES.md, "Oscillator behaviour"): phase-mod depth in radians

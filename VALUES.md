@@ -60,13 +60,16 @@ So both start at 0 and reach 2 s at step 20, 5 s at 35, 10 s at 45, 20 s at 55 a
 
 Points read — Attack/Hold steps 1, 2, 5, 10, 20, 28, 35, 45, 55, 63, 70, 72, 78, 84, 90, 100, 106, 110, 113, 117, 121, 124, 128 (and Hold 28); Decay/Release steps 1, 3, 5, 6, 10, 15, 20, 25, 35, 45, 55, 65, 70, 75, 76, 77, 78, 85, 90, 98, 113, 128 (and Release 85).
 
-**Delay (0–127, not stepped)** is twice the Fast table up to raw 90: `2 × t13[raw]` (raw 1, 10, 25, 33, 50, 66, 90 → 2 ms, 20 ms, 60 ms, 104 ms, 320 ms, 1.02 s, 5.12 s). Above 90 the screen shows round values of its own:
+**Delay (0–127, not stepped)** is twice the Fast table up to raw 90: `2 × t13[raw]` (raw 1, 10, 25, 33, 50, 66, 90 → 2 ms, 20 ms, 60 ms, 104 ms, 320 ms, 1.02 s, 5.12 s). Above 90 it runs in straight steps, read at every raw from 89 to 127 (test patches Slow Delay 1–3):
 
-| Delay raw | 100 | 108 | 113 | 121 | 127 |
-|---|---|---|---|---|---|
-| shown | 10.0 s | 20.0 s | 30.0 s | 46.0 s | 60 s (max) |
+| Raw | Delay | Step |
+|---|---|---|
+| 91–99 | 5.12 s + 0.512 s × (raw − 90): 5.63 … 9.72 s | 0.512 s |
+| 100–106 | 10 s + (raw − 100): 10 … 16 s | 1 s |
+| 107–126 | 18 s + 2 s × (raw − 107): 18 … 56 s | 2 s |
+| 127 | 60 s | |
 
-Values between those five are unread (MIDI can only set Delay up to raw 63).
+The screen cuts the 91–99 values to two decimals (9.728 shows as 9.72).
 
 Fast-mode maxima, also checked in K2: Attack 36.0 s, Decay and Release 60.0 s, Delay 32.0 s, Hold 36.0 s, matching the Hydrasynth tables.
 

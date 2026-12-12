@@ -65,7 +65,6 @@ Everything here was worked out on one **Leviasynth Desktop**, so some parts of t
 | **Backups** (§14) | The microtuning tables and the user arp phrase file. | Anyone | A backup made after creating one custom tuning (distinct cent offsets) and one user phrase (a recognisable note pattern) |
 | **Reserved word** | 0x9E6 is 0 in every patch seen and nothing found writes it. A keyboard Leviasynth may use it. | Keyboard owners especially | A patch where 0x9E6 isn't 0, with what was changed |
 | **Other firmware and models** | Everything was checked on firmware 1.2.x. The system version word (0x00) varies on older factory patches. | Owners of other firmware versions or the keyboard model | INIT saved on your firmware; any field that reads differently from these docs |
-| **Slow envelope Delay above raw 90** | Five points are known (VALUES.md); the steps between them aren't. MIDI can only set Delay up to 63. | Anyone | Delay set by hand at raw values between 91 and 126 in Slow mode, with the screen values |
 
 ## Things worth knowing
 

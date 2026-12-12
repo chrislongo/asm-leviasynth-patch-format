@@ -31,6 +31,7 @@ static int eval(const char *fn, int16_t raw, double *out)
     else if (!strcmp(fn, "lfo_rate_fast_hz")) *out = levia_lfo_rate_fast_hz(raw);
     else if (!strcmp(fn, "slow_attack_s")) *out = levia_slow_attack_s(raw);
     else if (!strcmp(fn, "slow_decay_s")) *out = levia_slow_decay_s(raw);
+    else if (!strcmp(fn, "slow_delay_high_s")) *out = levia_slow_delay_high_s(raw);
     else if (!strcmp(fn, "vibrato_rate_hz")) *out = levia_vibrato_rate_hz(raw);
     else if (!strcmp(fn, "entropy")) *out = levia_entropy(raw, &v, &n) ? v * 100 + n : 0;
     else return 0;

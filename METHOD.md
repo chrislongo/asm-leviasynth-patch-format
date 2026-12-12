@@ -98,6 +98,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | Macro1 | Macro 1 named from the preset list (Air), Macro 2 typed (Foo) | 0x53E macro name presets |
 | Arp1 | Phrase (in Phrase mode), Ratchet and Chance at their maximum | the three arp ranges |
 | Mode1 | Track 1 Mode set to ZigZag alone | track Mode at header +10 |
+| Slow Delay 1–3 | Three patches written over USB, all 13 envelopes in Slow mode with Delay at raw 89–127 | the Slow Delay curve above raw 90 |
 | MT1–MT3 | Multis written over USB with every Multi Edit setting at a distinct value: KeySplit, Dual with Velocity Split, then a crossfade and routing probe | every Multi Edit field (§13) |
 | SQ1–SQ4 | Step-recorded single note, three steps, Track 2 note, chord | the sequencer track layout (§12.1) |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
@@ -111,7 +112,6 @@ The README's [Help wanted](README.md#help-wanted) section lists these for contri
 | 0x9E6, now marked reserved | Always 0; a written probe at 1 and 3 showed nothing, and the pad Play / Step Seq button isn't saved. Only a patch where it isn't 0 would reopen it |
 | Sequencer leftovers (§12.1): track header +19 and +20, the note element's +10 and flags, the recorded lanes, the 0x00 and Macro (0x1E) records | One patch with recorded pitch bend, aftertouch and mod wheel moves (SQ7), one with Macro track settings and recorded macro moves (SQ8) |
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
-| Slow Delay between raw 91 and 126 (five points read; MIDI can't set it above 63) | A written bank with Delay at those raws in Slow mode, read off the screen |
 | Ribbon value meanings at 0x54E–0x56C (layout confirmed by the SysEx spec; keyboard model only, the Desktop has no ribbon) | A keyboard Leviasynth patch from INIT with every ribbon setting at a distinct value |
 | Microtuning tables, arp phrases (§14) | A backup after making one custom tuning and one user phrase |
 
