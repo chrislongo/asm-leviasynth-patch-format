@@ -338,6 +338,19 @@ Length is stored as shown. Track 2 was set to 8 because the Length knob wouldn't
 - With the first patch playing, the synth's MIDI output sent note 72 at velocity 74 on its channel: the stored note and velocity are the MIDI values.
 - All 374 tracks in the factory banks and a full backup parse exactly to their ends with the §12.1 layout.
 
+## Recorded poly aftertouch
+
+A held C5 recorded in real time while poly aftertouch was sent over USB MIDI as 0, 16, 32 … 127 … 16, 0. The note's copy in each step carries the samples that fell in that step:
+
+| Step | +16 mask | Set slices | *n* | Values |
+|---|---|---|---|---|
+| 37 | 0x00004020 | 5, 14 | 2 | 16, 32 |
+| 38 | 0x00001088 | 3, 7, 12 | 3 | 32, 48, 64 |
+| 41 | 0x00001088 | 3, 7, 12 | 3 | 112, 127, 112 |
+| 44 | 0x00002090 | 4, 7, 13 | 3 | 64, 48, 32 |
+
+In all 34 curves seen (factory and recorded) the mask's bit count equals *n*. The channel aftertouch, pitch bend and mod wheel notes recorded in the same pass stored no data.
+
 ## Sequencer note release velocity
 
 A written patch (Seq+10) with eight notes, note +10 set to 0, 16, 32, 48, 64, 80, 96, 108, played with Arp Seq TX on. The MIDI output, beside the same sequence with every +10 at 64:

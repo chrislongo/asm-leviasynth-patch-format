@@ -428,7 +428,7 @@ Then one **step block** per step of the Length.
 | +16 | element count | ✓ |
 | +18 | elements, each starting with its own u16 size | ✓ |
 
-**Note element, 22 bytes** (24–30 when it carries a pressure curve)
+**Note element, 22 bytes** plus a poly aftertouch curve of *n* bytes, padded to an even size
 
 | Offset | Field | |
 |---|---|---|
@@ -438,13 +438,17 @@ Then one **step block** per step of the Length.
 | +8 | velocity 1–127 | ✓ |
 | +10 | release (note-off) velocity 0–127: the synth sends it with the note-off. 64 on step-recorded notes, 0–108 in factory sequences | ✓ |
 | +12–+14 | u8 flags (step-recorded: 1, 2, 2) | ? |
-| +15 | u8: 1 when a pressure curve follows | ~ |
-| +20, +21 | u8 rate (?) and count *n* of the curve | ~ |
-| +22 | *n* 7-bit pressure values, padded to an even size | ~ |
+| +15 | u8: 1 on most steps of a held note (not a curve flag: curves occur with 0, and 1 occurs without a curve) | ? |
+| +16 | u32 bit mask: which of 32 equal slices of the step hold a pressure sample. Its bit count is *n* | ✓ |
+| +20 | u8: 13 on most steps of a held note, 8–18 otherwise | ? |
+| +21 | u8 count *n* of pressure samples | ✓ |
+| +22 | *n* poly aftertouch values 0–127, as received | ✓ |
+
+A note held across several steps is stored again in every step it sounds; the curve for each step sits in that step's copy. Only **poly** aftertouch is recorded. Channel aftertouch, pitch bend and mod wheel sent to the synth while recording weren't stored anywhere in the patch.
 
 A chord stores one note element per note in the same step block, the last-played note first.
 
-**Lane elements, 42 bytes and up.** Every step block ends with two of them; their type byte at +15 is 2 and 4 (3, 5 and others occur in factory sequences). Bytes +4…+14 hold leftover memory (copies of nearby record bytes), not data. Longer lanes end with u8 0x30, u8 count *n* and *n* u16 samples near 2012, probably recorded pitch bend or modulation.
+**Lane elements, 42 bytes and up.** Every step block ends with two of them; their type byte at +15 is 2 and 4 (3, 5 and others occur in factory sequences). Bytes +4…+14 hold leftover memory (copies of nearby record bytes), not data. Longer lanes end with u8 0x30, u8 count *n* and *n* u16 samples near 2012. Only three factory patches have them (A60, D15, M1-U 3); recording pitch bend, mod wheel or channel aftertouch didn't produce them, so what fills them is unknown.
 
 ---
 

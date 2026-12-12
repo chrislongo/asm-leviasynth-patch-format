@@ -424,7 +424,7 @@ typedef struct {
 } levia_seq_track;
 
 /* Step block: this header, then `count` elements, each starting with its own u16 size.
-   Elements of 22-30 bytes are levia_seq_note; 42 bytes and up are controller lanes
+   Elements under 42 bytes are levia_seq_note; 42 bytes and up are lanes
    (type byte at +15, bytes +4..+14 leftover memory; longer ones end in u8 0x30, u8 n,
    then n u16 samples). */
 typedef struct {
@@ -440,17 +440,17 @@ typedef struct {
 } levia_seq_step;
 
 typedef struct {
-    uint16_t size;            /* +0  22, or 24-30 with a pressure curve */
+    uint16_t size;            /* +0  22 + curve_count, padded to even */
     uint16_t unknown2;        /* +2  16 */
     uint16_t note;            /* +4  MIDI note number */
     uint16_t unknown6;
     uint16_t velocity;        /* +8  1-127 */
     uint16_t release_velocity;/* +10 note-off velocity 0-127, 64 when step-recorded */
     uint8_t  flags[3];        /* +12 step-recorded: 1, 2, 2 */
-    uint8_t  has_curve;       /* +15 1 when a pressure curve follows */
-    uint8_t  unknown16[4];
-    uint8_t  curve_rate;      /* +20 (?) */
-    uint8_t  curve_count;     /* +21 n; n 7-bit values follow at +22, padded to even */
+    uint8_t  unknown15;       /* +15 1 on most steps of a held note */
+    uint32_t curve_mask;      /* +16 which of 32 slices of the step hold a sample; bit count = curve_count */
+    uint8_t  unknown20;       /* +20 13 on most steps of a held note */
+    uint8_t  curve_count;     /* +21 n; n poly aftertouch values 0-127 follow at +22, padded to even */
 } levia_seq_note;
 
 #pragma pack(pop)

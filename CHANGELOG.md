@@ -5,6 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **Recorded poly aftertouch** decoded: note element +16 is a 32-slice mask, +21 the count, +22 the values. Channel aftertouch, pitch bend and mod wheel aren't recorded. Header: `has_curve`/`curve_rate` became `unknown15`, `curve_mask`, `unknown20`.
 - **Sequencer record 0x00 is SEQ Settings page 1**: Time Signature, Overdub, Play Reset LFO, Lock Global, ChordScale Pos, Play Mode, Gate Mode. Header: `LEVIA_EXT_UNKNOWN0` became `LEVIA_EXT_SETTINGS`; new `levia_seq_settings`.
 - **Sequencer note +10 is the release (note-off) velocity** (sent with the note-off; 64 when step-recorded). Header: `levia_seq_note.unknown10` became `release_velocity`.
 - **Slow Delay above raw 90 decoded** (every raw 89–127 read): steps of 0.512 s to 99, 1 s to 106, 2 s to 126, then 60 s. Header: `levia_slow_delay_raw[]` and `levia_slow_delay_s[]` replaced by `levia_slow_delay_high_s()`.
