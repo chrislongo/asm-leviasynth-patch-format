@@ -5,6 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **Sequencer record 0x00 is SEQ Settings page 1**: Time Signature, Overdub, Play Reset LFO, Lock Global, ChordScale Pos, Play Mode, Gate Mode. Header: `LEVIA_EXT_UNKNOWN0` became `LEVIA_EXT_SETTINGS`; new `levia_seq_settings`.
 - **Sequencer note +10 is the release (note-off) velocity** (sent with the note-off; 64 when step-recorded). Header: `levia_seq_note.unknown10` became `release_velocity`.
 - **Slow Delay above raw 90 decoded** (every raw 89–127 read): steps of 0.512 s to 99, 1 s to 106, 2 s to 126, then 60 s. Header: `levia_slow_delay_raw[]` and `levia_slow_delay_s[]` replaced by `levia_slow_delay_high_s()`.
 - **Multi Edit settings confirmed on the synth** (test Multis MT1–MT3): every field at 0x44–0x7A is ✓. New: Crossfade is stored at half the value shown; 0x5E is Arp Assign (1 Upper, 2 Lower), 0x60–0x66 are Sustain Pedal, Ribbon, Pitch Bend, Mod Wheel and 0x68–0x76 the macro parts, all 0 Both, 1 Upper, 2 Lower. Header: `routing[5]` became `arp_assign`, `sustain_pedal`, `ribbon`, `pitch_bend`, `mod_wheel`; new `LEVIA_MULTI_BOTH/UPPER/LOWER`.

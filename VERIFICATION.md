@@ -350,6 +350,20 @@ Note-on times (150 ms apart at 100 BPM, 1/16) and lengths (75 ms, gate 50 %) wer
 
 The same sequence written with track header +19 at 2 and 3, and +20 at 8 and 4, played identically (MIDI output captured) and showed the same step settings.
 
+## SEQ Settings (record 0x00)
+
+The written 8-step patch, saved on the synth after changing SEQ Settings page 1 and muting Track 2:
+
+| Setting | Before | After | Word |
+|---|---|---|---|
+| Time Signature | 4/4 | 7/8 | w1 3 → 22 |
+| Overdub | On | Off | w2 1 → 0 |
+| Play Reset LFO | On | Off | w3 1 → 0 |
+| ChordScale Pos | Pre-SEQ | Post-SEQ | w5 0 → 1 |
+| Play Mode | Parallel | Series | w6 0 → 1 |
+| Gate Mode | MultiTrig First | Gate First | w7 0 → 1 |
+| Track 2 On | on | muted | nothing changed |
+
 ## Multi Edit settings
 
 Three test Multis written to the synth over USB (the Manager protocol in ASM's SysEx specification), loaded and read off Multi Edit pages 1–3 and the macro page. MT1 is KeySplit, MT2 Dual with Velocity Split, MT3 is MT1 with a new crossfade and routing.

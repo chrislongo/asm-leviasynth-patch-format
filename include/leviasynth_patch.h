@@ -390,8 +390,20 @@ typedef struct {
     /* then records: u16 length, u16 type, payload */
 } levia_ext_header;
 
+/* Payload of the 0x00 record: SEQ Settings page 1 (per sequence), in knob order. Tempo is 0x9C4. */
+typedef struct {
+    uint16_t unknown0;        /* 20 */
+    uint16_t time_signature;  /* 0-15 = 1/4..16/4, 16-31 = 1/8..16/8, 32-47 = 1/16..16/16; INIT 3 = 4/4 */
+    uint16_t overdub;         /* 0/1, INIT 1 */
+    uint16_t play_reset_lfo;  /* 0/1, INIT 1 */
+    uint16_t lock_global;     /* machine-wide; copy as read */
+    uint16_t chordscale_post; /* 0 Pre-SEQ, 1 Post-SEQ */
+    uint16_t play_series;     /* 0 Parallel, 1 Series */
+    uint16_t gate_first;      /* 0 MultiTrig First, 1 Gate First */
+} levia_seq_settings;
+
 enum {
-    LEVIA_EXT_UNKNOWN0 = 0x00,  /* 20 bytes, undecoded */
+    LEVIA_EXT_SETTINGS = 0x00,  /* SEQ Settings page 1: levia_seq_settings */
     LEVIA_EXT_TRACK    = 0x1A,  /* two of them: Track 1, then Track 2 */
     LEVIA_EXT_MACRO    = 0x1E   /* Macro track, undecoded */
 };
@@ -490,6 +502,7 @@ typedef struct {
 /* Multi part routing (sustain pedal, ribbon, pitch bend, mod wheel, macro parts) */
 enum { LEVIA_MULTI_BOTH = 0, LEVIA_MULTI_UPPER = 1, LEVIA_MULTI_LOWER = 2 };
 #pragma pack(pop)
+LEVIA_STATIC_ASSERT(sizeof(levia_seq_settings) == 16, "seq settings size");
 LEVIA_STATIC_ASSERT(sizeof(levia_seq_track) == 22, "seq track header size");
 LEVIA_STATIC_ASSERT(sizeof(levia_seq_step) == 18, "seq step header size");
 LEVIA_STATIC_ASSERT(sizeof(levia_seq_note) == 22, "seq note size");

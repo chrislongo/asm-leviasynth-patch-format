@@ -372,9 +372,24 @@ char  "ASM\0"
 
 | Record type | Size (empty) | Contents |
 |---|---|---|
-| 0x00 | 20 | undecoded |
+| 0x00 | 20 | **SEQ Settings**, page 1 (per sequence): below |
 | 0x1A | 128 | sequencer **Track 1**, then a second 0x1A for **Track 2** (§12.1) |
 | 0x1E | 134 | Macro track: undecoded; grows to several kB when macro motion is recorded |
+
+**SEQ Settings record (0x00)** ✓: eight u16 words, in the order of the knobs on SEQ Settings page 1 (hold [SHIFT], press [SEQ PLAY], then hold [SHIFT] and press [TRK PARAMS]). Tempo (knob 8) is the patch word at 0x9C4.
+
+| Word | Setting | |
+|---|---|---|
+| w0 | 20 in every patch seen | |
+| w1 | Time Signature: 0–15 = 1/4 … 16/4, 16–31 = 1/8 … 16/8, 32–47 = 1/16 … 16/16 (INIT 3 = 4/4; 22 = 7/8) | ✓ |
+| w2 | Overdub 0 Off, 1 On (INIT On) | ✓ |
+| w3 | Play Reset LFO 0 Off, 1 On (INIT On) | ✓ |
+| w4 | Lock Global: a machine-wide setting; 0 in INIT, odd values (0x200, 0x1200) in a few factory patches. Copy as read | ~ |
+| w5 | ChordScale Pos 0 Pre-SEQ, 1 Post-SEQ | ✓ |
+| w6 | Play Mode 0 Parallel, 1 Series | ✓ |
+| w7 | Gate Mode 0 MultiTrig First, 1 Gate First | ✓ |
+
+Track mute states (the Trk 1 / Trk 2 / Macro On buttons) aren't saved with the patch.
 
 ### 12.1 Sequencer track (record 0x1A) ✓ structure
 
