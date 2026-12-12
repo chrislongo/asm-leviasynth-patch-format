@@ -335,9 +335,31 @@ Length is stored as shown. Track 2 was set to 8 because the Length knob wouldn't
 - With the first patch playing, the synth's MIDI output sent note 72 at velocity 74 on its channel: the stored note and velocity are the MIDI values.
 - All 374 tracks in the factory banks and a full backup parse exactly to their ends with the §12.1 layout.
 
+## Multi Edit settings
+
+Three test Multis written to the synth over USB (the Manager protocol in ASM's SysEx specification), loaded and read off Multi Edit pages 1–3 and the macro page. MT1 is KeySplit, MT2 Dual with Velocity Split, MT3 is MT1 with a new crossfade and routing.
+
+| Setting | Stored (MT1 / MT2 / MT3) | Shown |
+|---|---|---|
+| Multi mode (0x44) | 1 / 0 | Key Split / Dual |
+| Velocity Split, Lower Max, Upper Min (0x46–0x4A) | MT2: 1, 40, 90 | On, 40, 90 |
+| Lower / Upper Level (0x4C, 0x4E) | 300, 390 / 250, 410 | −6.0, +3.0 / −11.0, +5.0 dB |
+| Lower / Upper Fade (0x50, 0x52) | MT2: 22, 44 | 22, 44 |
+| Key Split (0x54) | 52 | E3 |
+| Crossfade (0x56) | 20 / – / 7 | 40 / – / 14 |
+| Lower / Upper Octave (0x58, 0x5A) | 2, 5 / 6, 1 | −2, +1 / +2, −3 |
+| Balance (0x5C) | 592 / 432 | +10.0 / −10.0 |
+| Arp Assign (0x5E) | 2 / 0 / 1 | Lower / Upper / Upper |
+| Sustain Pedal (0x60) | 1 / 2 / 1 | Upper / Lower / Upper |
+| Ribbon (0x62) | 2 / 1 / 0 | Lower / Upper / Both |
+| Pitch Bend (0x64) | 0 / 2 / 0 | Both / Lower / Both |
+| Mod Wheel (0x66) | 1 / 0 / 0 | Upper / Both / Both |
+| Macro 1–8 parts (0x68–0x76), MT3 | 0, 1, 1, 2, 0, 2, 1, 2 | Both, Upper, Upper, Lower, Both, Lower, Upper, Lower |
+| Lower / Upper Pan (0x78, 0x7A) | 352, 752 / 272, 672 | −20, +30 / −30, +20 |
+
 ## Multi banks and backups
 
-No screen readings yet; the container evidence is structural:
+The container evidence is structural:
 
 - ASM's three factory `.Leviasynthmulti` files re-encode byte for byte from the §13 layout.
 - In every one of their 128 Multis, the second piece equals the patch at the same slot in the `-U` part bank and the third the one in the `-L` bank (all 128 Upper and 128 Lower patches, in each of the three files).

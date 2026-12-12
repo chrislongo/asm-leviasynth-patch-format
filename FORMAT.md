@@ -448,22 +448,23 @@ The pieces follow each other in that order. ASM's factory part banks (`… M1-U.
 
 ### Multi header (256 bytes)
 
-0x00–0x43 copy the patch header's layout (§2): system version, location (Multi number across the five Multi banks, 0–639), name, author, category, colour at 0x41 and `"FM"`. Then the Multi Edit settings. Their placement comes from the manual's Multi Edit pages and the defaults across the 640 Multis in a backup; they're not yet checked on the synth. The [SysEx spec](METHOD.md#asms-sysex-specification) groups them as 10 words at 0x44, 8 at 0x58, 8 macro words at 0x68 and 2 at 0x78, with 132 reserved bytes after, which fits the placement below.
+0x00–0x43 copy the patch header's layout (§2): system version, location (Multi number across the five Multi banks, 0–639), name, author, category, colour at 0x41 and `"FM"`. Then the Multi Edit settings, all read off the synth from test Multis MT1–MT3 ([VERIFICATION](VERIFICATION.md#multi-edit-settings)). The [SysEx spec](METHOD.md#asms-sysex-specification) groups them as 10 words at 0x44, 8 at 0x58, 8 macro words at 0x68 and 2 at 0x78, with 132 reserved bytes after.
 
 | Offset | Field | |
 |---|---|---|
-| 0x44 | Multi mode 0 Dual, 1 KeySplit | ~ |
-| 0x46 | Velocity Split 0/1 (Dual) | ~ |
-| 0x48 / 0x4A | Lower Max / Upper Min velocity (defaults 63 / 64) | ~ |
-| 0x4C / 0x4E | Lower / Upper Level, dB × 10 + 360 (−36.0 … +12.0 dB; 360 = 0 dB) | ~ |
-| 0x50 / 0x52 | Lower / Upper Fade 0–127 | ~ |
-| 0x54 | KeySplit point, MIDI note (60 = C4) | ~ |
-| 0x56 | Crossfade | ~ |
-| 0x58 / 0x5A | Lower / Upper Octave, +4 offset (4 = 0) | ~ |
-| 0x5C | Balance ±64, 512 = 0 | ~ |
-| 0x5E–0x66 | 5 words of 0/1/2: likely per-part routing (sustain pedal, ribbon, pitch bend, mod wheel, arp assign) | ? |
-| 0x68–0x76 | 8 words: per-macro part assignment (spec: MultiMacro[8]) | ~ (spec) |
-| 0x78 / 0x7A | Lower / Upper Pan ±64, 512 = 0 | ~ |
+| 0x44 | Multi mode 0 Dual, 1 KeySplit | ✓ |
+| 0x46 | Velocity Split 0/1 (Dual) | ✓ |
+| 0x48 / 0x4A | Lower Max / Upper Min velocity (defaults 63 / 64) | ✓ |
+| 0x4C / 0x4E | Lower / Upper Level, dB × 10 + 360 (−36.0 … +12.0 dB; 360 = 0 dB) | ✓ |
+| 0x50 / 0x52 | Lower / Upper Fade, as shown (INIT 64) | ✓ |
+| 0x54 | KeySplit point, MIDI note (60 = C4) | ✓ |
+| 0x56 | Crossfade, stored at half the value shown (7 shows 14, 20 shows 40; INIT 0) | ✓ |
+| 0x58 / 0x5A | Lower / Upper Octave, +4 offset (4 = 0) | ✓ |
+| 0x5C | Balance ±64, 512 = 0 | ✓ |
+| 0x5E | Arp Assign: 1 Upper (INIT), 2 Lower. 0 also shows Upper (the list has no Both) | ✓ |
+| 0x60 / 0x62 / 0x64 / 0x66 | Sustain Pedal / Ribbon / Pitch Bend / Mod Wheel: 0 Both (INIT), 1 Upper, 2 Lower | ✓ |
+| 0x68–0x76 | 8 × macro part, Macros 1–8: 0 Both (INIT), 1 Upper, 2 Lower (spec: MultiMacro) | ✓ |
+| 0x78 / 0x7A | Lower / Upper Pan ±64, 512 = 0 | ✓ |
 | 0x7C–0xFF | zero in every Multi seen | |
 
 ---

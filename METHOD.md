@@ -20,7 +20,7 @@ ASM's own software and firmware weren't examined, and factory banks aren't publi
 
 ASM's *Leviasynth SysEx Specification* (revision 1.2, 2 December 2026) describes the synth's USB and SysEx transfer protocols and gives the patch and Multi structures as C declarations. It came out after the patch body had been mapped here, and it agrees with every offset in FORMAT.md, including the reserved word at 0x9E6 (its former use was the pad mode) and the order of the ribbon words.
 
-It names fields but mostly doesn't give ranges or list values, and it treats the sequencer data as opaque. So it's used for two things here: confirming the layout, and naming words that never change in a saved patch (favourite flag, patch tempo, scale key and edit notes, tap trigger, the bias words). Those are marked "(spec)" in FORMAT.md. Where a screen reading and the spec's name differ (oscillator w32), the screen reading is kept. The transfer protocols are outside the scope of these file-format notes.
+It names fields but mostly doesn't give ranges or list values, and it treats the sequencer data as opaque. So it's used for two things here: confirming the layout, and naming words that never change in a saved patch (favourite flag, patch tempo, scale key and edit notes, tap trigger, the bias words). Those are marked "(spec)" in FORMAT.md. Where a screen reading and the spec's name differ (oscillator w32), the screen reading is kept. The transfer protocols are outside the scope of these file-format notes, but they make testing easier: test patches and Multis can be written straight into spare slots and read back over USB, with no bank export or import in between (MT1–MT3 were made this way).
 
 ## The loop
 
@@ -98,6 +98,7 @@ The file says what a knob is set to; recordings say what it does. To measure how
 | Macro1 | Macro 1 named from the preset list (Air), Macro 2 typed (Foo) | 0x53E macro name presets |
 | Arp1 | Phrase (in Phrase mode), Ratchet and Chance at their maximum | the three arp ranges |
 | Mode1 | Track 1 Mode set to ZigZag alone | track Mode at header +10 |
+| MT1–MT3 | Multis written over USB with every Multi Edit setting at a distinct value: KeySplit, Dual with Velocity Split, then a crossfade and routing probe | every Multi Edit field (§13) |
 | SQ1–SQ4 | Step-recorded single note, three steps, Track 2 note, chord | the sequencer track layout (§12.1) |
 | (existing patches) | Envelope, FX, reverb, delay and LFO pages read off the screen | delay/reverb order and types, FX tables, curves, feedback, waveform names |
 
@@ -110,7 +111,6 @@ The README's [Help wanted](README.md#help-wanted) section lists these for contri
 | 0x9E6, now marked reserved | Always 0; a written probe at 1 and 3 showed nothing, and the pad Play / Step Seq button isn't saved. Only a patch where it isn't 0 would reopen it |
 | Sequencer leftovers (§12.1): track header +19 and +20, the note element's +10 and flags, the recorded lanes, the 0x00 and Macro (0x1E) records | One patch with recorded pitch bend, aftertouch and mod wheel moves (SQ7), one with Macro track settings and recorded macro moves (SQ8) |
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
-| Multi Edit settings (§13: ~ fields, the 0/1/2 routing words and the macro part words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |
 | Slow Delay between raw 91 and 126 (five points read; MIDI can't set it above 63) | A written bank with Delay at those raws in Slow mode, read off the screen |
 | Ribbon value meanings at 0x54E–0x56C (layout confirmed by the SysEx spec; keyboard model only, the Desktop has no ribbon) | A keyboard Leviasynth patch from INIT with every ribbon setting at a distinct value |
 | Microtuning tables, arp phrases (§14) | A backup after making one custom tuning and one user phrase |

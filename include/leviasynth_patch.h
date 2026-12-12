@@ -463,25 +463,32 @@ typedef struct {
     uint8_t  favourite;        /* 0x40 */
     uint8_t  colour;           /* 0x41 */
     char     patch_type[2];    /* 0x42 "FM"; the Multi settings start at 0x44 */
-    int16_t  keysplit_mode;    /* 0x44 0 Dual, 1 KeySplit (inferred from the manual) */
-    int16_t  velocity_split;   /* 0x46 0/1 (inferred) */
-    int16_t  lower_max_vel;    /* 0x48 (inferred) */
-    int16_t  upper_min_vel;    /* 0x4A (inferred) */
-    int16_t  lower_level;      /* 0x4C dB*10 + 360 (inferred) */
-    int16_t  upper_level;      /* 0x4E dB*10 + 360 (inferred) */
-    int16_t  lower_fade;       /* 0x50 (inferred) */
-    int16_t  upper_fade;       /* 0x52 (inferred) */
-    int16_t  split_note;       /* 0x54 MIDI note (inferred) */
-    int16_t  crossfade;        /* 0x56 (inferred) */
-    int16_t  lower_octave;     /* 0x58 +4 offset (inferred) */
-    int16_t  upper_octave;     /* 0x5A +4 offset (inferred) */
-    int16_t  balance;          /* 0x5C +-64, 512 = 0 (inferred) */
-    int16_t  routing[5];       /* 0x5E 0/1/2 words: per-part controller routing (unknown) */
-    int16_t  macro_part[8];    /* 0x68 spec MultiMacro: per-macro part assignment */
-    int16_t  lower_pan;        /* 0x78 +-64, 512 = 0 (inferred) */
-    int16_t  upper_pan;        /* 0x7A +-64, 512 = 0 (inferred) */
+    int16_t  keysplit_mode;    /* 0x44 0 Dual, 1 KeySplit */
+    int16_t  velocity_split;   /* 0x46 0/1 (Dual) */
+    int16_t  lower_max_vel;    /* 0x48 */
+    int16_t  upper_min_vel;    /* 0x4A */
+    int16_t  lower_level;      /* 0x4C dB*10 + 360 */
+    int16_t  upper_level;      /* 0x4E dB*10 + 360 */
+    int16_t  lower_fade;       /* 0x50 as shown */
+    int16_t  upper_fade;       /* 0x52 as shown */
+    int16_t  split_note;       /* 0x54 MIDI note (60 = C4) */
+    int16_t  crossfade;        /* 0x56 half the value shown */
+    int16_t  lower_octave;     /* 0x58 +4 offset */
+    int16_t  upper_octave;     /* 0x5A +4 offset */
+    int16_t  balance;          /* 0x5C +-64, 512 = 0 */
+    int16_t  arp_assign;       /* 0x5E 1 Upper, 2 Lower (0 shows Upper) */
+    int16_t  sustain_pedal;    /* 0x60 LEVIA_MULTI_* */
+    int16_t  ribbon;           /* 0x62 LEVIA_MULTI_* */
+    int16_t  pitch_bend;       /* 0x64 LEVIA_MULTI_* */
+    int16_t  mod_wheel;        /* 0x66 LEVIA_MULTI_* */
+    int16_t  macro_part[8];    /* 0x68 Macros 1-8, LEVIA_MULTI_* */
+    int16_t  lower_pan;        /* 0x78 +-64, 512 = 0 */
+    int16_t  upper_pan;        /* 0x7A +-64, 512 = 0 */
     uint8_t  reserved[0x100 - 0x7C];
 } levia_multi_header;
+
+/* Multi part routing (sustain pedal, ribbon, pitch bend, mod wheel, macro parts) */
+enum { LEVIA_MULTI_BOTH = 0, LEVIA_MULTI_UPPER = 1, LEVIA_MULTI_LOWER = 2 };
 #pragma pack(pop)
 LEVIA_STATIC_ASSERT(sizeof(levia_seq_track) == 22, "seq track header size");
 LEVIA_STATIC_ASSERT(sizeof(levia_seq_step) == 18, "seq step header size");
@@ -489,6 +496,7 @@ LEVIA_STATIC_ASSERT(sizeof(levia_seq_note) == 22, "seq note size");
 LEVIA_STATIC_ASSERT(sizeof(levia_multi_entry) == 28, "multi entry size");
 LEVIA_STATIC_ASSERT(sizeof(levia_multi_header) == 256, "multi header size");
 LEVIA_STATIC_ASSERT(offsetof(levia_multi_header, keysplit_mode) == 0x44, "multi mode offset");
+LEVIA_STATIC_ASSERT(offsetof(levia_multi_header, arp_assign) == 0x5E, "multi arp assign offset");
 LEVIA_STATIC_ASSERT(offsetof(levia_multi_header, macro_part) == 0x68, "multi macro offset");
 LEVIA_STATIC_ASSERT(offsetof(levia_multi_header, lower_pan) == 0x78, "multi pan offset");
 

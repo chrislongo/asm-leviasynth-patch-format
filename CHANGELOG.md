@@ -5,6 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **Multi Edit settings confirmed on the synth** (test Multis MT1–MT3): every field at 0x44–0x7A is ✓. New: Crossfade is stored at half the value shown; 0x5E is Arp Assign (1 Upper, 2 Lower), 0x60–0x66 are Sustain Pedal, Ribbon, Pitch Bend, Mod Wheel and 0x68–0x76 the macro parts, all 0 Both, 1 Upper, 2 Lower. Header: `routing[5]` became `arp_assign`, `sustain_pedal`, `ribbon`, `pitch_bend`, `mod_wheel`; new `LEVIA_MULTI_BOTH/UPPER/LOWER`.
 - **Cross-checked against ASM's Leviasynth SysEx Specification** (revision 1.2): it agrees with every patch-body offset. Words that are constant in every saved patch now carry its names: 0x40 favourite flag, 0x44 patch tempo, 0x7E scale key, 0x80 scale edit notes 2–8, osc w50 tap trigger, 0xCCA–0xCD0 bias words. The ribbon layout is confirmed; the Multi header's 0x68–0x76 are the per-macro part words. Header: `build_stamp` → `sys_version` (extension header: `version`), `unknown40` → `favourite`, `tag[4]` → `patch_type[2]` + `patch_tempo`, `unknown7e[8]` → `scale_key` + `scale_note[7]`, `unknown50` → `tap_trigger`, `constantcca[4]` → `bias_env_level`, `bias_attack`, `bias_decay`, `bias_release`; Multi `unknown40` → `favourite`, `tag` → `patch_type`, `routing[13]` → `routing[5]` + `macro_part[8]`.
 - **Sequencer track Mode** decoded at track header +10 (Forward … Random2). Header: `levia_seq_track.unknown10` became `mode`.
 - **Arp ranges confirmed:** Phrase 1–128 (128 = U64), Ratchet 0–127 (a count, not %), Chance 0–100 %.
