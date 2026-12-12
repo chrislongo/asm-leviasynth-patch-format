@@ -11,9 +11,16 @@ Everything here comes from the synth itself and from public sources:
 - the synth's MIDI parameter messages (NRPN), sent and received over its MIDI port;
 - recordings of its audio output;
 - the owner's manual, for parameter names, ranges and list orders;
-- the openly licensed Hydrasynth projects (Edisyn, hydrasynth-editor), which share many tables.
+- the openly licensed Hydrasynth projects (Edisyn, hydrasynth-editor), which share many tables;
+- ASM's Leviasynth SysEx Specification, as a cross-check (below).
 
 ASM's own software and firmware weren't examined, and factory banks aren't published here. A field that can't be settled this way stays open.
+
+## ASM's SysEx specification
+
+ASM's *Leviasynth SysEx Specification* (revision 1.2, 2 December 2026) describes the synth's USB and SysEx transfer protocols and gives the patch and Multi structures as C declarations. It came out after the patch body had been mapped here, and it agrees with every offset in FORMAT.md, including the reserved word at 0x9E6 (its former use was the pad mode) and the order of the ribbon words.
+
+It names fields but mostly doesn't give ranges or list values, and it treats the sequencer data as opaque. So it's used for two things here: confirming the layout, and naming words that never change in a saved patch (favourite flag, patch tempo, scale key and edit notes, tap trigger, the bias words). Those are marked "(spec)" in FORMAT.md. Where a screen reading and the spec's name differ (oscillator w32), the screen reading is kept. The transfer protocols are outside the scope of these file-format notes.
 
 ## The loop
 
@@ -103,9 +110,9 @@ The README's [Help wanted](README.md#help-wanted) section lists these for contri
 | 0x9E6, now marked reserved | Always 0; a written probe at 1 and 3 showed nothing, and the pad Play / Step Seq button isn't saved. Only a patch where it isn't 0 would reopen it |
 | Sequencer leftovers (§12.1): track header +19 and +20, the note element's +10 and flags, the recorded lanes, the 0x00 and Macro (0x1E) records | One patch with recorded pitch bend, aftertouch and mod wheel moves (SQ7), one with Macro track settings and recorded macro moves (SQ8) |
 | Velocity curves and keyscale curves other than Linear | Recorded test tones as for CAL 5 with the curve set |
-| Multi Edit settings (§13: ~ fields and the 0/1/2 routing words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |
+| Multi Edit settings (§13: ~ fields, the 0/1/2 routing words and the macro part words) | One Multi from INIT with every Multi Edit setting at a distinct value: KeySplit mode with split, crossfade, octaves, levels, balance, pans and the page 3 routing all set; a second in Dual mode with Velocity Split, Max/Min and Fades |
 | Slow Delay between raw 91 and 126 (five points read; MIDI can't set it above 63) | A written bank with Delay at those raws in Slow mode, read off the screen |
-| Ribbon settings at 0x54E–0x56C (inferred; keyboard model only, the Desktop has no ribbon) | A keyboard Leviasynth patch from INIT with every ribbon setting at a distinct value |
+| Ribbon value meanings at 0x54E–0x56C (layout confirmed by the SysEx spec; keyboard model only, the Desktop has no ribbon) | A keyboard Leviasynth patch from INIT with every ribbon setting at a distinct value |
 | Microtuning tables, arp phrases (§14) | A backup after making one custom tuning and one user phrase |
 
 ## Lessons

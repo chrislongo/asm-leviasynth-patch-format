@@ -233,4 +233,4 @@ Oscillator parameter index (0–13): 0 Initial Level, 1 ENV Level, 2 Pitch, 3 Ra
 Multi header 0x44 ~ · 0 Dual · 1 KeySplit (from the manual's Multi Edit page 1; not yet read off the synth)
 
 ## Multi controller routing
-Multi header 0x5E–0x76 ? · values 0, 1, 2 · the manual's lists are Both / Upper / Lower (sustain, ribbon, pitch bend, mod wheel) and Upper / Lower (arp assign); which word is which, and the order, aren't known yet
+Multi header 0x5E–0x66 ? (0x68–0x76 are the macro part words) · values 0, 1, 2 · the manual's lists are Both / Upper / Lower (sustain, ribbon, pitch bend, mod wheel) and Upper / Lower (arp assign); which word is which, and the order, aren't known yet

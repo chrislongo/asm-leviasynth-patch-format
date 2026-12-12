@@ -4,7 +4,7 @@
 
 Documentation of the **ASM Leviasynth** (Ashun Sound Machines) patch files: single banks (`.Leviasynth`), Multi banks (`.Leviasynthmulti`) and backups (`.Leviasynthbackup`), written so that people, and coding agents, can build their own ASM Leviasynth viewers, librarians, editors and converters.
 
-It's a clean-room effort: everything comes from patches saved on the synth, readings off its screen and its MIDI parameter messages (NRPN), with the owner's manual and the open Hydrasynth projects for names and tables. [METHOD.md](METHOD.md) describes how, so anyone can check a claim or extend it the same way. The C headers in [`include/`](include) are the same layout in a form a compiler can check, and [`tests/`](tests) runs the documented screen readings through them.
+It's a clean-room effort: everything comes from patches saved on the synth, readings off its screen and its MIDI parameter messages (NRPN), with the owner's manual and the open Hydrasynth projects for names and tables. ASM's Leviasynth SysEx Specification (revision 1.2), published later, confirms the patch layout and names a few dormant fields ([METHOD.md](METHOD.md#asms-sysex-specification)). [METHOD.md](METHOD.md) describes how, so anyone can check a claim or extend it the same way. The C headers in [`include/`](include) are the same layout in a form a compiler can check, and [`tests/`](tests) runs the documented screen readings through them.
 
 > ASM, Leviasynth and Hydrasynth are trademarks of Ashun Sound Machines. This is an independent project.
 
@@ -26,7 +26,7 @@ It's a clean-room effort: everything comes from patches saved on the synth, read
 
 ## Status
 
-The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 in every patch seen). Every other body field is confirmed on the hardware, apart from the build stamp and the `"FM"` tag, and the ribbon settings at 0x54E–0x56C, which are inferred from the Hydrasynth layout. The rest of the body is reserved space that's zero or constant in every patch seen. Confidence is marked on every field:
+The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 in every patch seen). Every other body field is confirmed on the hardware or by ASM's SysEx specification. The ribbon settings at 0x54E–0x56C have a confirmed layout, but their values haven't been read on a keyboard model, and a few words named by the spec (favourite flag, patch tempo, scale edit notes, bias) never change in a saved patch. The rest of the body is reserved space that's zero in every patch seen. Confidence is marked on every field:
 
 - **✓** checked on the hardware, or by several independent checks
 - **~** strong inference (consistent across the whole corpus, but not read off the screen)
@@ -47,7 +47,7 @@ The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 
 | Writing banks (no checksum; written files load on the synth) | ✓ |
 | Oscillator behaviour: loudness, FM depth (normal and Vintage Digital), feedback, velocity, keyscale, decay-curve shapes (measured from recordings) | ✓ |
 | Mod matrix (32 routes) and macros (8 × 8), including macro name presets | ✓ |
-| Ribbon controller (keyboard model) | ~ (from the Hydrasynth layout) |
+| Ribbon controller (keyboard model) | layout ✓ (SysEx spec), values ~ |
 | Sequencer tracks: track settings, steps and step settings, notes, velocities, chords (extension chunk after byte 5120) | ✓ (lanes, Macro track ?) |
 | `.Leviasynthmulti` Multi banks: container, Upper/Lower patches | ✓ (Multi Edit settings ~) |
 | `.Leviasynthbackup`: archive layout, banks, Multis | ✓ (microtunings, arp phrases not decoded) |
@@ -60,12 +60,12 @@ Everything here was worked out on one **Leviasynth Desktop**, so some parts of t
 
 | Area | What's missing | Who can help | What would settle it |
 |---|---|---|---|
-| **Ribbon** (keyboard Leviasynth) | The Desktop has no ribbon, so nothing about its settings has been seen in a file. The ribbon settings are placed at 0x54E–0x56C from the Hydrasynth layout and the patches that use the ribbon (FORMAT.md §6), but none has been read off a screen. | Owners of the keyboard Leviasynth | A patch from INIT with each ribbon setting (mode, keyspan, octave, hold, quantize, glide, wheel volume, scale) at a distinct value, plus the screen values |
+| **Ribbon** (keyboard Leviasynth) | The Desktop has no ribbon, so nothing about its settings has been seen in a file. The layout of the ribbon settings at 0x54E–0x56C is confirmed by ASM's SysEx specification (FORMAT.md §6), but no value has been read off a screen. | Owners of the keyboard Leviasynth | A patch from INIT with each ribbon setting (mode, keyspan, octave, hold, quantize, glide, wheel volume, scale) at a distinct value, plus the screen values |
 | **Sequencer** (§12.1) | Track Rate, Length, Mode, Transpose, Swing and Step Offset and every step setting (Gate, MultiTrig, Drift, Probability, E. Deviation, Mute) are decoded. Still open: track header +19 and +20, the lanes that hold recorded aftertouch, pitch bend or mod wheel, the Macro track record (0x1E) and the 0x00 record. | Anyone | One patch with recorded controller moves, and one with Macro track settings and recorded macro moves |
-| **Multi Edit** (§13) | The Multi settings are placed from the manual and need checking on the synth; the 13 routing words at 0x5E–0x76 aren't decoded. | Anyone | Two Multis from INIT with every Multi Edit setting at a distinct value: one in KeySplit mode, one in Dual mode with Velocity Split |
+| **Multi Edit** (§13) | The Multi settings are placed from the manual and need checking on the synth; the five routing words at 0x5E–0x66 and the eight macro part words at 0x68–0x76 aren't decoded. | Anyone | Two Multis from INIT with every Multi Edit setting at a distinct value: one in KeySplit mode, one in Dual mode with Velocity Split |
 | **Backups** (§14) | The microtuning tables and the user arp phrase file. | Anyone | A backup made after creating one custom tuning (distinct cent offsets) and one user phrase (a recognisable note pattern) |
 | **Reserved word** | 0x9E6 is 0 in every patch seen and nothing found writes it. A keyboard Leviasynth may use it. | Keyboard owners especially | A patch where 0x9E6 isn't 0, with what was changed |
-| **Other firmware and models** | Everything was checked on firmware 1.2.x. The build stamp (0x00) varies on older factory patches. | Owners of other firmware versions or the keyboard model | INIT saved on your firmware; any field that reads differently from these docs |
+| **Other firmware and models** | Everything was checked on firmware 1.2.x. The system version word (0x00) varies on older factory patches. | Owners of other firmware versions or the keyboard model | INIT saved on your firmware; any field that reads differently from these docs |
 | **Slow envelope Delay above raw 90** | Five points are known (VALUES.md); the steps between them aren't. MIDI can only set Delay up to 63. | Anyone | Delay set by hand at raw values between 91 and 126 in Slow mode, with the screen values |
 
 ## Things worth knowing

@@ -4,6 +4,8 @@
 
 Covers ASM Leviasynth single-bank files (`.Leviasynth`), Multi banks (`.Leviasynthmulti`, §13) and backups (`.Leviasynthbackup`, §14), as written by ASM Manager and ASM Leviasynth Desktop firmware 1.2.x.
 
+ASM's Leviasynth SysEx Specification (revision 1.2, 2 December 2026) gives the same 5120-byte patch layout as a C structure. It agrees with every offset here, and its field names are used below for the few words that are constant in every saved patch, marked "(spec)". See [SysEx spec](METHOD.md#asms-sysex-specification).
+
 **Conventions**
 - All multi-byte values are **little-endian**. Patch fields are **signed 16-bit words** unless noted.
 - Offsets are from the start of the patch (§2 onwards) or the file (§1), in hex.
@@ -40,14 +42,15 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 
 | Offset | Field | |
 |---|---|---|
-| 0x00 | u16 format/build stamp. 0x0078 on 1.2.x saves; varies (0x14xx–0x1Bxx) on older factory patches. Not a checksum | ~ |
+| 0x00 | u16 system version (spec: SysVer). 0x0078 on 1.2.x saves; varies (0x14xx–0x1Bxx) on older factory patches. Not a checksum | ✓ (spec) |
 | 0x02 | u16 storage location = bank·128 + slot | ✓ |
 | 0x04 | name, 20 bytes, NUL-padded | ✓ |
 | 0x18 | author, 20 bytes | ✓ |
 | 0x2C | category, 20 bytes of text (`Pad`, `Keys`, `Bass Lead`, …) | ✓ |
-| 0x40 | always zero | |
+| 0x40 | favourite flag, 1 = favourite (spec). 0 in every patch seen | ~ (spec) |
 | 0x41 | patch colour 1–32 (INIT 16) | ✓ |
-| 0x42 | `"FM"`, in every patch seen | ~ |
+| 0x42 | patch type, 2 bytes: `"FM"` in every patch seen | ✓ (spec) |
+| 0x44 | a patch tempo word (spec: Tempo), separate from the arp tempo at 0x9C4. 0 in every patch seen; copy as read | ~ (spec) |
 | 0x46 | Polyphony ([ENUMS](ENUMS.md#polyphony)) | ✓ |
 | 0x48 | Voice Limit 1–16 (Poly modes) | ✓ |
 | 0x4A | Density 1–16 (Unison modes) | ✓ |
@@ -76,7 +79,8 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 | 0x78 | Key Lock 1–12 = C … B | ✓ |
 | 0x7A | Scale: 0 Custom, 1 Chromatic, 2–38 the manual's preset scales (7 = Lydian), 39–70 the 32 microtuning slots. The screen shows the slot's tuning name: "Micro #n" for an unnamed slot (39 = Micro #1, 50 = Micro #12), or the tuning's own name (on one synth 55 = Diaphonic 12 tone, 70 = W.Carlos Harmonic) | ✓ |
 | 0x7C | Sustain Pedal 0 Sustain, 1 Sostenuto, 2 Mod Only | ✓ |
-| 0x7E–0x8D | always zero | |
+| 0x7E | Scale Key (spec: ScaleKey). 0 in every patch seen | ~ (spec) |
+| 0x80 | 7 × scale edit notes 2–8 (spec: ScaleEditNote2–8), like the ribbon's scale notes at 0x560. 0 in every patch seen | ~ (spec) |
 | 0x8E | 16 × VoiceMod offsets, one per voice (128 = 0) | ✓ |
 | 0xAE | Osc 1 block starts here (§3) | ✓ |
 
@@ -89,7 +93,7 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 | w | Field | | w | Field | |
 |---|---|---|---|---|---|
 | 0 | **Mode** 0 PM, 1 FM, 2 PWM, 3 HTE Sync, 4 PD Square, 5 PD Saw, 6 PD Saw Pulse. Osc 1's is only used in Custom algorithm mode | ✓ | 29–31 | synced release, delay, hold | ✓ |
-| 1 | waveform 0–322 ([ENUMS](ENUMS.md#waveforms)) | ✓ | 32 | Velocity ±64 | ✓ |
+| 1 | waveform 0–322 ([ENUMS](ENUMS.md#waveforms)) | ✓ | 32 | Velocity ±64 (read off the screen; the spec calls this word EnvLevel) | ✓ |
 | 2 | invert waveform 0/1 | ✓ | 33 | attack curve | ✓ |
 | 3 | ratio knob position ([VALUES](VALUES.md#oscillator-ratio-)) | ✓ | 34 | decay curve | ✓ |
 | 4 | semitone −36…+36 | ✓ | 35 | envelope quantize 0–8 ([ENUMS](ENUMS.md#envelope--lfo-quantize)) | ✓ |
@@ -102,7 +106,7 @@ Oscillator *k* (1–8) starts at `0x0AE + 112·(k−1)`: 56 words, beginning wit
 | 11 | pitch mode 0 Semitone, 1 Ratio, 2 Frequency | ✓ | 44 | Velocity > ENV ±64, 512 = 0 | ✓ |
 | 12 | Direct Out 0/1 | ✓ | 45 | stage loop 1 Dly>Atk, 2 Dly>Hold, 3 Dly>Dec (INIT 3) | ✓ |
 | 13 | phase 0–360° | ✓ | 46–49 | trigger sources 1–4 ([ENUMS](ENUMS.md#envelope-trigger-sources)) | ✓ |
-| 14 | ratio fine, ×100 (−5000…10000 = −50.00…+100.00), a **percentage** of the ratio: 2.00:50.00 plays at 3× | ✓ | 50 | always 0 | |
+| 14 | ratio fine, ×100 (−5000…10000 = −50.00…+100.00), a **percentage** of the ratio: 2.00:50.00 plays at 3× | ✓ | 50 | tap trigger (spec: TapTrigger). 0 in every patch seen | ~ (spec) |
 | 15 | cents −50…+50 | ✓ | 51 | keyscale breakpoint, MIDI note (60 = C4) | ✓ |
 | 16 | keytrack, 200 = 0% (300 = 100%) | ✓ | 52 | keyscale Lower Scale 0–1024 = 0–100%. **100 % (INIT) = no scaling**, 0 % = the most | ✓ |
 | 17 / 18 | Solo / Mute 0/1 (saved with the patch) | ✓ | 53 / 54 | keyscale lower / upper curve, 64 = Linear | ✓ |
@@ -212,9 +216,9 @@ The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14;
 
 The delay and reverb field orders match the Hydrasynth's, not the knob order in the manual.
 
-### Macro name presets ✓ and ribbon ~ (0x53E–0x56D)
+### Macro name presets ✓ and ribbon ✓ layout (0x53E–0x56D)
 
-The macro name presets are checked on the synth (below). The ribbon block isn't: the placement follows the Hydrasynth's patch layout, which has the same two blocks right after Post-FX, and the values across about 4,700 patches fit it. The Desktop has no ribbon, so the ribbon words stay at their defaults in patches made on one; see the README's [Help wanted](README.md#help-wanted).
+The macro name presets are checked on the synth (below). The ribbon block was first placed from the Hydrasynth's patch layout, which has the same two blocks right after Post-FX, and the values across about 4,700 patches fit it. The [SysEx spec](METHOD.md#asms-sysex-specification) lists the same sixteen ribbon words in the same order, so the layout is settled; the value meanings (the mode list, the +4 octave offset) still need a keyboard Leviasynth. The Desktop has no ribbon, so the ribbon words stay at their defaults in patches made on one; see the README's [Help wanted](README.md#help-wanted).
 
 | Offset | Field | |
 |---|---|---|
@@ -347,7 +351,7 @@ Route *i* (1–32) is entry *i*−1 in each array. An empty route has source 0, 
 | 0xC68 | 8 × button state 0/1 (the Macro button lit when saved) | ✓ |
 | 0xC78 | 8 × name, 10 bytes each, NUL-terminated (`"Macro 1"` …) | ✓ |
 | 0xCC8 | Octave shift, −3…+3 (saved with the patch in Single mode) | ✓ |
-| 0xCCA | 4 words, always 512 | |
+| 0xCCA | 4 × bias: envelope level, attack, decay, release (spec: BiasEnvLevel, BiasAttack, BiasDecay, BiasRelease). 512 in every patch seen, likely 512 = 0; not on any Desktop page | ~ (spec) |
 | 0xCD2–0x13FF | always zero | |
 
 Assignment *j* (0–7) of macro *m* (0–7) is entry `8·m + j` in each 64-entry array.
@@ -361,7 +365,7 @@ Holds the sequencer: two note tracks and a Macro track. Present on most patches 
 ```
 u32   chunk length (= patch size − 5120)
 u16   12          header size
-u16   copy of patch word 0x00
+u16   version: a copy of patch word 0x00
 char  "ASM\0"
 ...   records: u16 length, u16 type, payload
 ```
@@ -444,7 +448,7 @@ The pieces follow each other in that order. ASM's factory part banks (`… M1-U.
 
 ### Multi header (256 bytes)
 
-0x00–0x43 copy the patch header's layout (§2): build stamp, location (Multi number across the five Multi banks, 0–639), name, author, category, colour at 0x41 and `"FM"`. Then the Multi Edit settings. Their placement comes from the manual's Multi Edit pages and the defaults across the 640 Multis in a backup; they're not yet checked on the synth.
+0x00–0x43 copy the patch header's layout (§2): system version, location (Multi number across the five Multi banks, 0–639), name, author, category, colour at 0x41 and `"FM"`. Then the Multi Edit settings. Their placement comes from the manual's Multi Edit pages and the defaults across the 640 Multis in a backup; they're not yet checked on the synth. The [SysEx spec](METHOD.md#asms-sysex-specification) groups them as 10 words at 0x44, 8 at 0x58, 8 macro words at 0x68 and 2 at 0x78, with 132 reserved bytes after, which fits the placement below.
 
 | Offset | Field | |
 |---|---|---|
@@ -457,7 +461,8 @@ The pieces follow each other in that order. ASM's factory part banks (`… M1-U.
 | 0x56 | Crossfade | ~ |
 | 0x58 / 0x5A | Lower / Upper Octave, +4 offset (4 = 0) | ~ |
 | 0x5C | Balance ±64, 512 = 0 | ~ |
-| 0x5E–0x76 | 13 words of 0/1/2: likely per-part routing (sustain pedal, ribbon, pitch bend, mod wheel, arp assign) and per-macro part assignments | ? |
+| 0x5E–0x66 | 5 words of 0/1/2: likely per-part routing (sustain pedal, ribbon, pitch bend, mod wheel, arp assign) | ? |
+| 0x68–0x76 | 8 words: per-macro part assignment (spec: MultiMacro[8]) | ~ (spec) |
 | 0x78 / 0x7A | Lower / Upper Pan ±64, 512 = 0 | ~ |
 | 0x7C–0xFF | zero in every Multi seen | |
 
