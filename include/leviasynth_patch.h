@@ -424,9 +424,9 @@ typedef struct {
 } levia_seq_track;
 
 /* Step block: this header, then `count` elements, each starting with its own u16 size.
-   Elements under 42 bytes are levia_seq_note; 42 bytes and up are lanes
-   (type byte at +15, bytes +4..+14 leftover memory; longer ones end in u8 0x30, u8 n,
-   then n u16 samples). */
+   Elements under 42 bytes are levia_seq_note; 42 bytes and up are lanes (inferred):
+   type byte at +15, bytes +4..+14 leftover memory, +16 a 48-bit slice mask in a
+   24-byte field, +40 u8 (usually 48), +41 u8 n (the mask's bit count), then n u16 samples. */
 typedef struct {
     uint16_t size;            /* +0  whole block, header included */
     uint16_t unknown2;        /* +2  always 18 */

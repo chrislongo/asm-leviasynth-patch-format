@@ -23,7 +23,7 @@ A brief for an AI agent (or a person) building a tool from these docs: a viewer,
 - **Check Speed Mode before converting times:** Fast uses the Hydrasynth tables, Slow uses the lists in VALUES.md. The polarity differs: envelopes store 0 = Fast, LFOs store 0 = Slow.
 - **Ranges in FORMAT.md are displayed values.** A field shown 0–128 is stored 0–1024 (÷ 8); ±64 and ±128 are stored 0–1024 with 512 = 0 (÷ 8 and ÷ 4). See FORMAT.md, Conventions.
 - **BPM-synced values have their own words** (envelope w9–w13, oscillator w27–w31, LFO w11–w13). When BPM Sync is on, read those; the time and rate words keep their unsynced values.
-- **Sequencer tracks** (FORMAT.md §12.1): skip a track whose +4 flag is 0 even if its step 1 holds a note; walk step blocks and elements by their own size words, and treat elements of 42 bytes and up as lanes, not notes.
+- **Sequencer** (FORMAT.md §12): walk records, step blocks and elements by their own size words. In the note tracks (§12.1), skip a track whose +4 flag is 0 even if its step 1 holds a note, and treat elements of 42 bytes and up as lanes, not notes. A held note appears again in every step it sounds. In the Macro track (§12.2), an empty lane is a 6-byte stub.
 - **Multi banks use 28-byte index entries**, not 12, and backups are ZIPs with every entry stored: read the local headers and you have the banks (FORMAT.md §13–§14).
 - **Unknown values happen.** Factory patches contain values outside documented ranges. Show `?n`, never crash.
 - **Round-tripping:** to write files, copy the original bytes and change only the fields you understand. Keep unknown words, the extension chunk and the bytes after string terminators exactly as read. There's no checksum; keep the bank's byte 0x14 and rebuild the index (FORMAT.md §1).

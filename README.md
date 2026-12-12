@@ -4,7 +4,7 @@
 
 Documentation of the **ASM Leviasynth** (Ashun Sound Machines) patch files: single banks (`.Leviasynth`), Multi banks (`.Leviasynthmulti`) and backups (`.Leviasynthbackup`), written so that people, and coding agents, can build their own ASM Leviasynth viewers, librarians, editors and converters.
 
-It's a clean-room effort: everything comes from patches saved on the synth, readings off its screen and its MIDI parameter messages (NRPN), with the owner's manual and the open Hydrasynth projects for names and tables. ASM's Leviasynth SysEx Specification (revision 1.2), published later, confirms the patch layout and names a few dormant fields ([METHOD.md](METHOD.md#asms-sysex-specification)). [METHOD.md](METHOD.md) describes how, so anyone can check a claim or extend it the same way. The C headers in [`include/`](include) are the same layout in a form a compiler can check, and [`tests/`](tests) runs the documented screen readings through them.
+It's a clean-room effort: everything comes from patches saved on the synth, readings off its screen, its MIDI output and recordings of its audio, with the owner's manual and the open Hydrasynth projects for names and tables. ASM's Leviasynth SysEx Specification (revision 1.2), published later, confirms the patch layout and names a few dormant fields ([METHOD.md](METHOD.md#asms-sysex-specification)). [METHOD.md](METHOD.md) describes how, so anyone can check a claim or extend it the same way. The C headers in [`include/`](include) are the same layout in a form a compiler can check, and [`tests/`](tests) runs the documented screen readings through them.
 
 > ASM, Leviasynth and Hydrasynth are trademarks of Ashun Sound Machines. This is an independent project.
 
@@ -61,7 +61,7 @@ Everything here was worked out on one **Leviasynth Desktop**, so some parts of t
 | Area | What's missing | Who can help | What would settle it |
 |---|---|---|---|
 | **Ribbon** (keyboard Leviasynth) | The Desktop has no ribbon, so nothing about its settings has been seen in a file. The layout of the ribbon settings at 0x54E–0x56C is confirmed by ASM's SysEx specification (FORMAT.md §6), but no value has been read off a screen. | Owners of the keyboard Leviasynth | A patch from INIT with each ribbon setting (mode, keyspan, octave, hold, quantize, glide, wheel volume, scale) at a distinct value, plus the screen values |
-| **Sequencer** (§12.1–12.2) | Track Rate, Length, Mode, Transpose, Swing and Step Offset and every step setting (Gate, MultiTrig, Drift, Probability, E. Deviation, Mute) are decoded. Recorded poly aftertouch and the SEQ Settings record (0x00) are decoded. The Macro track (record 0x1E), its settings and recorded moves, is decoded. Still open: the lane elements found in three factory patches. | Anyone | Whatever fills the lane elements in factory A60, D15 and M1-U 3 |
+| **Sequencer** (§12) | SEQ Settings, both note tracks with every track and step setting, notes, recorded poly aftertouch, and the Macro track's settings and recorded moves are decoded. Still open: a few bytes in the note element and the Macro track, and what fills the note-track lanes, which only three factory patches use (they may come from a keyboard model's own wheels or ribbon). | Anyone | Whatever fills the lane elements in factory A60, D15 and M1-U 3 |
 | **Backups** (§14) | The microtuning tables and the user arp phrase file. | Anyone | A backup made after creating one custom tuning (distinct cent offsets) and one user phrase (a recognisable note pattern) |
 | **Reserved word** | 0x9E6 is 0 in every patch seen and nothing found writes it. A keyboard Leviasynth may use it. | Keyboard owners especially | A patch where 0x9E6 isn't 0, with what was changed |
 | **Other firmware and models** | Everything was checked on firmware 1.2.x. The system version word (0x00) varies on older factory patches. | Owners of other firmware versions or the keyboard model | INIT saved on your firmware; any field that reads differently from these docs |
@@ -99,9 +99,10 @@ Data in these docs comes from:
 
 | Source | Used for | License |
 |---|---|---|
-| Patches saved on an ASM Leviasynth Desktop (firmware 1.2.x), readings off its screen, and its MIDI (NRPN) output | Byte layout, scalings, all ✓ marks ([VERIFICATION.md](VERIFICATION.md)) | Own observations |
+| Patches saved on an ASM Leviasynth Desktop (firmware 1.2.x), readings off its screen, its MIDI output (NRPN and sequencer notes) and audio recordings | Byte layout, scalings, all ✓ marks ([VERIFICATION.md](VERIFICATION.md)) | Own observations |
 | *ASM Leviasynth Desktop Owner's Manual*, v1.2.1, Ashun Sound Machines | Parameter names, ranges and list orders (waveforms, filter types, mod sources and destinations) | Referenced, not copied |
 | [privatepublic-de/hydrasynth-editor](https://github.com/privatepublic-de/hydrasynth-editor), `src/params/generated.ts` (`DISPLAY_TABLES`, `CHOICE_TABLES`), commit `7b8df27` | Display tables for times and FX values, the Hydrasynth field order (envelopes, LFOs, delay, reverb), and the per-type FX parameter layout | MIT |
+| *ASM Leviasynth SysEx Specification*, revision 1.2 (2 December 2026), Ashun Sound Machines | Cross-check of the patch and Multi layouts, names of the words that never change in a saved patch, and the USB protocol used to write test patches ([METHOD.md](METHOD.md#asms-sysex-specification)) | Referenced, not copied |
 | [eclab/edisyn](https://github.com/eclab/edisyn), `edisyn/synth/asmhydrasynth/` (`ASMHydrasynth.java`, `info/SysexPatchFormat.txt`) | Hydrasynth lists and patch layout, used for cross-checks (delay type order, quantize labels). It's also the original source of hydrasynth-editor's tables | Apache-2.0 |
 
 ## Contributing

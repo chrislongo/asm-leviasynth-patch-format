@@ -308,7 +308,7 @@ Recorded test tones (CAL 1–4): A3 unless noted, sine carrier (Osc 1, ratio 1) 
 
 Note: the first rounds had keyscale Lower/Upper at 0 %, which is the strongest scaling (100 % is none). It scales all those readings by the same factor at A3, so the shape of the curves stands, but the absolute constant (7.33) comes from the A2 readings at 100 %. With keyscale at 0 %, ratio 1 at level 64 read 1.01 / 1.63 / 1.18 / 0.54 on A2 / A3 / A4 / A5.
 
-## Sequencer
+## Sequencer: note tracks
 
 Four test patches, each step-recorded from INIT on firmware 1.2.x, then saved and exported:
 
@@ -324,10 +324,6 @@ Track and step settings (SQ5, SQ6), set from INIT and photographed:
 | Setting | Stored | Screen |
 |---|---|---|
 | Track 1 / Track 2: Rate, Length, Transpose, Swing, Step Offset (track header +0, +2, +6, +8, +14) | 9, 12, 5, 60, 3 / 10, 8, −4, 55, 0 | 1/8, 12, +5, 60 %, +3 / 1/16, 8, −4, 55 %, 0 |
-
-Track Mode (track header +10): Track 1 set to ZigZag alone stores 4, with the Mode list on screen reading Forward, Backward, FW & BW, FW2 & BW2, ZigZag, Random Once, Random, Random2.
-
-Length is stored as shown. Track 2 was set to 8 because the Length knob wouldn't select 7; step recording can still produce other lengths (SQ3 stored 9).
 | Steps 1–4 Gate (step +4) | 72, 57, 85, 101 | 72 %, 57 %, 85 %, 101 % |
 | Steps 1–4 MultiTrig (+6) | 5, 9, 3, 9 | 5, 9, 3, 9 |
 | Steps 1–4 Drift (+8) | 30, −45, 27, −40 | 30, −45, 27, −40 |
@@ -335,10 +331,66 @@ Length is stored as shown. Track 2 was set to 8 because the Length knob wouldn't
 | Steps 1–4 E. Deviation (+12) | 18, 28, 46, 60 | 18 %, 28 %, 46 %, 60 % |
 | Steps 1–4 Mute (+14) | 0, 1, 0, 1 | PLAY, MUTE, PLAY, MUTE |
 
+Track Mode (track header +10): Track 1 set to ZigZag alone stores 4, with the Mode list on screen reading Forward, Backward, FW & BW, FW2 & BW2, ZigZag, Random Once, Random, Random2.
+
+Length is stored as shown. Track 2 was set to 8 because the Length knob wouldn't select 7; step recording can still produce other lengths (SQ3 stored 9).
+
 - With the first patch playing, the synth's MIDI output sent note 72 at velocity 74 on its channel: the stored note and velocity are the MIDI values.
 - All 374 tracks in the factory banks and a full backup parse exactly to their ends with the §12.1 layout.
 
-## Macro track settings
+## Sequencer: SEQ Settings (record 0x00)
+
+The written 8-step patch, saved on the synth after changing SEQ Settings page 1 and muting Track 2:
+
+| Setting | Before | After | Word |
+|---|---|---|---|
+| Time Signature | 4/4 | 7/8 | w1 3 → 22 |
+| Overdub | On | Off | w2 1 → 0 |
+| Play Reset LFO | On | Off | w3 1 → 0 |
+| ChordScale Pos | Pre-SEQ | Post-SEQ | w5 0 → 1 |
+| Play Mode | Parallel | Series | w6 0 → 1 |
+| Gate Mode | MultiTrig First | Gate First | w7 0 → 1 |
+| Track 2 On | on | muted | nothing changed |
+
+## Sequencer: note release velocity
+
+A written patch (Seq+10) with eight notes, note +10 set to 0, 16, 32, 48, 64, 80, 96, 108, played with Arp Seq TX on. The MIDI output, beside the same sequence with every +10 at 64:
+
+| Note +10 | 0 | 16 | 32 | 48 | 64 | 80 | 96 | 108 |
+|---|---|---|---|---|---|---|---|---|
+| note-off velocity sent | 0 | 16 | 32 | 48 | 64 | 80 | 96 | 108 |
+
+Note-on times (150 ms apart at 100 BPM, 1/16) and lengths (75 ms, gate 50 %) were the same in both.
+
+The same sequence written with track header +19 at 2 and 3, and +20 at 8 and 4, played identically (MIDI output captured) and showed the same step settings.
+
+## Sequencer: recorded poly aftertouch
+
+A held C5 recorded in real time while poly aftertouch was sent over USB MIDI as 0, 16, 32 … 127 … 16, 0. The note's copy in each step carries the samples that fell in that step:
+
+| Step | +16 mask | Set slices | *n* | Values |
+|---|---|---|---|---|
+| 37 | 0x00004020 | 5, 14 | 2 | 16, 32 |
+| 38 | 0x00001088 | 3, 7, 12 | 3 | 32, 48, 64 |
+| 41 | 0x00001088 | 3, 7, 12 | 3 | 112, 127, 112 |
+| 44 | 0x00002090 | 4, 7, 13 | 3 | 64, 48, 32 |
+
+In all 34 curves seen (factory and recorded) the mask's bit count equals *n*. The channel aftertouch, pitch bend and mod wheel notes recorded in the same pass stored no data.
+
+## Sequencer: recorded Macro moves
+
+Macro 1 turned slowly up, then Macro 2 down, recorded in real time on the Macro track alone (Track 1 not armed):
+
+| Steps | Lane 1 (Macro 1) | Lane 2 (Macro 2) |
+|---|---|---|
+| 1–8 | 100 → 198, 5–19 samples per step | empty |
+| 9–10 | 198, one sample | empty |
+| 11–18 | 198, one sample | 100 → 0, 1–22 samples per step |
+| 19–32 | 198, one sample | empty |
+
+All 54 lanes with samples have a mask whose bit count equals the sample count, and every mask bit is below 48. Lanes 3–16 stayed empty in every step.
+
+## Sequencer: Macro track settings
 
 Read on the synth and compared with the 0x1E header:
 
@@ -354,45 +406,6 @@ Read on the synth and compared with the 0x1E header:
 | Bit Redux | 24 | w5 1 |
 | MIDI RX / TX | 2 / 1 | w11 0x0102 |
 | Local | Upper | w12 2 (default Global = 1) |
-
-## Recorded poly aftertouch
-
-A held C5 recorded in real time while poly aftertouch was sent over USB MIDI as 0, 16, 32 … 127 … 16, 0. The note's copy in each step carries the samples that fell in that step:
-
-| Step | +16 mask | Set slices | *n* | Values |
-|---|---|---|---|---|
-| 37 | 0x00004020 | 5, 14 | 2 | 16, 32 |
-| 38 | 0x00001088 | 3, 7, 12 | 3 | 32, 48, 64 |
-| 41 | 0x00001088 | 3, 7, 12 | 3 | 112, 127, 112 |
-| 44 | 0x00002090 | 4, 7, 13 | 3 | 64, 48, 32 |
-
-In all 34 curves seen (factory and recorded) the mask's bit count equals *n*. The channel aftertouch, pitch bend and mod wheel notes recorded in the same pass stored no data.
-
-## Sequencer note release velocity
-
-A written patch (Seq+10) with eight notes, note +10 set to 0, 16, 32, 48, 64, 80, 96, 108, played with Arp Seq TX on. The MIDI output, beside the same sequence with every +10 at 64:
-
-| Note +10 | 0 | 16 | 32 | 48 | 64 | 80 | 96 | 108 |
-|---|---|---|---|---|---|---|---|---|
-| note-off velocity sent | 0 | 16 | 32 | 48 | 64 | 80 | 96 | 108 |
-
-Note-on times (150 ms apart at 100 BPM, 1/16) and lengths (75 ms, gate 50 %) were the same in both.
-
-The same sequence written with track header +19 at 2 and 3, and +20 at 8 and 4, played identically (MIDI output captured) and showed the same step settings.
-
-## SEQ Settings (record 0x00)
-
-The written 8-step patch, saved on the synth after changing SEQ Settings page 1 and muting Track 2:
-
-| Setting | Before | After | Word |
-|---|---|---|---|
-| Time Signature | 4/4 | 7/8 | w1 3 → 22 |
-| Overdub | On | Off | w2 1 → 0 |
-| Play Reset LFO | On | Off | w3 1 → 0 |
-| ChordScale Pos | Pre-SEQ | Post-SEQ | w5 0 → 1 |
-| Play Mode | Parallel | Series | w6 0 → 1 |
-| Gate Mode | MultiTrig First | Gate First | w7 0 → 1 |
-| Track 2 On | on | muted | nothing changed |
 
 ## Multi Edit settings
 

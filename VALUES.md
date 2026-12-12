@@ -105,7 +105,7 @@ shown = 0.25            if r < 0.5
 
 Ratio fine (shown after the colon, `1.00:0.00`) is w14 / 100.
 
-## LFO rate
+## LFO rate ✓
 
 **Slow mode** (Speed Mode = 0): three straight stretches.
 
@@ -155,6 +155,10 @@ The fit is within about 7 % from level 16 to 128 and from 110 Hz to 2 kHz. At fu
 |---|---|---|---|---|---|---|
 | β (rad) | 0.020 | 0.055 | 0.180 | 0.545 | 2.70 | noisy, doesn't fit the model |
 
+**Feedback scales with level.** Below about 80 %, β grows in proportion to the oscillator's own level: at 40 % it is 0.10 / 0.19 / 0.39 at level 32 / 64 / 128; at 60 %, 0.28 / 0.58 / 1.19.
+
+**A modulator's feedback barely reaches its carrier.** With a feedback oscillator modulating another, the carrier's spectrum shows a much smaller effective β than the oscillator has alone: at level 64, 60 % / 80 % give ≈ 0.10 / 0.30 in the chain against 0.58 / 2.9 alone.
+
 **Decay curve shapes.** Time to fall by each amount, for a 4.09 s decay to zero (raw 688):
 
 | Curve | −6 dB | −12 dB | −20 dB | −30 dB | −40 dB |
@@ -166,10 +170,6 @@ The fit is within about 7 % from level 16 to 128 and from 110 Hz to 2 kHz. At fu
 | Exp 64 (128) | 0.22 | 0.40 | 0.64 | 1.02 | 1.76 |
 
 Exp 48 is closest to a straight line in dB (a constant fall in dB per second). Exp 32, the INIT default, holds the level up for the first second or so; Exp 64 drops fast and then trails off.
-
-**Feedback scales with level.** Below about 80 %, β grows in proportion to the oscillator's own level: at 40 % it is 0.10 / 0.19 / 0.39 at level 32 / 64 / 128; at 60 %, 0.28 / 0.58 / 1.19.
-
-**A modulator's feedback barely reaches its carrier.** With a feedback oscillator modulating another, the carrier's spectrum shows a much smaller effective β than the oscillator has alone: at level 64, 60 % / 80 % give ≈ 0.10 / 0.30 in the chain against 0.58 / 2.9 alone.
 
 **Velocity.** An oscillator's Velocity +64 (the maximum) gives, relative to velocity 127:
 

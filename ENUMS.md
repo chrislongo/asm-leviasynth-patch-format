@@ -121,7 +121,13 @@ Pre/Post-FX +14 (Compressor only) ✓ (all but 0 checked) · 0 Off · 1 BPM Duck
 0x9E8 ✓ (all three read) · 0 Chromatic Piano · 1 Chromatic Scale · 2 Scale Only. Higher codes show Scale Only
 
 ## Sequencer track mode
-Track header +10 ✓ (0 and 4 read; the order is the screen's) · 0 Forward · 1 Backward · 2 FW & BW · 3 FW2 & BW2 · 4 ZigZag · 5 Random Once · 6 Random · 7 Random2
+Note track header +10 and Macro track w6 ✓ (0, 1 and 4 read; the order is the screen's) · 0 Forward · 1 Backward · 2 FW & BW · 3 FW2 & BW2 · 4 ZigZag · 5 Random Once · 6 Random · 7 Random2
+
+## SEQ Settings
+Record 0x00 ✓ · Time Signature (w1): 0–15 = 1/4 … 16/4, 16–31 = 1/8 … 16/8, 32–47 = 1/16 … 16/16 · Overdub, Play Reset LFO (w2, w3): 0 Off · 1 On · ChordScale Pos (w5): 0 Pre-SEQ · 1 Post-SEQ · Play Mode (w6): 0 Parallel · 1 Series · Gate Mode (w7): 0 MultiTrig First · 1 Gate First
+
+## Macro track
+Record 0x1E header ✓ · S&H (w4): 0 Off, then 1–32 = 32 … 1 · Bit Redux (w5): 0 Off · 1 24 · 2 16 · 3 8 · 4 4 · 5 2 · MIDI (w11): low byte RX, high byte TX, 0 Default or the channel · Local (w12): 0 Off · 1 Global · 2 Upper · 3 Lower
 
 ## Ribbon mode
 0x54E ~ (Hydrasynth list; keyboard model only) · 0 Pitch Bend · 1 Theremin · 2 Mod Only
@@ -139,7 +145,7 @@ Track header +10 ✓ (0 and 4 read; the order is the screen's) · 0 Forward · 1
 ✓ · 0 Sine · 1 Triangle · 2 Saw Up · 3 Saw Down · 4 Square · 5 Pulse 27% · 6 Pulse 13% · 7 S&H · 8 Noise · 9 Random · 10 Step
 
 ## Arp divisions
-0x9C6, manual order ✓ (10 = 1/16 checked) · 0 64' · 1 32' · 2 24' · 3 16' · 4 12' · 5 8' · 6 1/1 · 7 1/2 · 8 1/4 · 9 1/8 · 10 1/16 · 11 1/32 · 12 1/1T · 13 1/2T · 14 1/4T · 15 1/8T · 16 1/16T · 17 1/32T
+0x9C6, the note tracks' Rate (track header +0) and the Macro track's Rate (w0), manual order ✓ (6 = 1/1, 9 = 1/8, 10 = 1/16 checked) · 0 64' · 1 32' · 2 24' · 3 16' · 4 12' · 5 8' · 6 1/1 · 7 1/2 · 8 1/4 · 9 1/8 · 10 1/16 · 11 1/32 · 12 1/1T · 13 1/2T · 14 1/4T · 15 1/8T · 16 1/16T · 17 1/32T
 
 ## Arp modes
 0x9D0, manual order (0 Up and 8 Phrase checked) ✓ · 0 Up · 1 Down · 2 Up/Dn · 3 Up&Dn · 4 Order · 5 RandOnce · 6 Random · 7 Chord · 8 Phrase

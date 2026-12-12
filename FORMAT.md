@@ -268,18 +268,18 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | w | Field | |
 |---|---|---|
 | 0 | wave 0–10 ([ENUMS](ENUMS.md#lfo-waves)) | ✓ |
-| 1 | rate ([VALUES](VALUES.md#lfo-rate)) | ✓ |
+| 1 | rate ([VALUES](VALUES.md#lfo-rate-)) | ✓ |
 | 2 | BPM Sync 0/1 | ✓ |
 | 3 | trig sync 0 Poly, 1 Single, 2 Off | ✓ |
 | 4 | Speed Mode 0 Slow, 1 Fast | ✓ |
-| 5 | delay 0–127, Hydrasynth table t13 (raw 1 showed 2 ms) | ✓ |
+| 5 | delay 0–127, Hydrasynth table t13 in Fast mode ([VALUES](VALUES.md#display-tables-shared-with-the-hydrasynth-) for Slow) | ✓ |
 | 6 | fade-in 0–127, 100 ms per step | ✓ |
 | 7 | quantize 0–8 | ✓ |
 | 8 | phase 0–360° | ✓ |
 | 9 | phase stagger 0–360° | ✓ |
 | 10 | level 0–128 | ✓ |
-| 11 | synced rate ([VALUES](VALUES.md#lfo-rate)); INIT 20 = 1/1 | ✓ |
-| 12–13 | synced delay, synced fade-in ([VALUES](VALUES.md#lfo-rate)) | ✓ |
+| 11 | synced rate ([VALUES](VALUES.md#lfo-rate-)); INIT 20 = 1/1 | ✓ |
+| 12–13 | synced delay, synced fade-in ([VALUES](VALUES.md#lfo-rate-)) | ✓ |
 | 14 | steps 2–64 | ✓ |
 | 15 | smooth 0–127 | ✓ |
 | 16 | one-shot 0 Off, 1 On, 2 Step | ✓ |
@@ -308,7 +308,7 @@ LFO *k* starts at `0x690 + 164·(k−1)`: 82 words. LFO 1 is pre-wired to the di
 | 0x9DE | Entropy Shuffle: 0 Off, then V1.01–1.20 … V4.01–4.20 (1–80), V5.01–5.05 … V8.01–8.05 (81–100); V2.03 = 23 | ✓ |
 | 0x9E0 / 0x9E2 | Arp On / Latch | ✓ |
 | 0x9E4 | Arp Clock Lock 0/1 (INIT 1 = On) | ✓ |
-| 0x9E6 | reserved: 0 in every patch seen; a probe at 1 and 3 showed nowhere, and the pad Play / Step Seq button isn't saved here (or anywhere in the patch). Copy as read | |
+| 0x9E6 | reserved: 0 in every patch seen; a probe at 1 and 3 showed nothing, and the pad Play / Step Seq button isn't saved here (or anywhere in the patch). Copy as read | |
 | 0x9E8 | Pad Play Mode 0 Chromatic Piano, 1 Chromatic Scale, 2 Scale Only ([ENUMS](ENUMS.md#pad-play-mode)) | ✓ |
 | 0x9EA | Pad Key 0 = C … 11 = B | ✓ |
 | 0x9EC | Pad Scale: the Scale list (0x7A) without Custom and Chromatic, so code + 2 is the 0x7A code (INIT 15 = Dorian, 11 = Whole Tone, 13 = Half Diminished) | ✓ |
@@ -360,7 +360,7 @@ Assignment *j* (0–7) of macro *m* (0–7) is entry `8·m + j` in each 64-entry
 
 ## 12. Extension chunk (byte 5120 to the end of the patch) ✓ structure
 
-Holds the sequencer: two note tracks and a Macro track. Present on most patches saved by firmware 1.2.x (422 bytes by default) and on factory patches that carry sequences; some user patches are a bare 5120 bytes. Copy it unchanged when writing: files that keep it load and sound the same.
+Holds the sequencer: the SEQ Settings, two note tracks and the Macro track. Present on most patches saved by firmware 1.2.x (422 bytes by default) and on factory patches that carry sequences; some user patches are a bare 5120 bytes. Copy it unchanged when writing: files that keep it load and sound the same.
 
 ```
 u32   chunk length (= patch size − 5120)
@@ -448,7 +448,7 @@ A note held across several steps is stored again in every step it sounds; the cu
 
 A chord stores one note element per note in the same step block, the last-played note first.
 
-**Lane elements, 42 bytes and up.** Every step block ends with two of them; their type byte at +15 is 2 and 4 (3, 5 and others occur in factory sequences). Bytes +4…+14 hold leftover memory (copies of nearby record bytes), not data. Longer lanes end with u8 0x30, u8 count *n* and *n* u16 samples near 2012. Only three factory patches have them (A60, D15, M1-U 3); recording pitch bend, mod wheel or channel aftertouch didn't produce them, so what fills them is unknown.
+**Lane elements, 42 bytes and up** ~. Every step block ends with two of them; their type byte at +15 is 2 and 4 (3, 5 and others occur in factory sequences). Bytes +4…+14 hold leftover memory (copies of nearby record bytes), not data. They store samples the same way as the Macro track's lanes (§12.2): +16 is a 48-bit slice mask in a 24-byte field, +40 a u8 that is usually 48, +41 the count *n* (the mask's bit count, in all 1,360 factory lanes), then *n* u16 samples (near 2012 in M1-U 3). Only three factory patches have samples in them (A60, D15, M1-U 3). Recording pitch bend, mod wheel or channel aftertouch over MIDI didn't fill them, so what they hold is unknown; a keyboard model's own wheels or ribbon are the likely source.
 
 ### 12.2 Macro track (record 0x1E) ✓
 
