@@ -407,8 +407,8 @@ typedef struct {
     uint16_t length2;         /* +12 same as length */
     int16_t  step_offset;     /* +14 */
     uint8_t  unknown16[3];    /* +16 always 0 */
-    uint8_t  unknown19;       /* +19 1 by default, 2 or 3 on some factory tracks */
-    uint16_t unknown20;       /* +20 16 on nearly every track; not the length */
+    uint8_t  unknown19;       /* +19 1 by default, 2 or 3 on some factory tracks; no audible effect, copy as read */
+    uint16_t unknown20;       /* +20 16 on nearly every track; no audible effect, copy as read */
 } levia_seq_track;
 
 /* Step block: this header, then `count` elements, each starting with its own u16 size.
@@ -433,7 +433,7 @@ typedef struct {
     uint16_t note;            /* +4  MIDI note number */
     uint16_t unknown6;
     uint16_t velocity;        /* +8  1-127 */
-    uint16_t unknown10;       /* +10 64 when step-recorded */
+    uint16_t release_velocity;/* +10 note-off velocity 0-127, 64 when step-recorded */
     uint8_t  flags[3];        /* +12 step-recorded: 1, 2, 2 */
     uint8_t  has_curve;       /* +15 1 when a pressure curve follows */
     uint8_t  unknown16[4];

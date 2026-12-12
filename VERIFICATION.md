@@ -338,6 +338,18 @@ Length is stored as shown. Track 2 was set to 8 because the Length knob wouldn't
 - With the first patch playing, the synth's MIDI output sent note 72 at velocity 74 on its channel: the stored note and velocity are the MIDI values.
 - All 374 tracks in the factory banks and a full backup parse exactly to their ends with the §12.1 layout.
 
+## Sequencer note release velocity
+
+A written patch (Seq+10) with eight notes, note +10 set to 0, 16, 32, 48, 64, 80, 96, 108, played with Arp Seq TX on. The MIDI output, beside the same sequence with every +10 at 64:
+
+| Note +10 | 0 | 16 | 32 | 48 | 64 | 80 | 96 | 108 |
+|---|---|---|---|---|---|---|---|---|
+| note-off velocity sent | 0 | 16 | 32 | 48 | 64 | 80 | 96 | 108 |
+
+Note-on times (150 ms apart at 100 BPM, 1/16) and lengths (75 ms, gate 50 %) were the same in both.
+
+The same sequence written with track header +19 at 2 and 3, and +20 at 8 and 4, played identically (MIDI output captured) and showed the same step settings.
+
 ## Multi Edit settings
 
 Three test Multis written to the synth over USB (the Manager protocol in ASM's SysEx specification), loaded and read off Multi Edit pages 1–3 and the macro page. MT1 is KeySplit, MT2 Dual with Velocity Split, MT3 is MT1 with a new crossfade and routing.

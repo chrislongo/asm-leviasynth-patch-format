@@ -393,8 +393,8 @@ Decoded from step-recorded test patches and checked against every factory sequen
 | +12 | Length again (same as +2) | ✓ |
 | +14 | Step Offset, signed (default 0) | ✓ |
 | +16–+18 | 0 in every track seen | |
-| +19 | u8: 1 by default, 2 or 3 on some factory tracks; not the Mode | ? |
-| +20 | 16 on nearly every track (8 seen); not the length | ? |
+| +19 | u8: 1 by default, 2 or 3 on some factory tracks. Written at 2 and 3, playback, MIDI output and the step settings didn't change; copy as read | ? |
+| +20 | 16 on nearly every track (8 seen). Written at 8 and 4, nothing changed either; copy as read | ? |
 
 Then one **step block** per step of the Length.
 
@@ -421,7 +421,7 @@ Then one **step block** per step of the Length.
 | +2 | 16 | |
 | +4 | MIDI note number. A step-recorded note sent from the synth came out as this note and velocity | ✓ |
 | +8 | velocity 1–127 | ✓ |
-| +10 | 64 on step-recorded notes; 21–76 in factory sequences | ? |
+| +10 | release (note-off) velocity 0–127: the synth sends it with the note-off. 64 on step-recorded notes, 0–108 in factory sequences | ✓ |
 | +12–+14 | u8 flags (step-recorded: 1, 2, 2) | ? |
 | +15 | u8: 1 when a pressure curve follows | ~ |
 | +20, +21 | u8 rate (?) and count *n* of the curve | ~ |
