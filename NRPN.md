@@ -2,7 +2,7 @@
 
 The MIDI parameter numbers the Leviasynth sends and receives when **Parameter TX / RX** are set to NRPN (System, MIDI Parameters page 2). Each number is tied to the patch word it changes in [FORMAT.md](FORMAT.md). The owner's manual lists only the CC numbers (p. 169).
 
-This map is being built section by section. So far it covers the **oscillators** and **envelopes 1–5** in full, plus the numbers met along the way for other sections. How the numbers were found is in [METHOD.md](METHOD.md#working-over-midi-nrpn); the readings are in [VERIFICATION.md](VERIFICATION.md#nrpns-linked-to-the-file).
+This map is being built section by section. So far it covers the **oscillators**, **envelopes 1–5** and **LFOs 1–5** in full, plus the numbers met along the way for other sections. How the numbers were found is in [METHOD.md](METHOD.md#working-over-midi-nrpn); the readings are in [VERIFICATION.md](VERIFICATION.md#nrpns-linked-to-the-file).
 
 Marks: ✓ the number was sent and the saved patch changed the word shown; ~ the number was captured from the synth and the word follows from the pattern, but it wasn't sent; ? captured, word unknown.
 
@@ -118,7 +118,7 @@ Solo and Mute exclude each other: pressing one sends the other as 0 too.
 
 *k* is the envelope, 1–5. The word column is the envelope word *w* from [FORMAT §7](FORMAT.md#7-envelopes-15-5--58-bytes-at-0x56e--layout), at `0x56E + 58·(k−1) + 2·w`.
 
-Several settings share one number, **63/*e***, where *e* is 0 for ENV 1, 1 for ENV 2 and 10 for ENV 5 (ENV 3 and 4 weren't captured). The value is 64·*sel* + *v*: *sel* picks the setting and *v* (0–63) is its value. Settings that need more than 63 can't be reached this way.
+Several settings share one number, **63/*e***: *e* is 0–3 for ENV 1–4 and 10 for ENV 5 (the LFOs take 4–8 in between). The value is 64·*sel* + *v*: *sel* picks the setting and *v* (0–63) is its value. Settings that need more than 63 can't be reached this way.
 
 | *sel* | Setting | Word | |
 |---|---|---|---|
@@ -175,13 +175,61 @@ All ×8. Knobs 1–4 are unused on this page.
 
 ×8. These continue the oscillators' trigger numbers (58/64–95).
 
+## LFOs 1–5
+
+*k* is the LFO, 1–5. The word column is the LFO word *w* from [FORMAT §8](FORMAT.md#8-lfos-15-5--164-bytes-at-0x690-), at `0x690 + 164·(k−1) + 2·w`.
+
+As with the envelopes, most settings share **63/(3+k)** (63/4 for LFO 1 … 63/8 for LFO 5), with the value 64·*sel* + *v*:
+
+| *sel* | Setting | Word | |
+|---|---|---|---|
+| 0 | Waveform | w0 | ✓ |
+| 2 | BPM Sync | w2 | ✓ |
+| 6 | Trig Sync | w3 | ✓ |
+| 12 | Smooth | w15 | ✓ |
+| 14 | Steps | w14 | ✓ |
+| 34 | Delay | w5 | ✓ |
+| 36 | Fade In | w6 | ✓ |
+| 38 | synced Fade In | w13 | ✓ |
+| 40 | One-Shot | w16 | ✓ |
+| 42 | Quantize | w7 | ✓ |
+| 44 | Speed Mode | w4 | ✓ |
+| 66 | synced Delay | w12 | ✓ |
+
+### Page 1
+
+| Knob | Setting | NRPN | BPM Sync on | Word (synced) | |
+|---|---|---|---|---|---|
+| 1 | Waveform | 63/(3+k), *sel* 0 | | w0 | ✓ |
+| 2 | Rate | 65 / 5+(k−1), ×8 | 67 / 5+(k−1), ×8 | w1 (w11) | ✓ |
+| 3 | Speed Mode | 63/(3+k), *sel* 44 | | w4 | ✓ |
+| 4 | Trig Sync | 63/(3+k), *sel* 6 | | w3 | ✓ |
+| 5 | Delay | 63/(3+k), *sel* 34 | 63/(3+k), *sel* 66 | w5 (w12) | ✓ |
+| 6 | Fade In | 63/(3+k), *sel* 36 | 63/(3+k), *sel* 38 | w6 (w13) | ✓ |
+| 7 | Quantize | 63/(3+k), *sel* 42 | | w7 | ✓ |
+| 8 | Level | 65 / 11+(k−1), ×8 | | w10 | ✓ |
+
+Rate goes above 63, so it has its own number; Delay and Fade In stop at 63 when sent this way (they reach 127 on the synth).
+
+### Page 2 and Step Edit
+
+| Knob | Setting | NRPN | Word | |
+|---|---|---|---|---|
+| 1 | Steps (Step wave, or One-Shot = Step) | 63/(3+k), *sel* 14 | w14 | ✓ |
+| 2 | Smooth | 63/(3+k), *sel* 12 | w15 | ✓ |
+| 3 | BPM Sync | 63/(3+k), *sel* 2 | w2 | ✓ |
+| 4 | One-Shot | 63/(3+k), *sel* 40 | w16 | ✓ |
+| 5 | Phase | 63 / 48+(k−1), raw | w8 | ✓ |
+| Step Edit 1–8 | step values 1–8 (LFO 1) | 58 / 16–23, ×8 (4096 = 0) | w18–w25 | ✓ |
+
+Phase Stagger (Trig Sync Off only) and Semi Lock (Step wave only) didn't show up in the sweep. Only the first eight steps of LFO 1 were captured; the numbers for steps 9–64 and for the other LFOs' steps are still unknown.
+
 ## Other sections
 
 Found while testing other parts of the patch. Not yet swept in full.
 
 | Setting | NRPN | Value | |
 |---|---|---|---|
-| LFO 1 Rate | 65 / 5 | ×8 | ✓ |
 | Arp settings | 57 / 3 | packed: high bits pick the setting (1 Division, 5 Octaves, 6 Mode, 7 Length, 15 Clock Lock) | ~ |
 | Arp Swing | 57 / 5 | | ~ |
 | Pre-FX / Post-FX type | 59/127, 60/127 | ×8 | ~ |

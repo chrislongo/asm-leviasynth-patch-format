@@ -252,6 +252,20 @@ Swept the same way (ENV 1 in full, page 1 of ENV 2 and ENV 5), then sent into IN
 | 65/18 = 216, 63/1 = 1045 | ENV 2 w0 27, w5 21 |
 | 65/21 = 232, 63/10 = 1049, 63/116 = 70, 113/36 = 600, 81/81 = 4896, 58/112 = 56 | ENV 5 w0 29, w5 25, w14 70, w22 75, w8 612, w25 7 |
 | 100/9 = 1, 101/10 = 1 | Osc 1 w17 (Solo) 1, Osc 2 w18 (Mute) 1 |
+| 63/2 = 1051, 63/3 = 1053 | ENV 3 w5 27, ENV 4 w5 29 |
+
+### LFOs
+
+LFO 1 in full, Rate and Level of LFO 2 and LFO 5, then sent into INIT and saved. LFO 5's Phase (63/52) was sent from the pattern alone.
+
+| Sent | Stored |
+|---|---|
+| 63/4 = 4, 129, 386, 2817, 2195, 2327, 2691 | LFO 1 w0 4, w2 1, w3 2, w4 1, w5 19, w6 23, w7 3 |
+| 63/4 = 4231, 2441, 907, 785, 2562 | LFO 1 w12 7, w13 9, w14 11, w15 17, w16 2 |
+| 65/5 = 1200, 67/5 = 104, 65/11 = 4808, 63/48 = 31 | LFO 1 w1 150, w11 13, w10 601, w8 31 |
+| 58/16–23 = 4136 … 4192 | LFO 1 w18–w25 517 … 524 |
+| 65/6 = 1360, 63/5 = 2197, 65/12 = 4896 | LFO 2 w1 170, w5 21, w10 612 |
+| 65/9 = 1520, 63/8 = 2201, 63/52 = 37, 65/15 = 4984 | LFO 5 w1 190, w5 25, w8 37, w10 623 |
 
 ## Slow times over NRPN
 
