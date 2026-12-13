@@ -56,6 +56,7 @@ Every stored value below was paired with the value an ASM Leviasynth Desktop (fi
 |---|---|---|
 | Delay type | 0 / 2 | Basic Mono / Pan Delay |
 | Delay time, feedback, wet tone, feedback tone, dry/wet | 424, 256, 512, 256, 0 | 250 ms, 32.0, 0.0, 32.0, 0 % |
+| Delay feedback (0x514), feedback tone (0x516), wet tone (0x518), each distinct (written patch D1) | 96, 160, 600 | 12.0, 20.0, 11.0 |
 | Reverb type | 0 / 1 / 3 | Room / Hall / Cloud |
 | Reverb time, tone, hi damp, lo damp, pre-delay, dry/wet | 368, 112, 496, 0, 190, 0 | 1.40 s, −50.0, 62.0, 0.0, 46.8 ms, 0 % |
 | Chorus rate, depth, offset, feedback, mono/st, dry/wet | 256, 232, 180, 64, 1, 0 | 0.34 Hz, 29.0, 0, 0, Stereo, 0.0 % |

@@ -197,8 +197,8 @@ The pitch shown depends on w11: Semitone → w4 st + w15 ct; Ratio → w3 + w14;
 | 0x510 | BPM Sync 0/1 |
 | 0x512 | time (unsynced) |
 | 0x514 | feedback 0–128 |
-| 0x516 | feedback tone 0–128 |
-| 0x518 | wet tone ±64 |
+| 0x516 | feedback tone 0–128 (spec: DlyHiDmp) |
+| 0x518 | wet tone ±64, 512 = 0 (spec: DlyLoDmp; the screen calls it Wet Tone: below 0 low-pass, above 0 high-pass) |
 | 0x51A | synced division 0–20 |
 | 0x51C | Dry/Wet |
 
