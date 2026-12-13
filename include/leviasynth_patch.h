@@ -15,7 +15,7 @@
  * - Comments give the stored value, or "0-128", "+-64", "+-128" for displayed ranges:
  *   0-128 is stored 0-1024 (/8); +-64 and +-128 are stored 0-1024 with 512 = 0 (/8, /4).
  *
- * Part of https://github.com/chrislongo/asm-leviasynth-patch-format.
+ * Part of https://github.com/chrislongo/asm-leviasynth-reference.
  * Licence: MIT (include/LICENSE). The Markdown documentation is CC BY 4.0.
  * SPDX-License-Identifier: MIT
  */

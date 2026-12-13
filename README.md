@@ -1,8 +1,8 @@
-# ASM Leviasynth patch format
+# ASM Leviasynth reference
 
 > **Work in progress.** These notes are incomplete and may contain mistakes. Fields marked **~** or **?** are inferred, not yet confirmed on hardware, and offsets or meanings may change as more test patches are read. Check against your own synth before relying on anything, and please report what you find.
 
-Documentation of the **ASM Leviasynth** (Ashun Sound Machines) patch files: single banks (`.Leviasynth`), Multi banks (`.Leviasynthmulti`) and backups (`.Leviasynthbackup`), written so that people, and coding agents, can build their own ASM Leviasynth viewers, librarians, editors and converters.
+Documentation of the **ASM Leviasynth** (Ashun Sound Machines) patch files (single banks `.Leviasynth`, Multi banks `.Leviasynthmulti` and backups `.Leviasynthbackup`) and its MIDI parameter (NRPN) map, written so that people, and coding agents, can build their own ASM Leviasynth viewers, librarians, editors and converters.
 
 It's a clean-room effort: everything comes from patches saved on the synth, readings off its screen, its MIDI output and recordings of its audio, with the owner's manual and the open Hydrasynth projects for names and tables. ASM's [Leviasynth SysEx Specification](https://www.mecldata.com/download/asm/Leviasynth_SysEx_Specification_1.2.0.pdf) (revision 1.2), published later, confirms the patch layout and names a few dormant fields ([METHOD.md](METHOD.md#asms-sysex-specification)). [METHOD.md](METHOD.md) describes how, so anyone can check a claim or extend it the same way. The C headers in [`include/`](include) are the same layout in a form a compiler can check, and [`tests/`](tests) runs the documented screen readings through them.
 

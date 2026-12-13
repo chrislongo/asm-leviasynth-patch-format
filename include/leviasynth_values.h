@@ -9,7 +9,7 @@
  * Edisyn (Apache-2.0, ASMHydrasynth.java), and keep their licence notice.
  * The LEVIA_TABLE_* numbers are hydrasynth-editor's DISPLAY_TABLES indices.
  *
- * Part of https://github.com/chrislongo/asm-leviasynth-patch-format.
+ * Part of https://github.com/chrislongo/asm-leviasynth-reference.
  * Licence: MIT (include/LICENSE). The Markdown documentation is CC BY 4.0.
  * SPDX-License-Identifier: MIT
  */
