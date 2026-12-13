@@ -5,6 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **New NRPN.md:** the MIDI parameter numbers, each tied to the patch word it changes. The oscillator pages are complete: every knob swept on the synth, then each number sent into a saved patch and diffed. Numbers found earlier for envelopes, LFOs, the arp and FX are collected there too.
 - **Consistency pass:** the note-track lane elements use the Macro track's sample scheme (48-bit slice mask, count, samples; ~). New ENUMS sections for SEQ Settings and the Macro track; VERIFICATION's sequencer readings regrouped, with a fixed table and a new section for the recorded Macro moves. Sources now list ASM's SysEx specification.
 - **Macro track (record 0x1E)**: header words mapped to Rate, Length, Mode, Swing, Step Offset, Scale, S&H, Bit Redux, MIDI RX/TX and Local (`levia_macro_track`); step blocks of 16 lanes; each lane a 48-slice mask, a count and 0–200 samples (100 = no change). New `levia_macro_lane`.
 - **Recorded poly aftertouch** decoded: note element +16 is a 32-slice mask, +21 the count, +22 the values. Channel aftertouch, pitch bend and mod wheel aren't recorded. Header: `has_curve`/`curve_rate` became `unknown15`, `curve_mask`, `unknown20`.

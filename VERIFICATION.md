@@ -214,6 +214,26 @@ U1, from INIT over NRPN: Pre/Post-FX set to Compressor (type change resets +14 t
 |---|---|---|
 | Pre-FX +14 (0x50A), Post-FX +14 (0x53A) | 3, 2 | Sidechain Mod In 1, Tap |
 
+## Oscillator NRPNs linked to the file
+
+The oscillator pages were swept with Param TX = NRPN (every knob nudged once, in order, for Osc 1, then a few knobs on Osc 2 and Osc 8). Then each number found was sent once with a distinct value into an INIT patch, the patch was saved, and the saved words were diffed. Every value landed in one word ([NRPN.md](NRPN.md)).
+
+| Sent | Stored |
+|---|---|
+| 100/1 = 5, 101/1 = 9 | Osc 1 w1 5, Osc 2 w1 9 |
+| 100/2 = 40, 107/2 = 44 | Osc 1 w4 4, Osc 8 w4 8 (semitone + 36) |
+| 100/3 = 7, 100/6 = 43, 100/7 = 5123 | Osc 1 w15 7, w3 43, w14 123 |
+| 64/57 = 4808, 64/58 = 4896, 64/7 = 4392, 64/14 = 4456, 64/27 = 4424 | Osc 1 w9 601, Osc 2 w9 612, Osc 1 w8 549, Osc 8 w8 557, Osc 1 w7 553 |
+| 100/4 = 313, 100/11 = 531, 100/12 = 537, 100/18 = 2 | Osc 1 w16 313, w32 531, w10 537, w41 2 |
+| 81/0 = 88, 81/1 = 216, 81/16 = 104, 81/24 = 8000, 81/32 = 136, 81/8 = 184, 81/40 = 248 | Osc 1 w19 11, Osc 2 w19 27, Osc 1 w20 13, w21 1000, w22 17, w24 23, w13 31 |
+| 95/88 = 152, 95/89 = 168, 95/95 = 200 | Osc 1 w23 19, Osc 2 w23 21, Osc 8 w23 25 |
+| 83/0 = 40, 83/16 = 56, 83/32 = 72, 95/56 = 96, 83/8 = 80 | Osc 1 w27 5, w28 7, w29 9, w30 12, w31 10 |
+| 95/96 = 720, 95/104 = 680, 113/85 = 24, 95/112 = 640 | Osc 1 w33 90, w34 85, w35 3, w36 80 |
+| 95/32 = 8, 95/16 = 8, 95/72 = 24 | Osc 1 w38 1, w39 1, w40 3 |
+| 58/64–67 = 16, 24, 32, 48; 58/68 = 56; 58/92 = 64 | Osc 1 w46–w49 2, 3, 4, 6; Osc 2 w46 7; Osc 8 w46 8 |
+| 113/37 = 576, 113/53 = 4328, 113/69 = 8 | Osc 1 w43 72, w44 541, w45 1 |
+| 100/13–17 = 67, 1001, 75, 53, 999 | Osc 1 w51 67, w52 1001, w53 75, w54 53, w55 999 |
+
 ## Slow times over NRPN
 
 From INIT, values sent over NRPN with the LFOs or envelopes in Slow mode, read off the screen.

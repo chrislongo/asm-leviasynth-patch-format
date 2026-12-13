@@ -15,6 +15,7 @@ It's a clean-room effort: everything comes from patches saved on the synth, read
 | [FORMAT.md](FORMAT.md) | Byte layout: bank container, patch header, oscillators, algorithm, filters, VCA, FX, envelopes, LFOs, arp, chord, mod matrix, macros, sequencer, Multi banks, backups |
 | [VALUES.md](VALUES.md) | How stored numbers become what the screen shows: scalings, display tables, measured curves |
 | [ENUMS.md](ENUMS.md) | Lists: waveforms, oscillator modes, filter and FX types, mod sources and destinations, … |
+| [NRPN.md](NRPN.md) | MIDI parameter numbers (NRPN) and the patch words they change: the oscillators in full, plus what's known for other sections |
 | [VERIFICATION.md](VERIFICATION.md) | Every hardware reading the docs rely on: stored value → what the synth showed |
 | [METHOD.md](METHOD.md) | How the format was worked out, the test patches used, and what's still open |
 | [AGENTS.md](AGENTS.md) | A brief for coding agents building tools from these docs |
@@ -51,6 +52,7 @@ The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 
 | Sequencer: SEQ Settings, note tracks, steps, notes, chords, recorded poly aftertouch, Macro track settings and recorded moves (extension chunk after byte 5120) | ✓ (a few bytes and the factory lane elements ?) |
 | `.Leviasynthmulti` Multi banks: container, Upper/Lower patches, Multi Edit settings | ✓ |
 | `.Leviasynthbackup`: archive layout, banks, Multis | ✓ (microtunings, arp phrases not decoded) |
+| NRPN numbers ([NRPN.md](NRPN.md)) | oscillators ✓ (Mode and two switches ?); other sections partial |
 
 [METHOD.md](METHOD.md#open-items) lists the test patch that would settle each open item.
 

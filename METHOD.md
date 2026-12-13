@@ -45,7 +45,7 @@ With **Param TX** and **Param RX** set to NRPN, the synth sends a 14-bit NRPN me
 2. **Link to the file:** send a distinctive value to every control found, save once from INIT, and diff. Each changed word belongs to one NRPN.
 3. **Read tables:** send values one by one (or one per envelope or LFO at a time) and read the screen. No saving or exporting in between.
 
-What the messages look like:
+The numbers found so far are collected in [NRPN.md](NRPN.md). What the messages look like:
 
 - Most controls send the stored value × 8 (0–8192 for 0–1024; 8 = On for switches).
 - Some NRPNs (63/*x*) carry several settings: the value's high bits pick the setting and its low bits hold a value of 0–63 at most. ENV *k* Delay is 63/(*k*−1) with 1024 + raw; values above 63 can't be sent that way.
