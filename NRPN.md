@@ -2,7 +2,7 @@
 
 The MIDI parameter numbers the Leviasynth sends and receives when **Parameter TX / RX** are set to NRPN (System, MIDI Parameters page 2). Each number is tied to the patch word it changes in [FORMAT.md](FORMAT.md). The owner's manual lists only the CC numbers (p. 169).
 
-This map is being built section by section. So far it covers the **oscillators**, **envelopes 1–5** and **LFOs 1–5** in full, plus the numbers met along the way for other sections. How the numbers were found is in [METHOD.md](METHOD.md#working-over-midi-nrpn); the readings are in [VERIFICATION.md](VERIFICATION.md#nrpns-linked-to-the-file).
+This map is being built section by section. So far it covers the **oscillators**, **envelopes 1–5**, **LFOs 1–5**, the **filters** and the **VCA** in full, plus the numbers met along the way for other sections. How the numbers were found is in [METHOD.md](METHOD.md#working-over-midi-nrpn); the readings are in [VERIFICATION.md](VERIFICATION.md#nrpns-linked-to-the-file).
 
 Marks: ✓ the number was sent and the saved patch changed the word shown; ~ the number was captured from the synth and the word follows from the pattern, but it wasn't sent; ? captured, word unknown.
 
@@ -223,6 +223,54 @@ Rate goes above 63, so it has its own number; Delay and Fade In stop at 63 when 
 | Step Edit 1–8 | step values 1–8 (LFO 1) | 58 / 16–23, ×8 (4096 = 0) | w18–w25 | ✓ |
 
 Phase Stagger (Trig Sync Off only) and Semi Lock (Step wave only) didn't show up in the sweep. Only the first eight steps of LFO 1 were captured; the numbers for steps 9–64 and for the other LFOs' steps are still unknown.
+
+## Filters and VCA
+
+One of each, so no instance numbering. Offsets are from [FORMAT §5](FORMAT.md#5-filters-and-vca-0x4c40x4fb). 63/*x* numbers here use selector 0, so their value is the stored value itself; the rest are ×8.
+
+### Digital filter
+
+| Page | Knob | Setting | NRPN | Offset | |
+|---|---|---|---|---|---|
+| 1 | 1 | Type | 63/35 | 0x4C4 | ✓ |
+| 1 | 2 | Morph (SEM and Vowel types) | 64/46 | 0x4C6 | ✓ |
+| 1 | 2 | Drive (other types) | not captured | 0x4D4 | |
+| 1 | 3 | Cutoff | 64/44 | 0x4C8 | ✓ |
+| 1 | 4 | Resonance | 64/45 | 0x4CA | ✓ |
+| 1 | 5 | ENV 1 Amt | 65/99 | 0x4CC | ✓ |
+| 1 | 6 | Velocity > Env | 65/106 | 0x4CE | ✓ |
+| 1 | 7 | PolyAT | 113/94 | 0x4DA | ✓ |
+| 1 | 8 | Keytrack | 65/103 | 0x4D2 | ✓ |
+| 2 | 2 | Drive Pos | 63/41 | 0x4D6 | ✓ |
+| 2 | 5 | Vowel Order (Vowel type) | 63/47 | 0x4D8 | ✓ |
+| 2 | 7 | LFO 1 Amt | 65/98 | 0x4D0 | ✓ |
+| 2 | 8 | D. Filt Level (also VCA knob 2) | 64/39 | 0x4DC | ✓ |
+
+### Analog filter
+
+| Knob | Setting | NRPN | Offset | |
+|---|---|---|---|---|
+| 1 | Pre-Drive | 64/43 | 0x4DE | ✓ |
+| 2 | LFO 2 Amt | 65/96 | 0x4E8 | ✓ |
+| 3 | Cutoff | 64/40 | 0x4E0 | ✓ |
+| 4 | Resonance | 64/41 | 0x4E2 | ✓ |
+| 5 | ENV 2 Amt | 65/97 | 0x4E4 | ✓ |
+| 6 | Velocity > Env | 65/105 | 0x4E6 | ✓ |
+| 7 | PolyAT | 113/93 | 0x4EC | ✓ |
+| 8 | Keytrack | 65/102 | 0x4EA | ✓ |
+
+### VCA
+
+| Knob | Setting | NRPN | Offset | |
+|---|---|---|---|---|
+| 1 | OSCs Level | 64/15 | 0x4EE | ✓ |
+| 2 | D.Filt Level | 64/39 | 0x4DC | ✓ |
+| 3 | VCA Level | 65/101 | 0x4F6 | ✓ |
+| 4 | Patch Level | 95/14 | 0x4FA | ✓ |
+| 5 | LFO 3 Amt | 65/100 | 0x4F4 | ✓ |
+| 6 | Velocity > ENV | 65/107 | 0x4F0 | ✓ |
+| 7 | PolyAT | 65/109 | 0x4F2 | ✓ |
+| 8 | Initial Level | 64/79 | 0x4F8 | ✓ |
 
 ## Other sections
 

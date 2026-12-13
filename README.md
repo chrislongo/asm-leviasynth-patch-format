@@ -52,7 +52,7 @@ The fixed 5120-byte patch body is fully mapped; one word, 0x9E6, is reserved (0 
 | Sequencer: SEQ Settings, note tracks, steps, notes, chords, recorded poly aftertouch, Macro track settings and recorded moves (extension chunk after byte 5120) | ✓ (a few bytes and the factory lane elements ?) |
 | `.Leviasynthmulti` Multi banks: container, Upper/Lower patches, Multi Edit settings | ✓ |
 | `.Leviasynthbackup`: archive layout, banks, Multis | ✓ (microtunings, arp phrases not decoded) |
-| NRPN numbers ([NRPN.md](NRPN.md)) | oscillators, envelopes and LFOs ✓ (oscillator Mode, LFO steps 9–64 ?); other sections partial |
+| NRPN numbers ([NRPN.md](NRPN.md)) | oscillators, envelopes, LFOs, filters, VCA ✓ (oscillator Mode, LFO steps 9–64, digital Drive ?); other sections partial |
 
 [METHOD.md](METHOD.md#open-items) lists the test patch that would settle each open item.
 

@@ -267,6 +267,20 @@ LFO 1 in full, Rate and Level of LFO 2 and LFO 5, then sent into INIT and saved.
 | 65/6 = 1360, 63/5 = 2197, 65/12 = 4896 | LFO 2 w1 170, w5 21, w10 612 |
 | 65/9 = 1520, 63/8 = 2201, 63/52 = 37, 65/15 = 4984 | LFO 5 w1 190, w5 25, w8 37, w10 623 |
 
+### Filters and VCA
+
+Every knob of both filter pages, the analog filter and the VCA, swept from INIT (digital type SEM LP-BP-HP, so knob 2 is Morph), then sent into INIT and saved. Each value landed in one word.
+
+| Sent | Stored |
+|---|---|
+| 63/35 = 5, 64/46 = 616, 64/44 = 728, 64/45 = 264 | 0x4C4 5, 0x4C6 77, 0x4C8 91, 0x4CA 33 |
+| 65/99 = 4296, 65/106 = 4328, 113/94 = 4360, 65/103 = 4800 | 0x4CC 537, 0x4CE 541, 0x4DA 545, 0x4D2 600 |
+| 63/41 = 1, 63/47 = 3, 65/98 = 4392, 64/39 = 456 | 0x4D6 1, 0x4D8 3, 0x4D0 549, 0x4DC 57 |
+| 64/43 = 808, 65/96 = 4424, 64/40 = 888, 64/41 = 352 | 0x4DE 101, 0x4E8 553, 0x4E0 111, 0x4E2 44 |
+| 65/97 = 4456, 65/105 = 4488, 113/93 = 4520, 65/102 = 5600 | 0x4E4 557, 0x4E6 561, 0x4EC 565, 0x4EA 700 |
+| 64/15 = 568, 65/101 = 648, 95/14 = 696, 65/100 = 4552 | 0x4EE 71, 0x4F6 81, 0x4FA 87, 0x4F4 569 |
+| 65/107 = 4584, 65/109 = 4616, 64/79 = 792 | 0x4F0 573, 0x4F2 577, 0x4F8 99 |
+
 ## Slow times over NRPN
 
 From INIT, values sent over NRPN with the LFOs or envelopes in Slow mode, read off the screen.

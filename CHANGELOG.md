@@ -5,6 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **NRPN.md: filters and VCA** mapped and linked to the file (digital Drive, on non-SEM types, still to capture).
 - **NRPN.md: LFOs 1–5** mapped and linked to the file, and ENV 3/4's shared number (63/2, 63/3) placed.
 - **NRPN.md: envelopes 1–5** mapped and linked to the file; oscillator Solo and Mute placed (100/9, 100/10). Correction: ENV *k* Delay is not 63/(*k*−1) for every envelope; ENV 5 uses 63/10.
 - From ASM's SysEx spec: a full 20-character name, author or category has no NUL; an empty extension chunk is the 12-byte header and clears the sequence, and the chunk is at most 1 MiB; SysEx Multi dumps carry Lower before Upper, the reverse of `.Leviasynthmulti` files; the synth receives MIDI Tuning Standard messages.
