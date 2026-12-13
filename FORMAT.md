@@ -44,9 +44,9 @@ Each patch is a fixed **5120-byte body** (§2–§11), optionally followed by an
 |---|---|---|
 | 0x00 | u16 system version (spec: SysVer). 0x0078 on 1.2.x saves; varies (0x14xx–0x1Bxx) on older factory patches. Not a checksum | ✓ (spec) |
 | 0x02 | u16 storage location = bank·128 + slot | ✓ |
-| 0x04 | name, 20 bytes, NUL-padded | ✓ |
-| 0x18 | author, 20 bytes | ✓ |
-| 0x2C | category, 20 bytes of text (`Pad`, `Keys`, `Bass Lead`, …) | ✓ |
+| 0x04 | name, 20 bytes, NUL-padded; a 20-character name has no NUL (spec), so read at most 20 bytes | ✓ |
+| 0x18 | author, 20 bytes, as the name | ✓ |
+| 0x2C | category, 20 bytes of text (`Pad`, `Keys`, `Bass Lead`, …), as the name | ✓ |
 | 0x40 | favourite flag, 1 = favourite (spec). 0 in every patch seen | ~ (spec) |
 | 0x41 | patch colour 1–32 (INIT 16) | ✓ |
 | 0x42 | patch type, 2 bytes: `"FM"` in every patch seen | ✓ (spec) |
@@ -370,6 +370,8 @@ char  "ASM\0"
 ...   records: u16 length, u16 type, payload
 ```
 
+The SysEx spec adds three rules: an empty chunk is the 12-byte header alone (length 12, no records), and sending a patch with an empty chunk clears that slot's sequence; the chunk is at most 1 048 576 bytes; and the version word should be kept as read.
+
 | Record type | Size (empty) | Contents |
 |---|---|---|
 | 0x00 | 20 | **SEQ Settings**, page 1 (per sequence): below |
@@ -502,7 +504,7 @@ The same container as §1 with magic `"LEVIAMULTIBANK\0\0"` (16 bytes), the fact
 | +12 / +16 | offset and size of the **Upper** patch (a full patch, §2–§12) |
 | +20 / +24 | offset and size of the **Lower** patch |
 
-The pieces follow each other in that order. ASM's factory part banks (`… M1-U.Leviasynth`, `… M1-L.Leviasynth`) hold exactly the Upper and Lower pieces, patch for patch, and the files re-encode byte for byte.
+The pieces follow each other in that order. The synth's own SysEx Multi dumps use the other order, header then **Lower** then **Upper** (10 496 bytes in all, per the spec), so swap the two patches when converting between a dump and a file. ASM's factory part banks (`… M1-U.Leviasynth`, `… M1-L.Leviasynth`) hold exactly the Upper and Lower pieces, patch for patch, and the files re-encode byte for byte.
 
 ### Multi header (256 bytes)
 
@@ -535,7 +537,7 @@ A ZIP archive with every entry **stored** (no compression):
 |---|---|
 | `A` … `H` | the eight single banks (§1), 128 patches each |
 | `M1` … `M5` | the five Multi banks (§13) |
-| `microtuning/00` … `microtuning/1f` | 32 microtuning tables, 532 bytes each (format not decoded: all zero when no custom tunings exist) |
+| `microtuning/00` … `microtuning/1f` | 32 microtuning tables, 532 bytes each (format not decoded: all zero when no custom tunings exist). The synth receives MIDI Tuning Standard messages (Bulk Tuning Dump, Single Note Tuning Change; spec), which gives a way to load a known tuning before making a backup |
 | `arpPhrase` | 327 680 bytes starting `"PHRASDAT"` (user arp phrases, not decoded) |
 | `hydrasynth.hydrafav` | favourites, XML: `<list><patch id="0x000d"/>…</list>` (ids look like bank·128 + slot) |
 | `timestamp` | ISO 8601 text, e.g. `2026-11-28T13:33:37.713-08:00` |

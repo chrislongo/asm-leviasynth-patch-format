@@ -229,7 +229,7 @@ typedef struct {
     /* 2. Header */
     uint16_t sys_version;      /* 0x000 0x0078 on 1.2.x saves; varies on old factory patches */
     uint16_t location;         /* 0x002 bank * 128 + slot */
-    char     name[20];         /* 0x004 NUL-padded */
+    char     name[20];         /* 0x004 NUL-padded; no NUL when all 20 used */
     char     author[20];       /* 0x018 */
     char     category[20];     /* 0x02C text, e.g. "Pad" */
     uint8_t  favourite;        /* 0x040 1 = favourite (spec); 0 in every patch seen */
