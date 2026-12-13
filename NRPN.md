@@ -2,7 +2,7 @@
 
 The MIDI parameter numbers the Leviasynth sends and receives when **Parameter TX / RX** are set to NRPN (System, MIDI Parameters page 2). Each number is tied to the patch word it changes in [FORMAT.md](FORMAT.md). The owner's manual lists only the CC numbers (p. 169).
 
-This map is being built section by section. So far it covers the **oscillators** in full, plus the numbers met along the way for other sections. How the numbers were found is in [METHOD.md](METHOD.md#working-over-midi-nrpn); the readings are in [VERIFICATION.md](VERIFICATION.md#oscillator-nrpns-linked-to-the-file).
+This map is being built section by section. So far it covers the **oscillators** and **envelopes 1–5** in full, plus the numbers met along the way for other sections. How the numbers were found is in [METHOD.md](METHOD.md#working-over-midi-nrpn); the readings are in [VERIFICATION.md](VERIFICATION.md#nrpns-linked-to-the-file).
 
 Marks: ✓ the number was sent and the saved patch changed the word shown; ~ the number was captured from the synth and the word follows from the pattern, but it wasn't sent; ? captured, word unknown.
 
@@ -64,7 +64,7 @@ All ×8. The synced numbers can be sent with BPM Sync off; the synth stores them
 |---|---|---|---|---|
 | 1 | Attack curve | 95 / 96+(k−1) | w33 | ✓ |
 | 2 | Decay curve | 95 / 104+(k−1) | w34 | ✓ |
-| 3 | Quantize | 113 / 85 (Osc 1) | w35 | ✓ |
+| 3 | Quantize | 113 / 85+(k−1) | w35 | ✓ |
 | 4 | Release curve | 95 / 112+(k−1) | w36 | ✓ |
 | 5 | Legato | 95 / 80+(k−1) | w37 | ✓ |
 | 6 | Reset | 95 / 32+(k−1) | w38 | ✓ |
@@ -78,11 +78,11 @@ All ×8.
 | Knob | Setting | NRPN | Word | |
 |---|---|---|---|---|
 | 1–4 | Trigger Source 1–4 | 58 / 64 + 4·(k−1) + (s−1) | w46–w49 | ✓ |
-| 5 | Velocity Curve | 113 / 37 (Osc 1) | w43 | ✓ |
-| 6 | Velocity > ENV | 113 / 53 (Osc 1) | w44 | ✓ |
-| 7 | Stage Loop | 113 / 69 (Osc 1) | w45 | ✓ |
+| 5 | Velocity Curve | 113 / 37+(k−1) | w43 | ✓ |
+| 6 | Velocity > ENV | 113 / 53+(k−1) | w44 | ✓ |
+| 7 | Stage Loop | 113 / 69+(k−1) | w45 | ✓ |
 
-All ×8. The 113/*x* numbers were only captured for Osc 1; they sit 16 apart, which leaves room for *x*+(k−1) (~).
+All ×8. In each 113/*x* group of 16, the five envelopes come first and the eight oscillators follow (113/32–36 ENV 1–5, 113/37–44 Osc 1–8); only Osc 1 and ENV 1 and 5 were sent, the rest follow from that.
 
 ### Page 5 and Keyscale Edit
 
@@ -101,10 +101,79 @@ All ×8. The 113/*x* numbers were only captured for Osc 1; they sit 16 apart, wh
 
 Direct Out (knob 2, Custom algorithm only) and Pan (knob 6, Osc Stereo only) were hidden during the sweep.
 
+### Buttons
+
+| Button | NRPN | Value | Word | |
+|---|---|---|---|---|
+| Solo | 100+(k−1) / 9 | raw 0/1 | w17 | ✓ |
+| Mute | 100+(k−1) / 10 | raw 0/1 | w18 | ✓ |
+
+Solo and Mute exclude each other: pressing one sends the other as 0 too.
+
 ### Not placed yet
 
-- **100/9 and 100/10** (raw 0/1, Osc 1) were sent twice in the sweep with no knob moving: one goes to 1 while the other goes to 0. They fit Solo and Mute (w17/w18), which exclude each other, but that's a guess (?).
 - **108/32 (Mode)** doesn't follow the oscillator order: Osc 2 sent 128 → 129, and another oscillator sent 640 → 641. The value's high bits seem to pick something, and the low bits hold the mode (?).
+
+## Envelopes 1–5
+
+*k* is the envelope, 1–5. The word column is the envelope word *w* from [FORMAT §7](FORMAT.md#7-envelopes-15-5--58-bytes-at-0x56e--layout), at `0x56E + 58·(k−1) + 2·w`.
+
+Several settings share one number, **63/*e***, where *e* is 0 for ENV 1, 1 for ENV 2 and 10 for ENV 5 (ENV 3 and 4 weren't captured). The value is 64·*sel* + *v*: *sel* picks the setting and *v* (0–63) is its value. Settings that need more than 63 can't be reached this way.
+
+| *sel* | Setting | Word | |
+|---|---|---|---|
+| 12 | Env Loop | w21 | ✓ |
+| 14 | Legato | w18 | ~ |
+| 16 | Delay | w5 | ✓ |
+| 24 | BPM Sync | w4 | ✓ |
+| 26 | Freerun | w20 | ✓ |
+| 30 | Reset | w19 | ✓ |
+| 34 | Speed Mode | w7 | ✓ |
+| 48 | synced Delay | w12 | ✓ |
+
+### Page 1: times
+
+| Knob | Setting | NRPN | BPM Sync on | Word (synced) | |
+|---|---|---|---|---|---|
+| 1 | Attack | 65 / 17+(k−1) | 67 / 17+(k−1) | w0 (w9) | ✓ |
+| 2 | Decay | 65 / 27+(k−1) | 67 / 27+(k−1) | w1 (w10) | ✓ |
+| 3 | Sustain | 65 / 32+(k−1) | same | w2 | ✓ |
+| 4 | Release | 65 / 37+(k−1) | 67 / 37+(k−1) | w3 (w11) | ✓ |
+| 5 | Delay | 63/*e*, *sel* 16 | 63/*e*, *sel* 48 | w5 (w12) | ✓ |
+| 6 | Hold | 65 / 22+(k−1) | 67 / 22+(k−1) | w6 (w13) | ✓ |
+| 7 | Speed Mode | 63/*e*, *sel* 34 | | w7 | ✓ |
+| 8 | BPM Sync | 63/*e*, *sel* 24 | | w4 | ✓ |
+
+65/*x* and 67/*x* are ×8.
+
+### Page 2: curves and switches
+
+| Knob | Setting | NRPN | Value | Word | |
+|---|---|---|---|---|---|
+| 1 | Attack curve | 63 / 112+(k−1) | raw | w14 | ✓ |
+| 2 | Decay curve | 63 / 117+(k−1) | raw | w15 | ✓ |
+| 3 | Quantize | 113 / 80+(k−1) | ×8 | w16 | ✓ |
+| 4 | Release curve | 63 / 122+(k−1) | raw | w17 | ✓ |
+| 5–8 | Legato, Reset, Freerun, Env Loop | 63/*e* (table above) | | w18–w21 | ✓ |
+
+### Page 3: velocity and level
+
+| Knob | Setting | NRPN | Word | |
+|---|---|---|---|---|
+| 5 | Velocity Curve | 113 / 32+(k−1) | w22 | ✓ |
+| 6 | Velocity > ENV | 113 / 48+(k−1) | w23 | ✓ |
+| 7 | Stage Loop | 113 / 64+(k−1) | w24 | ✓ |
+| 8 | Level | 81 / 77+(k−1) | w8 | ✓ |
+
+All ×8. Knobs 1–4 are unused on this page.
+
+### Page 4: triggers
+
+| Knob | Setting | NRPN | Word | |
+|---|---|---|---|---|
+| 1–4 | Trigger Source 1–4 | 58 / 96 + 4·(k−1) + (s−1) | w25–w28 | ✓ |
+
+×8. These continue the oscillators' trigger numbers (58/64–95).
 
 ## Other sections
 
@@ -112,7 +181,6 @@ Found while testing other parts of the patch. Not yet swept in full.
 
 | Setting | NRPN | Value | |
 |---|---|---|---|
-| ENV *k* Delay (*k* = 1–5) | 63 / (k−1) | 1024 + raw; raw above 63 can't be sent this way | ✓ |
 | LFO 1 Rate | 65 / 5 | ×8 | ✓ |
 | Arp settings | 57 / 3 | packed: high bits pick the setting (1 Division, 5 Octaves, 6 Mode, 7 Length, 15 Clock Lock) | ~ |
 | Arp Swing | 57 / 5 | | ~ |

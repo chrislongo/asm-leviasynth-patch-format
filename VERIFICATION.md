@@ -215,7 +215,9 @@ U1, from INIT over NRPN: Pre/Post-FX set to Compressor (type change resets +14 t
 |---|---|---|
 | Pre-FX +14 (0x50A), Post-FX +14 (0x53A) | 3, 2 | Sidechain Mod In 1, Tap |
 
-## Oscillator NRPNs linked to the file
+## NRPNs linked to the file
+
+### Oscillators
 
 The oscillator pages were swept with Param TX = NRPN (every knob nudged once, in order, for Osc 1, then a few knobs on Osc 2 and Osc 8). Then each number found was sent once with a distinct value into an INIT patch, the patch was saved, and the saved words were diffed. Every value landed in one word ([NRPN.md](NRPN.md)).
 
@@ -234,6 +236,22 @@ The oscillator pages were swept with Param TX = NRPN (every knob nudged once, in
 | 58/64–67 = 16, 24, 32, 48; 58/68 = 56; 58/92 = 64 | Osc 1 w46–w49 2, 3, 4, 6; Osc 2 w46 7; Osc 8 w46 8 |
 | 113/37 = 576, 113/53 = 4328, 113/69 = 8 | Osc 1 w43 72, w44 541, w45 1 |
 | 100/13–17 = 67, 1001, 75, 53, 999 | Osc 1 w51 67, w52 1001, w53 75, w54 53, w55 999 |
+
+### Envelopes
+
+Swept the same way (ENV 1 in full, page 1 of ENV 2 and ENV 5), then sent into INIT and saved. The ENV 5 curve, velocity curve, level and trigger numbers were sent from the pattern alone and landed as predicted.
+
+| Sent | Stored |
+|---|---|
+| 65/17 = 88, 65/27 = 104, 65/32 = 8000, 65/37 = 136, 65/22 = 184 | ENV 1 w0 11, w1 13, w2 1000, w3 17, w6 23 |
+| 63/0 = 1043, 2177, 1537, 3084, 1921, 1665, 771 | ENV 1 w5 19, w7 1, w4 1, w12 12, w19 1, w20 1, w21 3 |
+| 67/17 = 40, 67/27 = 56, 67/37 = 72, 67/22 = 80 | ENV 1 w9 5, w10 7, w11 9, w13 10 |
+| 63/112 = 90, 63/117 = 85, 63/122 = 80, 113/80 = 24 | ENV 1 w14 90, w15 85, w17 80, w16 3 |
+| 113/32 = 576, 113/48 = 4328, 113/64 = 8, 81/77 = 4808 | ENV 1 w22 72, w23 541, w24 1, w8 601 |
+| 58/96–99 = 16, 24, 32, 48 | ENV 1 w25–w28 2, 3, 4, 6 |
+| 65/18 = 216, 63/1 = 1045 | ENV 2 w0 27, w5 21 |
+| 65/21 = 232, 63/10 = 1049, 63/116 = 70, 113/36 = 600, 81/81 = 4896, 58/112 = 56 | ENV 5 w0 29, w5 25, w14 70, w22 75, w8 612, w25 7 |
+| 100/9 = 1, 101/10 = 1 | Osc 1 w17 (Solo) 1, Osc 2 w18 (Mute) 1 |
 
 ## Slow times over NRPN
 

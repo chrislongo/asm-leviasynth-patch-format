@@ -48,7 +48,7 @@ With **Param TX** and **Param RX** set to NRPN, the synth sends a 14-bit NRPN me
 The numbers found so far are collected in [NRPN.md](NRPN.md). What the messages look like:
 
 - Most controls send the stored value × 8 (0–8192 for 0–1024; 8 = On for switches).
-- Some NRPNs (63/*x*) carry several settings: the value's high bits pick the setting and its low bits hold a value of 0–63 at most. ENV *k* Delay is 63/(*k*−1) with 1024 + raw; values above 63 can't be sent that way.
+- Some NRPNs (63/*x*) carry several settings: the value is 64 × a selector plus a value of 0–63, so larger values can't be sent that way. ENV 1's Delay, Speed Mode, BPM Sync, Legato, Reset, Freerun and Env Loop all share 63/0 ([NRPN.md](NRPN.md#envelopes-15)).
 - Per-instance controls step through consecutive numbers: Osc *n* envelope Legato, Reset and Freerun are 95/(79+*n*), 95/(31+*n*), 95/(15+*n*).
 - A received switch doesn't redraw on the open page; leave the page and come back.
 - Not everything is received: Arp Clock Lock is sent (57/3) but a received Off didn't change it. The Chord button sends nothing.

@@ -5,6 +5,7 @@ New decodings are listed briefly. Dates are when the change was published.
 
 ## Unreleased
 
+- **NRPN.md: envelopes 1–5** mapped and linked to the file; oscillator Solo and Mute placed (100/9, 100/10). Correction: ENV *k* Delay is not 63/(*k*−1) for every envelope; ENV 5 uses 63/10.
 - From ASM's SysEx spec: a full 20-character name, author or category has no NUL; an empty extension chunk is the 12-byte header and clears the sequence, and the chunk is at most 1 MiB; SysEx Multi dumps carry Lower before Upper, the reverse of `.Leviasynthmulti` files; the synth receives MIDI Tuning Standard messages.
 - **New NRPN.md:** the MIDI parameter numbers, each tied to the patch word it changes. The oscillator pages are complete: every knob swept on the synth, then each number sent into a saved patch and diffed. Numbers found earlier for envelopes, LFOs, the arp and FX are collected there too.
 - **Consistency pass:** the note-track lane elements use the Macro track's sample scheme (48-bit slice mask, count, samples; ~). New ENUMS sections for SEQ Settings and the Macro track; VERIFICATION's sequencer readings regrouped, with a fixed table and a new section for the recorded Macro moves. Sources now list ASM's SysEx specification.
